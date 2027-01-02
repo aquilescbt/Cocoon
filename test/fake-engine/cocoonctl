@@ -1,0 +1,65 @@
+#!/bin/bash
+# FAKE cocoonctl, only to test Cocoon without Android: it mimics the commands
+# Cocoon uses and, on show-full-ui, opens a client that draws like the
+# Waydroid ATV hwcomposer (1x1 background, video subsurface, UI on top).
+S=${XDG_RUNTIME_DIR:-/tmp}/fake-engine
+mkdir -p "$S/props"
+log () { echo "$(date +%T) $*" >> "$S/log"; }
+log "cocoonctl $* (WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-})"
+case "$1" in
+  init)
+    # mimics the image download with progress bars (\r)
+    echo "[$(date +%T)] Downloading system image"
+    for p in 10 35 60 85 100; do printf '\r[Downloading] %s%% system.zip' "$p"; sleep 0.6; done; echo
+    for p in 25 50 100; do printf '\r[Downloading] %s%% vendor.zip' "$p"; sleep 0.4; done; echo
+    echo "[$(date +%T)] Extracting to /var/lib/cocoon/images"
+    touch "$S/initialized"; log "init $*" ;;
+  upgrade)
+    echo "Already up to date" ;;
+  status)
+    if [ -n "${FAKE_NOT_INIT:-}" ] && [ ! -f "$S/initialized" ]; then
+      echo 'Cocoon is not initialized, run "cocoonctl init"'
+      exit 0
+    fi
+    if [ -f "$S/running" ]; then
+      printf 'Session:\tRUNNING\nContainer:\tRUNNING\nVendor type:\tMAINLINE\nWayland display:\t%s\n' "$(cat "$S/display")"
+    else
+      printf 'Session:\tSTOPPED\nContainer:\tRUNNING\nVendor type:\tMAINLINE\n'
+    fi ;;
+  session)
+    case "$2" in
+      start)
+        echo "${WAYLAND_DISPLAY:-}" > "$S/display"
+        rm -f "$S/stop"
+        sleep "${FAKE_BOOT_SECONDS:-3}"
+        [ -f "$S/stop" ] && { rm -f "$S/stop"; echo "[fake] stopped while booting"; exit 0; }
+        touch "$S/running"
+        echo "[fake] session running on ${WAYLAND_DISPLAY:-}"
+        while [ -f "$S/running" ]; do sleep 0.2; done
+        [ -f "$S/client.pid" ] && kill "$(cat "$S/client.pid")" 2>/dev/null
+        rm -f "$S/client.pid"
+        echo "[fake] session stopped" ;;
+      stop)
+        touch "$S/stop"; rm -f "$S/running"; sleep 0.5 ;;
+    esac ;;
+  prop)
+    case "$2" in
+      get) cat "$S/props/$3" 2>/dev/null; echo ;;
+      set) printf %s "$4" > "$S/props/$3"; log "prop $3=$4" ;;
+    esac ;;
+  setup-wizard)
+    # state in $S/setup-wizard (FAKE_NO_WIZARD: image without Google Play)
+    [ -n "${FAKE_NO_WIZARD:-}" ] && { echo missing; exit 0; }
+    case "$2" in on|off) echo "$2" > "$S/setup-wizard" ;; esac
+    cat "$S/setup-wizard" 2>/dev/null || echo on ;;
+  media-volume)
+    echo 25/25 ;;
+  media-playing)
+    echo "${FAKE_PLAYING:-no}" ;;
+  show-full-ui)
+    [ -f "$S/running" ] || exit 1
+    FAKE_ANDROID_FULLSCREEN=$(cat "$S/props/persist.waydroid.fullscreen" 2>/dev/null) \
+      setsid /usr/lib/fake-engine/fake-android >> "$S/client.log" 2>&1 &
+    echo $! > "$S/client.pid" ;;
+esac
+exit 0

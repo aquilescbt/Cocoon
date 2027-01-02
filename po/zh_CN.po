@@ -1,0 +1,272 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/cocoon.c:348
+msgid "Cocoon Has Stopped"
+msgstr "Cocoon 已停止"
+
+#: src/cocoon.c:349
+msgid "The Cocoon session ended. The log is in ~/.cache/cocoon."
+msgstr "Cocoon 会话已结束。日志位于 ~/.cache/cocoon。"
+
+#: src/cocoon.c:377
+msgid "Preparing Cocoon…"
+msgstr "正在准备 Cocoon…"
+
+#: src/cocoon.c:385
+msgid "Cocoon Did Not Start"
+msgstr "Cocoon 未能启动"
+
+#: src/cocoon.c:386
+msgid ""
+"The Cocoon session did not start within two minutes. The log is in "
+"~/.cache/cocoon/session.log."
+msgstr "Cocoon 会话在两分钟内未能启动。日志位于 ~/.cache/cocoon/session.log。"
+
+#: src/cocoon.c:411 src/cocoon.c:687 src/cocoon.c:1540
+msgid "Starting Cocoon…"
+msgstr "正在启动 Cocoon…"
+
+#: src/cocoon.c:411
+msgid "This can take a while the first time."
+msgstr "第一次可能需要一些时间。"
+
+#: src/cocoon.c:418
+msgid "Could Not Start Cocoon"
+msgstr "无法启动 Cocoon"
+
+#: src/cocoon.c:488
+msgid "Welcome to Cocoon"
+msgstr "欢迎使用 Cocoon"
+
+#: src/cocoon.c:490
+msgid "You can try again. The log is in ~/.cache/cocoon/install.log."
+msgstr "你可以重试。日志位于 ~/.cache/cocoon/install.log。"
+
+#: src/cocoon.c:492
+msgid ""
+"Android TV from Waydroid was found. Cocoon moves it over, with your apps, so"
+" nothing is downloaded again."
+msgstr "已找到 Waydroid 的 Android TV。Cocoon 会连同您的应用一起迁移过来，无需重新下载。"
+
+#: src/cocoon.c:494
+msgid ""
+"To get started, install Cocoon. The Android TV system is downloaded once, so"
+" this can take a few minutes."
+msgstr "首先请安装 Cocoon。Android TV 系统只需下载一次，因此可能需要几分钟。"
+
+#: src/cocoon.c:567
+msgid "The Installation Was Cancelled"
+msgstr "安装已取消"
+
+#: src/cocoon.c:569
+msgid "The Installation Did Not Finish"
+msgstr "安装未完成"
+
+#: src/cocoon.c:585 src/cocoon.c:681
+msgid "Cocoon Is Not Installed Correctly"
+msgstr "Cocoon 未正确安装"
+
+#: src/cocoon.c:622
+msgid "Could Not Start the Installation"
+msgstr "无法开始安装"
+
+#: src/cocoon.c:628
+msgid "Installing Cocoon…"
+msgstr "正在安装 Cocoon…"
+
+#: src/cocoon.c:629
+msgid "Type your password when the system asks for it."
+msgstr "系统要求时请输入你的密码。"
+
+#: src/cocoon.c:654
+msgid "Could Not Talk to the Cocoon Service"
+msgstr "无法与 Cocoon 服务通信"
+
+#: src/cocoon.c:655
+msgid "The “cocoonctl status” command failed. The log is in ~/.cache/cocoon."
+msgstr "“cocoonctl status”命令失败。日志位于 ~/.cache/cocoon。"
+
+#: src/cocoon.c:663
+msgid "Closing the Session That Was Already Open…"
+msgstr "正在关闭已打开的会话…"
+
+#: src/cocoon.c:682
+msgid "The cocoonctl command is missing. Reinstall the cocoon package."
+msgstr "缺少 cocoonctl 命令。请重新安装 cocoon 软件包。"
+
+#: src/cocoon.c:802
+msgid "Restarting Cocoon…"
+msgstr "正在重启 Cocoon…"
+
+#: src/cocoon.c:803
+msgid "Only the first time: the screen becomes 1920×1080."
+msgstr "仅第一次：屏幕将变为 1920×1080。"
+
+#: src/cocoon.c:871
+msgid "Android is playing"
+msgstr "Android 正在播放"
+
+#: src/cocoon.c:916
+msgid "Opening Cocoon…"
+msgstr "正在打开 Cocoon…"
+
+#: src/cocoon.c:1031
+msgid "Shutting Down Cocoon…"
+msgstr "正在关闭 Cocoon…"
+
+#: src/cocoon.c:1191
+msgid "Navigation"
+msgstr "导航"
+
+#: src/cocoon.c:1192
+msgid "Go to the home screen"
+msgstr "前往主屏幕"
+
+#: src/cocoon.c:1192
+msgid "Change it with persist.waydroid.home_key"
+msgstr "可在 persist.waydroid.home_key 中更改"
+
+#: src/cocoon.c:1193
+msgid "Go back to the previous screen"
+msgstr "返回上一屏幕"
+
+#: src/cocoon.c:1194
+msgid "Move between options"
+msgstr "在选项之间移动"
+
+#: src/cocoon.c:1195
+msgid "Choose the option"
+msgstr "选择选项"
+
+#: src/cocoon.c:1197
+msgid "Window"
+msgstr "窗口"
+
+#: src/cocoon.c:1198
+msgid "Fullscreen"
+msgstr "全屏"
+
+#: src/cocoon.c:1199
+msgid "Open the settings"
+msgstr "打开设置"
+
+#: src/cocoon.c:1201
+msgid "General"
+msgstr "常规"
+
+#: src/cocoon.c:1202
+msgid "Quit"
+msgstr "退出"
+
+#: src/cocoon.c:1203
+msgid "Shortcuts"
+msgstr "快捷键"
+
+#. TRANSLATORS: your name, shown in About → Credits
+#: src/cocoon.c:1299
+msgid "translator-credits"
+msgstr "aquilescbt https://github.com/aquilescbt"
+
+#: src/cocoon.c:1300
+msgid "Design inspired by"
+msgstr "设计灵感来自"
+
+#: src/cocoon.c:1303
+msgid "Based on"
+msgstr "基于"
+
+#: src/cocoon.c:1312
+msgid "© Juan Pablo Ugarte, with changes for Cocoon"
+msgstr "© Juan Pablo Ugarte，含为 Cocoon 所作的修改"
+
+#: src/cocoon.c:1314
+msgid "© the wlroots authors"
+msgstr "© wlroots 作者"
+
+#: src/cocoon.c:1315
+msgid "Android engine (Waydroid)"
+msgstr "Android 引擎（Waydroid）"
+
+#: src/cocoon.c:1316 src/cocoon.c:1319
+msgid "© the Waydroid authors, with changes for Cocoon"
+msgstr "© Waydroid 作者，含为 Cocoon 所做的修改"
+
+#: src/cocoon.c:1318
+msgid "Android display driver (Waydroid hwcomposer)"
+msgstr "Android 显示驱动（Waydroid hwcomposer）"
+
+#: src/cocoon.c:1321
+msgid "Settings (Waydroid Helper)"
+msgstr "设置（Waydroid Helper）"
+
+#. ☰: Keyboard Shortcuts, About Cocoon (settings in ⋮, fullscreen in the
+#. header bar)
+#: src/cocoon.c:1462
+msgid "_Keyboard Shortcuts"
+msgstr "键盘快捷键(_K)"
+
+#: src/cocoon.c:1466
+msgid "_About Cocoon"
+msgstr "关于 Cocoon(_A)"
+
+#: src/cocoon.c:1471
+msgid "Main Menu"
+msgstr "主菜单"
+
+#: src/cocoon.c:1477
+msgid "Android Home (Alt+H)"
+msgstr "Android 主屏幕（Alt+H）"
+
+#: src/cocoon.c:1479
+msgid "Settings (Ctrl+,)"
+msgstr "设置（Ctrl+,）"
+
+#: src/cocoon.c:1481
+msgid "Fullscreen (F11)"
+msgstr "全屏（F11）"
+
+#: src/cocoon.c:1494
+msgid "_Start Again"
+msgstr "重新启动(_S)"
+
+#: src/cocoon.c:1509
+msgid "With Google Play"
+msgstr "包含 Google Play"
+
+#: src/cocoon.c:1511
+msgid "To install apps such as MEO Go, Netflix or YouTube"
+msgstr "用于安装 MEO Go、Netflix 或 YouTube 等应用"
+
+#: src/cocoon.c:1514
+msgid "_Install Cocoon"
+msgstr "安装 Cocoon(_I)"
+
+#: src/cocoon.c:1666
+msgid "Open the Settings"
+msgstr "打开设置"
+
+#: data/io.github.aquilescbt.Cocoon.desktop.in:3
+msgid "Cocoon"
+msgstr "Cocoon"
+
+#: data/io.github.aquilescbt.Cocoon.desktop.in:4
+msgid "Android TV"
+msgstr "Android TV"
+
+#: data/io.github.aquilescbt.Cocoon.desktop.in:5
+msgid "Android TV in a window"
+msgstr "在窗口中运行 Android TV"
+
+#. Translators: search terms separated by semicolons; keep the English ones
+#. too
+#: data/io.github.aquilescbt.Cocoon.desktop.in:11
+msgid "Android;TV;Waydroid;Netflix;YouTube;"
+msgstr "Android;TV;Waydroid;Netflix;YouTube;电视;"

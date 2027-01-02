@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Cocoon
+GenericName=Android TV
+Comment=Android TV in a window
+Exec=cocoon
+Icon=io.github.aquilescbt.Cocoon
+Terminal=false
+Categories=AudioVideo;Video;TV;
+# Translators: search terms separated by semicolons; keep the English ones too
+Keywords=Android;TV;Waydroid;Netflix;YouTube;
+StartupNotify=true
+SingleMainWindow=true

@@ -1,0 +1,412 @@
+From 8db091364c3e26e4533ac3538502abe326500c47 Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 01:42:17 +0000
+Subject: [PATCH 2/8] CasildaCompositor: offload dmabuf surfaces with
+ GtkGraphicsOffload
+
+Every client surface used to be drawn into the widget, so each frame of
+a video or a game went through GTK's renderer before the host
+compositor. Surfaces backed by a dmabuf now get their own
+GtkGraphicsOffload child, which lets GTK hand the buffer to the host
+compositor in a subsurface, and to the display when fullscreen.
+
+A CasildaSurfaceView child draws the surface with
+snapshot_surface_buffer(), at the position snapshot_surfaces() gives it
+right before snapshotting it in place, so the stacking order is kept.
+GTK decides frame by frame whether the subsurface node can be
+offloaded; when it cannot, the child is drawn like any other surface.
+Children are added and removed after commits and on surface
+destruction, never while snapshotting, and they are queued for drawing
+together with the compositor, since GTK would otherwise reuse their
+render nodes with an old buffer or position.
+
+CASILDA_OFFLOAD=0 turns this off. CASILDA_OFFLOAD=force also offloads
+shared memory surfaces which, together with GDK_DEBUG=force-offload,
+lets the offload paths be tested without a GPU.
+---
+ src/casilda-compositor.c | 224 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 219 insertions(+), 5 deletions(-)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 6efd6e0..491a2c1 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -65,6 +65,17 @@
+  * casilda_compositor_spawn_async (compositor, NULL, argv, NULL, G_SPAWN_DEFAULT, NULL, NULL, NULL, NULL);
+  * ```
+  *
++ * ## Graphics offload
++ *
++ * Client surfaces backed by dmabufs are shown through [class@Gtk.GraphicsOffload],
++ * so GTK can hand their buffers straight to the host compositor (and to the
++ * display, when fullscreen) instead of compositing them itself. GTK decides
++ * frame by frame whether that is possible; when it is not, the surface is
++ * drawn as usual. Set `CASILDA_OFFLOAD=0` in the environment to turn this off,
++ * or `CASILDA_OFFLOAD=force` to also offload shared memory surfaces, which
++ * together with `GDK_DEBUG=force-offload` lets the offload paths be tested
++ * without a GPU.
++ *
+  * Python example running gtk4-demo with [method@Casilda.Compositor.spawn_async]
+  *
+  * ```python
+@@ -217,6 +228,12 @@ typedef enum {
+   CASILDA_POINTER_MODE_MOVE,
+ } CasildaPointerMode;
+ 
++typedef enum {
++  CASILDA_OFFLOAD_AUTO,      /* dmabuf surfaces */
++  CASILDA_OFFLOAD_DISABLED,
++  CASILDA_OFFLOAD_FORCE,     /* shared memory surfaces too, for testing */
++} CasildaOffloadMode;
++
+ typedef struct CasildaCompositorToplevel CasildaCompositorToplevel;
+ typedef struct CasildaCompositorPopup CasildaCompositorPopup;
+ 
+@@ -321,6 +338,10 @@ typedef struct
+   /* Event controller state */
+   gboolean          scroll_begun;
+ 
++  /* Graphics offload: struct wlr_surface * -> GtkGraphicsOffload child */
++  GHashTable        *offloads;
++  CasildaOffloadMode offload_mode;
++
+   /* GObject properties */
+   gchar       *socket;
+ 
+@@ -430,6 +451,7 @@ G_DEFINE_TYPE_WITH_CODE (CasildaCompositor, casilda_compositor, GTK_TYPE_WIDGET,
+ 
+ 
+ static void casilda_compositor_wlr_init (CasildaCompositorPrivate *priv);
++static CasildaOffloadMode casilda_offload_mode_from_env (void);
+ static void casilda_compositor_toplevel_configure (CasildaCompositorToplevel *toplevel,
+                                                    gint                       x,
+                                                    gint                       y,
+@@ -623,6 +645,52 @@ snapshot_surface_buffer (GtkSnapshot *snapshot,
+     gtk_snapshot_pop (snapshot);
+ }
+ 
++/*
++ * CasildaSurfaceView: the child of a GtkGraphicsOffload. It draws one
++ * surface, at the position snapshot_surfaces() gives it right before
++ * snapshotting its parent, so the texture ends up in a subsurface node.
++ */
++#define CASILDA_TYPE_SURFACE_VIEW (casilda_surface_view_get_type ())
++G_GNUC_INTERNAL GType casilda_surface_view_get_type (void);
++G_DECLARE_FINAL_TYPE (CasildaSurfaceView, casilda_surface_view, CASILDA, SURFACE_VIEW, GtkWidget)
++
++struct _CasildaSurfaceView
++{
++  GtkWidget parent;
++
++  struct wlr_surface *surface;
++  gfloat x, y;
++};
++
++G_DEFINE_FINAL_TYPE (CasildaSurfaceView, casilda_surface_view, GTK_TYPE_WIDGET)
++
++static void
++casilda_surface_view_snapshot (GtkWidget *widget, GtkSnapshot *snapshot)
++{
++  CasildaSurfaceView *self = CASILDA_SURFACE_VIEW (widget);
++  GdkTexture *texture = self->surface ? self->surface->data : NULL;
++
++  if (!texture)
++    return;
++
++  gtk_snapshot_save (snapshot);
++  gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (self->x, self->y));
++  snapshot_surface_buffer (snapshot, self->surface, texture);
++  gtk_snapshot_restore (snapshot);
++}
++
++static void
++casilda_surface_view_init (CasildaSurfaceView *self)
++{
++  gtk_widget_set_can_target (GTK_WIDGET (self), FALSE);
++}
++
++static void
++casilda_surface_view_class_init (CasildaSurfaceViewClass *klass)
++{
++  GTK_WIDGET_CLASS (klass)->snapshot = casilda_surface_view_snapshot;
++}
++
+ typedef struct {
+   CasildaCompositorPrivate *priv;
+   GtkSnapshot *snapshot;
+@@ -638,6 +706,7 @@ snapshot_surfaces (struct wlr_surface *surface, int sx, int sy, void *data)
+ {
+   SnapshotData *sdata = data;
+   GdkTexture *texture = surface->data;
++  GtkWidget *offload;
+ 
+   if (!texture)
+     {
+@@ -651,6 +720,20 @@ snapshot_surfaces (struct wlr_surface *surface, int sx, int sy, void *data)
+   gfloat x = (sdata->parent_x + sx) - sdata->scroll_offset_x;
+   gfloat y = (sdata->parent_y + sy) - sdata->scroll_offset_y;
+ 
++  offload = sdata->priv->offloads ? g_hash_table_lookup (sdata->priv->offloads, surface) : NULL;
++  if (offload)
++    {
++      /* Stacking order is kept: the child is snapshotted in place */
++      CasildaSurfaceView *view =
++        CASILDA_SURFACE_VIEW (gtk_graphics_offload_get_child (GTK_GRAPHICS_OFFLOAD (offload)));
++
++      view->surface = surface;
++      view->x = x;
++      view->y = y;
++      gtk_widget_snapshot_child (sdata->priv->self, offload, sdata->snapshot);
++      goto frame;
++    }
++
+   gtk_snapshot_save (sdata->snapshot);
+   gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (x, y));
+   snapshot_surface_buffer (sdata->snapshot, surface, texture);
+@@ -842,6 +925,25 @@ casilda_compositor_snapshot (GtkWidget *widget, GtkSnapshot *snapshot)
+     }
+ }
+ 
++/*
++ * GTK keeps the render node of a widget until the widget is queued for drawing,
++ * and the offload children draw surface state they do not own (buffer and
++ * position), so they are invalidated whenever the compositor is.
++ */
++static void
++casilda_compositor_queue_draw_offloads (CasildaCompositorPrivate *priv)
++{
++  GHashTableIter iter;
++  gpointer offload;
++
++  if (!priv->offloads)
++    return;
++
++  g_hash_table_iter_init (&iter, priv->offloads);
++  while (g_hash_table_iter_next (&iter, NULL, &offload))
++    gtk_widget_queue_draw (gtk_graphics_offload_get_child (GTK_GRAPHICS_OFFLOAD (offload)));
++}
++
+ static void
+ casilda_compositor_queue_draw (CasildaCompositorPrivate *priv)
+ {
+@@ -853,6 +955,7 @@ casilda_compositor_queue_draw (CasildaCompositorPrivate *priv)
+       gdk_frame_clock_begin_updating (priv->frame_clock);
+     }
+ 
++  casilda_compositor_queue_draw_offloads (priv);
+   gtk_widget_queue_draw (priv->self);
+ }
+ 
+@@ -921,6 +1024,21 @@ casilda_compositor_size_allocate (GtkWidget *widget, int w, int h, G_GNUC_UNUSED
+ 
+   casilda_compositor_set_output_resolution (priv, output_width, output_height);
+ 
++  /* Offload children cover the widget; each one draws its surface where it is */
++  if (priv->offloads)
++    {
++      GHashTableIter iter;
++      gpointer child;
++
++      g_hash_table_iter_init (&iter, priv->offloads);
++      while (g_hash_table_iter_next (&iter, NULL, &child))
++        {
++          gtk_widget_measure (child, GTK_ORIENTATION_HORIZONTAL, -1, NULL, NULL, NULL, NULL);
++          gtk_widget_measure (child, GTK_ORIENTATION_VERTICAL, -1, NULL, NULL, NULL, NULL);
++          gtk_widget_size_allocate (child, &(GtkAllocation) { 0, 0, w, h }, -1);
++        }
++    }
++
+   /* Resize maximized/fullscreen windows */
+   for (GList *l = priv->toplevels; l; l = g_list_next (l))
+     {
+@@ -2286,6 +2404,10 @@ casilda_compositor_constructed (GObject *object)
+                                                 g_free,
+                                                 g_free);
+ 
++  /* Graphics offload, see casilda_compositor_update_offload() */
++  priv->offloads = g_hash_table_new_full (NULL, NULL, NULL, (GDestroyNotify) gtk_widget_unparent);
++  priv->offload_mode = casilda_offload_mode_from_env ();
++
+   casilda_compositor_backend_init (priv);
+   casilda_compositor_wlr_init (priv);
+   casilda_compositor_output_init (priv);
+@@ -2336,6 +2458,9 @@ casilda_compositor_dispose (GObject *object)
+ 
+   casilda_compositor_reset_cursor (priv);
+ 
++  /* Unparents the offload children */
++  g_clear_pointer (&priv->offloads, g_hash_table_destroy);
++
+   g_clear_object (&priv->gl_context);
+ 
+   G_OBJECT_CLASS (casilda_compositor_parent_class)->dispose (object);
+@@ -2380,6 +2505,8 @@ casilda_compositor_finalize (GObject *object)
+ static void
+ compositor_adjustment_value_changed (G_GNUC_UNUSED GtkAdjustment *adjustment, gpointer data)
+ {
++  /* Scrolling moves every surface */
++  casilda_compositor_queue_draw_offloads (GET_PRIVATE (data));
+   gtk_widget_queue_draw (GTK_WIDGET (data));
+ }
+ 
+@@ -2857,8 +2984,87 @@ xdg_toplevel_unmap (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+   casilda_compositor_queue_draw (toplevel->priv);
+ }
+ 
++static CasildaOffloadMode
++casilda_offload_mode_from_env (void)
++{
++  const gchar *value = g_getenv ("CASILDA_OFFLOAD");
++
++  if (!value || !*value || g_str_equal (value, "auto") || g_str_equal (value, "1"))
++    return CASILDA_OFFLOAD_AUTO;
++  if (g_str_equal (value, "0") || g_str_equal (value, "disable"))
++    return CASILDA_OFFLOAD_DISABLED;
++  if (g_str_equal (value, "force"))
++    return CASILDA_OFFLOAD_FORCE;
++
++  g_warning ("Unknown CASILDA_OFFLOAD value \"%s\", using auto", value);
++  return CASILDA_OFFLOAD_AUTO;
++}
++
++static gboolean
++casilda_compositor_surface_wants_offload (CasildaCompositorPrivate *priv,
++                                          struct wlr_surface *surface)
++{
++  GdkTexture *texture = surface->data;
++
++  /* Not surface->mapped: a subsurface can be mapped by its parent without
++   * committing again, and unmapped surfaces are simply not drawn */
++  if (priv->offload_mode == CASILDA_OFFLOAD_DISABLED || !texture)
++    return FALSE;
++
++  /*
++   * GTK only offloads dmabufs, unless GDK_DEBUG=force-offload is set. Small
++   * surfaces are offloaded too: a surface that is drawn normally on top of an
++   * offloaded one keeps GTK from raising it above the widget.
++   */
++  return GDK_IS_DMABUF_TEXTURE (texture) || priv->offload_mode == CASILDA_OFFLOAD_FORCE;
++}
++
++/*
++ * Gives a surface its own GtkGraphicsOffload child, or takes it away, after a
++ * commit. Children are only added and removed here and on surface destruction,
++ * never while snapshotting. Whether a frame is actually offloaded is up to GTK:
++ * when it is not, the child is drawn like any other surface.
++ */
++static void
++casilda_compositor_update_offload (CasildaCompositorPrivate *priv,
++                                   struct wlr_surface *surface)
++{
++  gboolean wanted, present;
++  GtkWidget *offload;
++
++  if (!priv || !priv->offloads)
++    return;
++
++  wanted = casilda_compositor_surface_wants_offload (priv, surface);
++  present = g_hash_table_contains (priv->offloads, surface);
++
++  if (wanted == present)
++    return;
++
++  if (!wanted)
++    {
++      g_hash_table_remove (priv->offloads, surface);
++      return;
++    }
++
++  offload = gtk_graphics_offload_new (g_object_new (CASILDA_TYPE_SURFACE_VIEW, NULL));
++  /* Input goes to the compositor widget, which forwards it to the clients */
++  gtk_widget_set_can_target (offload, FALSE);
++  gtk_widget_set_can_focus (offload, FALSE);
++  gtk_widget_set_parent (offload, priv->self);
++  g_hash_table_insert (priv->offloads, surface, offload);
++}
++
++static void
++casilda_compositor_remove_offload (CasildaCompositorPrivate *priv,
++                                   struct wlr_surface *surface)
++{
++  if (priv && priv->offloads)
++    g_hash_table_remove (priv->offloads, surface);
++}
++
+ static void
+-surface_commit (struct wlr_surface *surface)
++surface_commit (CasildaCompositorPrivate *priv, struct wlr_surface *surface)
+ {
+   struct wlr_buffer *buffer = surface->current.buffer;
+   GdkTexture **stored_texture = (GdkTexture **)&surface->data, *new_texture;
+@@ -2867,11 +3073,16 @@ surface_commit (struct wlr_surface *surface)
+     g_clear_object (stored_texture);
+ 
+   if (!buffer)
+-    return;
++    {
++      casilda_compositor_update_offload (priv, surface);
++      return;
++    }
+ 
+   new_texture = casilda_buffer_texture_from_wlr (buffer, &surface->current.buffer_damage, *stored_texture);
+   g_clear_object (stored_texture);
+   *stored_texture = new_texture;
++
++  casilda_compositor_update_offload (priv, surface);
+ }
+ 
+ static void
+@@ -2879,7 +3090,7 @@ xdg_toplevel_commit (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+ {
+   CasildaCompositorToplevel *toplevel = wl_container_of (listener, toplevel, commit);
+ 
+-  surface_commit (toplevel->xdg_toplevel->base->surface);
++  surface_commit (toplevel->priv, toplevel->xdg_toplevel->base->surface);
+ 
+   if (toplevel->xdg_toplevel->base->initial_commit)
+     wlr_xdg_toplevel_set_size (toplevel->xdg_toplevel, 0, 0);
+@@ -2905,7 +3116,7 @@ xdg_subsurface_commit (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+ {
+   CasildaCompositorSubsurface *subsurface = wl_container_of (listener, subsurface, commit);
+ 
+-  surface_commit (subsurface->wlr_subsurface->surface);
++  surface_commit (subsurface->priv, subsurface->wlr_subsurface->surface);
+   casilda_compositor_queue_draw (subsurface->priv);
+ }
+ 
+@@ -2918,6 +3129,7 @@ xdg_subsurface_destroy (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+   wl_list_remove (&subsurface->destroy.link);
+ 
+   /* Unref texture */
++  casilda_compositor_remove_offload (subsurface->priv, subsurface->wlr_subsurface->surface);
+   g_clear_object (&subsurface->wlr_subsurface->surface->data);
+ 
+   subsurface->parent->list = g_list_remove (subsurface->parent->list, subsurface);
+@@ -2998,6 +3210,7 @@ xdg_toplevel_destroy (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+   g_list_free (toplevel->popups);
+ 
+   /* Unref texture */
++  casilda_compositor_remove_offload (toplevel->priv, toplevel->xdg_toplevel->base->surface);
+   g_clear_object (&toplevel->xdg_toplevel->base->surface->data);
+ 
+   g_free (toplevel);
+@@ -3177,7 +3390,7 @@ xdg_popup_commit (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+   CasildaCompositorPopup *popup = wl_container_of (listener, popup, commit);
+   CasildaCompositorPrivate *priv = popup->priv;
+ 
+-  surface_commit (popup->xdg_popup->base->surface);
++  surface_commit (popup->priv, popup->xdg_popup->base->surface);
+ 
+   if (popup->xdg_popup->base->initial_commit)
+     {
+@@ -3220,6 +3433,7 @@ xdg_popup_destroy (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+   g_list_free (popup->popups);
+ 
+   /* Clear texture */
++  casilda_compositor_remove_offload (popup->priv, popup->xdg_popup->base->surface);
+   g_clear_object (&popup->xdg_popup->base->surface->data);
+ 
+   g_free (popup);
+-- 
+2.43.0
+

@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=id.waydro.Mount
+Exec=/usr/bin/cocoon-settings --start-mount
+User=root
+SystemdService=waydroid-mount.service

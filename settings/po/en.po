@@ -1,0 +1,201 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: waydroid-helper\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 13:31+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: waydroid_helper/ui/general_page.py:39
+msgid "Waydroid session is running"
+msgstr "Cocoon session is running"
+
+#: waydroid_helper/ui/general_page.py:48
+msgid "Waydroid session is stopped"
+msgstr "Cocoon session is stopped"
+
+#: waydroid_helper/ui/general_page.py:58
+#: waydroid_helper/extensions/manager.py:650
+#: waydroid_helper/extensions/manager.py:678
+#: waydroid_helper/controller/app/embedded_session.py:45
+msgid "Waydroid is not initialized"
+msgstr "Cocoon is not initialized"
+
+#: waydroid_helper/ui/instance_detail_page.py:322
+msgid ""
+"Cage is enabled and Waydroid session is running. Opening the key mapping window will stop the current session.\n"
+"\n"
+"Do you want to continue?"
+msgstr ""
+"Cage is enabled and Cocoon session is running. Opening the key mapping window will stop the current session.\n"
+"\n"
+"Do you want to continue?"
+
+#: waydroid_helper/ui/instance_detail_page.py:354
+#: waydroid_helper/extensions/manager.py:476
+#: waydroid_helper/controller/app/embedded_session.py:62
+#: waydroid_helper/controller/app/embedded_session.py:128
+msgid "Could not stop Waydroid"
+msgstr "Could not stop Cocoon"
+
+#: waydroid_helper/ui/instance_detail_page.py:356
+#: waydroid_helper/extensions/manager.py:478
+msgid "Timed out waiting for the Waydroid session"
+msgstr "Timed out waiting for the Cocoon session"
+
+#: waydroid_helper/ui/props_page.py:176 data/ui/PropsPage.ui:309
+msgid "Choose which GPU should be used by Waydroid"
+msgstr "Choose which GPU should be used by Cocoon"
+
+#: waydroid_helper/ui/props_page.py:211
+#, python-brace-format
+msgid "Waydroid will switch to {0}. Open Android apps will close."
+msgstr "Cocoon will switch to {0}. Open Android apps will close."
+
+#: waydroid_helper/ui/props_page.py:234
+msgid "Open Waydroid to see the active Android graphics settings."
+msgstr "Open Cocoon to see the active Android graphics settings."
+
+#: waydroid_helper/ui/props_page.py:331
+msgid "Waydroid properties in ERROR state, attempting recovery..."
+msgstr "Cocoon properties in ERROR state, attempting recovery..."
+
+#: waydroid_helper/ui/gsf_retriever.py:253
+#: waydroid_helper/extensions/manager.py:476
+msgid "Could not start Waydroid"
+msgstr "Could not start Cocoon"
+
+#: waydroid_helper/ui/gsf_retriever.py:259
+msgid "Timeout waiting for Waydroid to start"
+msgstr "Timeout waiting for Cocoon to start"
+
+#: waydroid_helper/ui/gsf_retriever.py:266
+msgid "Timeout waiting for Waydroid to boot"
+msgstr "Timeout waiting for Cocoon to boot"
+
+#: waydroid_helper/extensions/ui/confirmation.py:27
+msgid ""
+"After this operation, no installed extension will need these system calls. "
+"Keep allowing them in Waydroid or restore their previous seccomp "
+"restrictions?"
+msgstr ""
+"After this operation, no installed extension will need these system calls. "
+"Keep allowing them in Cocoon or restore their previous seccomp restrictions?"
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:118
+msgid "Restart Waydroid?"
+msgstr "Restart Cocoon?"
+
+#: waydroid_helper/extensions/ui/detail_page.py:694
+#, python-brace-format
+msgid "Waydroid Properties ({0})"
+msgstr "Cocoon Properties ({0})"
+
+#: waydroid_helper/extensions/ui/detail_page.py:834
+msgid ""
+"This extension relaxes Waydroid's seccomp filter to allow additional system "
+"calls:"
+msgstr ""
+"This extension relaxes Cocoon's seccomp filter to allow additional system "
+"calls:"
+
+#: waydroid_helper/controller/app/embedded_session.py:50
+msgid "Could not determine the Waydroid session status."
+msgstr "Could not determine the Cocoon session status."
+
+#: waydroid_helper/controller/app/embedded_session.py:60
+msgid "The active Waydroid session changed. Please try again."
+msgstr "The active Cocoon session changed. Please try again."
+
+#: waydroid_helper/controller/app/embedded_session.py:69
+#: waydroid_helper/controller/app/embedded_session.py:92
+#: waydroid_helper/controller/app/embedded_session.py:107
+msgid "Another Waydroid session is running."
+msgstr "Another Cocoon session is running."
+
+#: waydroid_helper/controller/app/embedded_session.py:101
+#, python-format
+msgid "Waydroid exited during startup (status %s)."
+msgstr "Cocoon exited during startup (status %s)."
+
+#: waydroid_helper/controller/app/emulator_display.py:185
+msgid "Could not clear the old Waydroid display size."
+msgstr "Could not clear the old Cocoon display size."
+
+#: waydroid_helper/controller/app/emulator_window.py:92
+#: waydroid_helper/controller/app/emulator_window.py:742
+msgid "Waydroid Emulator"
+msgstr "Cocoon Emulator"
+
+#: waydroid_helper/controller/app/emulator_window.py:345
+msgid ""
+"Opening the emulator will restart the current Waydroid session. Open Android"
+" apps will close."
+msgstr ""
+"Opening the emulator will restart the current Cocoon session. Open Android "
+"apps will close."
+
+#: waydroid_helper/controller/app/emulator_window.py:401
+msgid "Waydroid session ended."
+msgstr "Cocoon session ended."
+
+#: waydroid_helper/controller/app/emulator_window.py:404
+msgid "Timed out waiting for Waydroid."
+msgstr "Timed out waiting for Cocoon."
+
+#: waydroid_helper/controller/app/emulator_window.py:1080
+msgid "Close Waydroid?"
+msgstr "Close Cocoon?"
+
+#: waydroid_helper/controller/xtmapper/repository.py:49
+msgid "Update the XtMapper extension and restart Waydroid to edit controls."
+msgstr "Update the XtMapper extension and restart Cocoon to edit controls."
+
+#: waydroid_helper/controller/xtmapper/repository.py:149
+msgid "Could not contact the XtMapper profile service. Restart Waydroid."
+msgstr "Could not contact the XtMapper profile service. Restart Cocoon."
+
+#: waydroid_helper/controller/xtmapper/service.py:37
+msgid "Restart Waydroid to load the XtMapper extension."
+msgstr "Restart Cocoon to load the XtMapper extension."
+
+#: waydroid_helper/controller/xtmapper/service.py:87
+msgid ""
+"XtMapper did not start. Restart Waydroid after installing the extension."
+msgstr ""
+"XtMapper did not start. Restart Cocoon after installing the extension."
+
+#: data/ui/PropsPage.ui:10
+msgid ""
+"Effective only while Waydroid session is running. Some settings require "
+"restarting the Waydroid session to apply"
+msgstr ""
+"Effective only while Cocoon session is running. Some settings require "
+"restarting the Cocoon session to apply"
+
+#: data/ui/PropsPage.ui:68
+msgid ""
+"Let the Waydroid container sleep (after the display timeout) when no apps "
+"are active"
+msgstr ""
+"Let the Cocoon container sleep (after the display timeout) when no apps are "
+"active"
+
+#: data/ui/PropsPage.ui:244
+msgid ""
+"Configuration options for Waydroid itself. Changes require restarting "
+"Waydroid to take effect"
+msgstr ""
+"Configuration options for Cocoon itself. Changes require restarting Cocoon "
+"to take effect"
+
+#: data/ui/PropsPage.ui:282
+msgid "Path to Waydroid images"
+msgstr "Path to Cocoon images"

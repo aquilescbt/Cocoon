@@ -1,0 +1,66 @@
+From 35a615d6f83900e0889e27c6b18ca64b4c351f1c Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 13:21:46 +0000
+Subject: [PATCH 7/8] CasildaCompositor: hide the cursor when the client sets
+ none
+
+wl_pointer.set_cursor with a NULL surface means the client wants no
+cursor, but it was ignored and the last image stayed on screen. Android
+under Waydroid does this when the pointer has not moved for a while.
+Hide the cursor then, and show a surface that already has an image as
+soon as it is set again.
+---
+ src/casilda-compositor.c | 29 ++++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 8124cc1..db71460 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -2015,8 +2015,17 @@ on_seat_request_cursor (struct wl_listener *listener, void *data)
+   if (focused_client != event->seat_client)
+     return;
+ 
++  /* A NULL surface hides the cursor (wl_pointer.set_cursor). Clients such as
++   * Android's (Waydroid) do it when the pointer has not moved for a while;
++   * the cursor comes back with their next set_cursor. */
+   if (!surface)
+-    return;
++    {
++      casilda_compositor_cursor_handler_remove (priv);
++      g_clear_object (&priv->cursor_gdk_cursor);
++      g_clear_object (&priv->cursor_gdk_texture);
++      gtk_widget_set_cursor_from_name (priv->self, "none");
++      return;
++    }
+ 
+   priv->hotspot_x = event->hotspot_x;
+   priv->hotspot_y = event->hotspot_y;
+@@ -2032,6 +2041,24 @@ on_seat_request_cursor (struct wl_listener *listener, void *data)
+ 
+   priv->on_cursor_surface_destroy.notify = cursor_handle_surface_destroy;
+   wl_signal_add (&surface->events.destroy, &priv->on_cursor_surface_destroy);
++
++  /* A surface that already has its image (set again after being hidden)
++   * is shown now, not only at its next commit */
++  if (surface->current.buffer)
++    {
++      g_autoptr(GdkTexture) tex = casilda_buffer_texture_from_wlr (surface->current.buffer, NULL, NULL);
++
++      if (tex)
++        {
++          g_autoptr(GdkCursor) gdk_cursor = gdk_cursor_new_from_texture (tex, priv->hotspot_x, priv->hotspot_y, NULL);
++
++          texture_debug_add_weak (tex);
++          g_set_object (&priv->cursor_gdk_texture, tex);
++          g_set_object (&priv->cursor_gdk_cursor, gdk_cursor);
++          if (gdk_cursor)
++            gtk_widget_set_cursor (priv->self, priv->cursor_gdk_cursor);
++        }
++    }
+ }
+ 
+ static bool
+-- 
+2.43.0
+

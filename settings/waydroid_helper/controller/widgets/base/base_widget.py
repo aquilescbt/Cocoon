@@ -1,0 +1,492 @@
+#!/usr/bin/env python3
+"""
+基础组件类
+提供可拖动、可调整大小的组件基类
+"""
+
+from __future__ import annotations
+
+from gettext import gettext as _
+from typing import TYPE_CHECKING, Any, Callable, TypedDict
+
+import gi
+
+from waydroid_helper.controller.bindings import BindingRows, default_rows
+from waydroid_helper.controller.widgets.spec import EditingContext, WidgetSpec
+from waydroid_helper.controller.core.runtime import ControllerRuntimeContext
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+gi.require_version("Gdk", "4.0")
+
+from gi.repository import Gdk, GObject, Gtk
+
+from waydroid_helper.controller.core import Event, EventType, KeyCombination
+from waydroid_helper.controller.core.utils import is_point_in_rect
+from waydroid_helper.controller.widgets.base import control_art as art
+from waydroid_helper.controller.widgets.base.edit_controls import EditControlAction
+from waydroid_helper.controller.widgets.base.editable_widget import EditableWidget
+from waydroid_helper.controller.widgets.base.key_capture import KeyCapture
+from waydroid_helper.controller.widgets.base.resize_anchor import ResizeAnchor, SubHandle
+from waydroid_helper.controller.widgets.base.resizer import Resizer
+from waydroid_helper.controller.widgets.base.draw_overlay import snapshot_artwork
+from waydroid_helper.controller.widgets.base.mode_layout import WidgetModeLayout
+from waydroid_helper.controller.widgets.config import (
+    ConfigManager,
+    create_switch_config,
+    create_text_config,
+)
+
+if TYPE_CHECKING:
+    from cairo import Context, Surface
+    from waydroid_helper.controller.core.key_mapping import Activation
+    from waydroid_helper.controller.widgets.config import ConfigItem
+from cairo import FontSlant, FontWeight
+from waydroid_helper.util.numeric import clamp
+
+
+
+class EditableRegion(TypedDict):
+    """可编辑区域类型定义"""
+
+    id: str
+    name: str
+    bounds: tuple[float, float, float, float]
+
+
+class BaseWidget(EditableWidget, ResizeAnchor):
+    """基础可拖动调整大小组件"""
+
+    # 组件元数据 - 子类可以覆盖这些属性
+    WIDGET_NAME = "Base Widget"
+    EDIT_REGION_NAME: str | None = None
+    WIDGET_DESCRIPTION = "Base widget, providing basic drag and select functionality"
+    # Use the control description unless the editor has a more specific next step.
+    PLACED_HINT: str | None = None
+    WIDGET_VERSION = "1.4"
+
+    # 映射模式固定尺寸 - 子类可以覆盖这些值
+    MAPPING_MODE_WIDTH = 50  # 默认映射模式宽度
+    MAPPING_MODE_HEIGHT = 50  # 默认映射模式高度
+    HAS_MAPPING_HINT = True
+    CENTER_MAPPING_HINT = False
+
+    # 按键映射特性 - 子类可以覆盖这个值
+    SPEC: WidgetSpec
+    capture_region: str | None
+
+    SETTINGS_PANEL_AUTO_HIDE = True
+
+    # 定义GObject属性
+    __gtype_name__ = "BaseWidget"
+    __gsignals__ = {"bindings-changed": (GObject.SignalFlags.RUN_LAST, None, ())}
+
+    # 添加mapping_mode属性，用于控制绘制样式
+    mapping_mode = GObject.Property(type=bool, default=False)
+
+    def __init__(
+        self,
+        x:int=0,
+        y:int=0,
+        width:int=150,
+        height:int=100,
+        title:str="Component",
+        text:str="",
+        binding_rows: BindingRows | None = None,
+        min_width:int=100,
+        min_height:int=100,
+        *,
+        runtime_context: ControllerRuntimeContext,
+    ):
+        super().__init__()
+
+        # 基础属性
+        self.original_width:int = width  # 保存原始尺寸
+        self.original_height:int = height
+        self.title:str = title
+        self.text:str = text  # 显示文本，独立于按键映射
+
+        # 编辑模式下的坐标也是业务实际使用的坐标
+        self.x: float = x  # 编辑模式下x坐标
+        self.y: float = y  # 编辑模式下y坐标
+        self.width: float = width  # 编辑模式下宽度
+        self.height: float = height  # 编辑模式下高度
+
+        self.min_width:int = min_width
+        self.min_height:int = min_height
+
+        # 按键映射属性
+        self.editing_context = EditingContext()
+        self.binding_rows = (
+            default_rows(self.SPEC, runtime_context.key_registry) if binding_rows is None else binding_rows
+        )
+
+        # 交互状态
+        self.capture_preview: KeyCombination | None = None
+        self.binding_errors: dict[str, str] = {}
+
+        # 设置大小
+        self.set_size_request(width, height)
+
+        self._mode_layout = WidgetModeLayout()
+        self.runtime_context = runtime_context
+        self.screen_geometry = runtime_context.screen_geometry
+        self.event_bus = runtime_context.event_bus
+        self.pointer_id_manager = runtime_context.pointer_id_manager
+        self.key_registry = runtime_context.key_registry
+        self.config_manager = ConfigManager(self.event_bus)
+
+        self.setup_event_controllers()
+        self.editor = KeyCapture(self) if self.SPEC.editable else None
+        self.resizer = Resizer(self) if self.SPEC.resize is not None else None
+
+    @property
+    def sub_handle(self) -> SubHandle | None:
+        return None
+
+    def resize_strategy(self):
+        return self.SPEC.resize
+
+    def enable_hint_settings(self):
+        if not self.HAS_MAPPING_HINT:
+            return
+        self.add_config_item(
+            create_switch_config("show_hint", _("Show control hint"), True)
+        )
+        self.add_config_item(
+            create_text_config("hint_note", _("Hint label"), "", max_length=40)
+        )
+        self.add_config_change_callback("show_hint", lambda *_: self.queue_draw())
+        self.add_config_change_callback("hint_note", self.refresh_mapping_hint)
+
+    def _mapping_label_width(self) -> int:
+        # Reserve eight pixels per character, eight for each horizontal pad
+        # and four pixels of overflow room for wider glyphs.
+        return max(24, len(self.text or "") * 8 + 16) + 4
+
+    @property
+    def mapping_anchor(self) -> tuple[float, float]:
+        return self.x + self.width / 2, self.y + self.height / 2
+
+    @property
+    def mapping_start_x(self) -> float:
+        return self._mapping_hint_position()[0]
+
+    @property
+    def mapping_start_y(self) -> float:
+        return self._mapping_hint_position()[1]
+
+    def _mapping_hint_position(self) -> tuple[float, float]:
+        width, height = self.MAPPING_MODE_WIDTH, self.MAPPING_MODE_HEIGHT
+        x, y = self.mapping_anchor
+        if self.CENTER_MAPPING_HINT or not self.HAS_MAPPING_HINT:
+            return x - width / 2, y - height / 2
+
+        # A point binding labels its target from the lower right. GTK positions
+        # the entire widget, which also includes transparent padding. Use
+        # the painted badge bounds so switching to a longer key or a custom
+        # note never puts that padding between the target and its label.
+        badge_w, badge_h = self._mapping_badge_size(width, height)
+        view_w, view_h = self.screen_geometry.get_host_resolution()
+        if view_w > 0:
+            x = clamp(x, 0, view_w - badge_w)
+        if view_h > 0:
+            y = clamp(y, 0, view_h - badge_h)
+        return x - (width - badge_w) / 2, y - (height - badge_h) / 2
+
+    def refresh_mapping_hint(self, *_):
+        # A profile can restore its note and recorded endpoint after GTK has
+        # already placed the widget in mapping mode.
+        if self.mapping_mode:
+            self._mode_layout.place_mapping_hint(self)
+        self.queue_draw()
+
+    @property
+    def center_x(self) -> float:
+        return self.x + self.width / 2
+
+    @property
+    def center_y(self) -> float:
+        return self.y + self.height / 2
+
+    @property
+    def center(self) -> tuple[float, float]:
+        return self.center_x, self.center_y
+
+    def set_binding(self, row: str, combo: KeyCombination) -> None:
+        if self.binding_rows[row] == {combo}:
+            return
+        self.binding_rows[row] = {combo}
+        if row == "default":
+            self.text = combo.display_text
+        self.emit("bindings-changed")
+        self.queue_draw()
+
+    def show_binding_errors(self, errors: dict[str, str]) -> None:
+        if self.binding_errors != errors:
+            self.binding_errors = errors
+            self.queue_draw()
+        tips = list(dict.fromkeys(errors.values()))
+        if not tips:
+            for combos in self.binding_rows.values():
+                for combo in combos:
+                    if combo.held:
+                        tips.append(_("Hold %s, then press %s. Only Helper receives the first key.") % (
+                            combo.held.keycap, combo.trigger.keycap
+                        ))
+                    elif combo.unordered and not combo.trigger.name.startswith("Pad_"):
+                        tips.append(_("Legacy combination. Record it again to set the key order."))
+        self.set_tooltip_text("\n".join(tips) or None)
+
+    def configure_editor(self, context: EditingContext) -> None:
+        self.editing_context = context
+
+    def prepare_settings(self) -> None:
+        """Refresh device-dependent settings immediately before opening the panel."""
+
+    def initialize_bindings(self) -> None:
+        for combo in self.binding_rows.get("default", ()):
+            if self.text and combo.matches_saved_label(self.text):
+                self.text = combo.display_text
+                break
+            if not self.text:
+                self.text = combo.display_text
+                break
+
+    def restore_config(self, config, scale_x: float, scale_y: float) -> None:
+        self.config_manager.deserialize(config)
+
+    def add_config_item(self, config_item: "ConfigItem") -> None:
+        """添加配置项"""
+        self.config_manager.add_config(config_item)
+
+    def get_config_manager(self) -> ConfigManager:
+        """获取配置管理器"""
+        return self.config_manager
+
+    def set_config_value(self, key: str, value: Any) -> bool:
+        """设置配置值"""
+        return self.config_manager.set_value(key, value)
+
+    def get_config_value(self, key: str) -> Any:
+        """获取配置值"""
+        return self.config_manager.get_value(key)
+
+    def add_config_change_callback(self, key: str, callback: Callable[[str, Any, bool], None]) -> None:
+        """添加配置变更回调"""
+        self.config_manager.add_change_callback(key, callback)
+
+    def setup_event_controllers(self):
+        """设置基础事件控制器 - 只处理widget特定的事件"""
+        # 使组件可获得焦点（用于键盘事件）
+        self.set_focusable(True)
+
+        # 添加删除按钮的鼠标事件控制器
+        self._motion_controller = Gtk.EventControllerMotion.new()
+        self._motion_controller.connect("motion", self._on_motion)
+        self._motion_controller.connect("leave", self._on_leave)
+        # click
+        self._click_controller = Gtk.GestureClick.new()
+        self._click_controller.set_button(Gdk.BUTTON_PRIMARY)  # 只处理左键
+        self._click_controller.connect("pressed", self._on_clicked)
+        self.add_controller(self._motion_controller)
+        self.add_controller(self._click_controller)
+
+    @property
+    def edit_controls_visible(self) -> bool:
+        return not self.mapping_mode and super().edit_controls_visible
+
+    def _on_clicked(self, controller, n_press, x, y):
+        if self.mapping_mode:
+            return False
+        if not self.adjust_at(x, y):
+            action = self.edit_action_at(x, y)
+            if action is EditControlAction.DELETE:
+                self.event_bus.emit(Event(EventType.DELETE_WIDGET, self, self))
+            elif action is EditControlAction.SETTINGS:
+                self.event_bus.emit(Event(EventType.SETTINGS_WIDGET, self, self.SETTINGS_PANEL_AUTO_HIDE))
+            else:
+                return False
+        controller.set_state(Gtk.EventSequenceState.CLAIMED)
+        return True
+
+    def adjust_at(self, x, y):
+        return False
+
+    def _on_motion(self, controller, x, y):
+        if not self.mapping_mode:
+            region = self.get_region_at_position(x, y)
+            self.update_hover(x, y, region["id"] if region else None)
+
+    def _on_leave(self, controller):
+        self.clear_hover()
+
+    def do_snapshot(self, snapshot: Gtk.Snapshot) -> None:
+        # Omit invisible hints before creating a render node. A transparent
+        # bitmap still costs a texture and a blend over the moving guest.
+        # Keeping the widget allocated preserves input and target geometry.
+        if self.mapping_mode:
+            if self.HAS_MAPPING_HINT and self.get_config_value("show_hint") is not False:
+                snapshot_artwork(self, snapshot, self._draw_hint)
+            return
+        self.snapshot_editor(snapshot)
+
+    def snapshot_editor(self, snapshot: Gtk.Snapshot) -> None:
+        super().snapshot_editor(snapshot)
+        if self.is_selected:
+            resize = self.resizer
+            if resize is not None:
+                resize.snapshot_handles(snapshot)
+
+    def _draw_hint(self, cr, width: int, height: int) -> None:
+        note = self.get_config_value("hint_note")
+        if note:
+            # Fit the custom hint into the existing mapping badge. The
+            # control's Android target geometry is independent of the text.
+            badge_w, badge_h = self._mapping_badge_size(width, height)
+            art.rounded(
+                cr, (width - badge_w) / 2, (height - badge_h) / 2, badge_w, badge_h, 8
+            )
+            cr.set_source_rgba(.16, .17, .18, .80)
+            cr.fill()
+            from gi.repository import Pango, PangoCairo
+
+            layout = self.create_pango_layout(note)
+            layout.set_width(width * Pango.SCALE)
+            layout.set_alignment(Pango.Alignment.CENTER)
+            layout.set_ellipsize(Pango.EllipsizeMode.END)
+            cr.set_source_rgb(1, 1, 1)
+            cr.move_to(0, max(0, (height - layout.get_pixel_size()[1]) / 2))
+            PangoCairo.show_layout(cr, layout)
+        else:
+            self.draw_mapping_mode(cr, width, height)
+
+    def draw_bindings(self, cr: Context[Surface], width: int, height: int) -> None:
+        if self.editor is not None:
+            from waydroid_helper.controller.widgets.base import binding_art
+            for region in self.get_editable_regions():
+                binding_art.paint(self, cr, region)
+        else:
+            self.draw_text_content(cr, width, height)
+            if self.binding_errors:
+                self._draw_conflict(cr, 2, 2, width - 4, height - 4)
+
+    def draw_keycap(self, cr, ident, cap, *, compact=False):
+        super().draw_keycap(cr, ident, cap, compact=compact)
+        if not compact and ident in self.binding_errors:
+            self._draw_conflict(cr, cap.cx - cap.width / 2, cap.cy - cap.height / 2, cap.width, cap.height)
+
+    @staticmethod
+    def _draw_conflict(cr, x, y, width, height):
+        cr.save()
+        art.rounded(cr, x, y, width, height, 5)
+        cr.set_source_rgb(1, 0.26, 0.28)
+        cr.set_line_width(2)
+        cr.stroke()
+        cr.restore()
+
+    def draw_text_content(self, cr:'Context[Surface]', width:int, height:int)->None:
+        """绘制文本内容 - 公共逻辑"""
+        if self.text:
+            raise NotImplementedError("子类必须实现draw_text_content方法")
+        elif self.title and self.title != "组件":
+            # 如果没有text但有标题，绘制标题
+            cr.set_source_rgba(0, 0, 0, 1)
+            cr.select_font_face("Arial", FontSlant.NORMAL, FontWeight.BOLD)
+            cr.set_font_size(12)
+            text_extents = cr.text_extents(self.title)
+            x = (width - text_extents.width) / 2
+            y = (height + text_extents.height) / 2
+            cr.move_to(x, y)
+            cr.show_text(self.title)
+
+    def draw_mapping_mode(self, cr:'Context[Surface]', width:int, height:int)->None:
+        """映射模式下的精简绘制"""
+        # 绘制统一的背景
+        self.draw_mapping_mode_background(cr, width, height)
+
+        # 调用子类的映射模式内容绘制
+        self.draw_mapping_mode_content(cr, width, height)
+
+    def _mapping_badge_size(self, width, height):
+        if self.get_config_value("hint_note"):
+            return width - 2, height - 2
+        return min(width - 2, max(18, len(self.text or "") * 8 + 10)), min(height - 2, 20)
+
+    def draw_mapping_mode_background(self, cr, width, height):
+        cap_width, cap_height = self._mapping_badge_size(width, height)
+        art.rounded(cr, (width-cap_width)/2, (height-cap_height)/2,
+                    cap_width, cap_height, cap_height/2)
+        cr.set_source_rgba(*art.HINT)
+        cr.fill()
+
+    def draw_mapping_mode_content(self, cr, width, height):
+        text = self.text or ""
+        labels = self.key_registry.keycap_labels
+        if labels:
+            # Layouts store a portable caption alongside the binding. Translate
+            # generated captions at paint time so custom text and profile files
+            # survive switching between controllers.
+            for combo in self.binding_rows.get("default", ()):
+                if text == combo.display_text:
+                    text = combo.format_keycap(labels)
+                    break
+        art.caption(cr, width / 2, height / 2, text, 11)
+
+    def set_mapping_mode(self, mapping_mode: bool)->None:
+        """设置映射模式"""
+        if mapping_mode:
+            self.set_tooltip_text(None)
+        self._mode_layout.set_mapping_mode(self, mapping_mode)
+
+    def get_widget_bounds(self):
+        """获取widget的边界信息"""
+        return self._mode_layout.get_widget_bounds(self)
+
+    def on_widget_double_clicked(self, x, y):
+        """Bind the overlay editor's full hit region, including multi-region controls."""
+        behavior = self.editor
+        if behavior:
+            for region in self.get_editable_regions():
+                if is_point_in_rect(x, y, *region["bounds"]):
+                    behavior.capture_region(region)
+                    return
+
+    def on_key_triggered(self, event: Activation) -> bool:
+        """Start a gesture for the selected row. Return whether it was accepted."""
+        raise NotImplementedError
+
+    def on_key_released(self, event: Activation) -> None:
+        """The last input holding this row has been released. One-shot actions can ignore it."""
+
+    def on_pointer_motion(self, position: tuple[int, int]) -> None:
+        """Steer a gesture for a control declared with follows_pointer."""
+        raise NotImplementedError
+
+    def stop_gesture(self) -> None:
+        """Release ongoing input on focus loss. Stateless controls need no cleanup."""
+
+    def get_editable_regions(self) -> list[EditableRegion]:
+        """Expose the whole widget for editing unless a control has custom hit regions."""
+        return [EditableRegion(
+            id="default",
+            name=self.EDIT_REGION_NAME or self.WIDGET_NAME,
+            bounds=(0, 0, self.width, self.height),
+        )]
+
+    def get_region_at_position(self, x:int|float, y:int|float) -> EditableRegion|None:
+        """获取指定位置的区域ID - 支持多区域编辑的widget应重写此方法"""
+        from waydroid_helper.controller.widgets.base import binding_art
+        if self.editor is not None:
+            for region in self.get_editable_regions():
+                if binding_art.keycap(self, region).contains(x, y):
+                    return region
+        return None
+
+    def on_delete(self):
+        """Widget被删除时的清理方法"""
+        self.set_selected(False)
+        self.pointer_id_manager.release(self)
+
+        # 清理事件总线订阅
+        self.event_bus.unsubscribe_by_subscriber(self)

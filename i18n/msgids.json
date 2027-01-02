@@ -1,0 +1,4942 @@
+[
+{
+"i": 0,
+"ctx": null,
+"id": "Cocoon Settings is based on Waydroid Helper by rikka (ayasa520).",
+"pl": null,
+"flags": []
+},
+{
+"i": 1,
+"ctx": null,
+"id": "_Preferences",
+"pl": null,
+"flags": []
+},
+{
+"i": 2,
+"ctx": null,
+"id": "_About Cocoon Settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 3,
+"ctx": null,
+"id": "Home",
+"pl": null,
+"flags": []
+},
+{
+"i": 4,
+"ctx": null,
+"id": "Key Mapper",
+"pl": null,
+"flags": []
+},
+{
+"i": 5,
+"ctx": null,
+"id": "Show legacy key mapping window in instance details",
+"pl": null,
+"flags": []
+},
+{
+"i": 6,
+"ctx": null,
+"id": "Preferences",
+"pl": null,
+"flags": []
+},
+{
+"i": 7,
+"ctx": null,
+"id": "Connected",
+"pl": null,
+"flags": []
+},
+{
+"i": 8,
+"ctx": null,
+"id": "Waydroid session is running",
+"pl": null,
+"flags": []
+},
+{
+"i": 9,
+"ctx": null,
+"id": "Stopped",
+"pl": null,
+"flags": []
+},
+{
+"i": 10,
+"ctx": null,
+"id": "Waydroid session is stopped",
+"pl": null,
+"flags": []
+},
+{
+"i": 11,
+"ctx": null,
+"id": "Uninitialized",
+"pl": null,
+"flags": []
+},
+{
+"i": 12,
+"ctx": null,
+"id": "Waydroid is not initialized",
+"pl": null,
+"flags": []
+},
+{
+"i": 13,
+"ctx": null,
+"id": "Loading",
+"pl": null,
+"flags": []
+},
+{
+"i": 14,
+"ctx": null,
+"id": "Shared folders need the host mount and monitor services, and bindfs.",
+"pl": null,
+"flags": []
+},
+{
+"i": 15,
+"ctx": null,
+"id": "This action needs the Cocoon Settings CLI on the host.",
+"pl": null,
+"flags": []
+},
+{
+"i": 16,
+"ctx": null,
+"id": "Host components required",
+"pl": null,
+"flags": []
+},
+{
+"i": 17,
+"ctx": null,
+"id": "Install waydroid-helper-host.tar.gz from this Flatpak, then try again. You can copy the commands to run in a host terminal. If your distribution manages Cocoon, use its package manager.",
+"pl": null,
+"flags": []
+},
+{
+"i": 18,
+"ctx": null,
+"id": "Close",
+"pl": null,
+"flags": []
+},
+{
+"i": 19,
+"ctx": null,
+"id": "Copy Install Commands",
+"pl": null,
+"flags": []
+},
+{
+"i": 20,
+"ctx": null,
+"id": "Could not check host components",
+"pl": null,
+"flags": []
+},
+{
+"i": 21,
+"ctx": null,
+"id": "Instance Details",
+"pl": null,
+"flags": []
+},
+{
+"i": 22,
+"ctx": null,
+"id": "Details",
+"pl": null,
+"flags": []
+},
+{
+"i": 23,
+"ctx": null,
+"id": "Settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 24,
+"ctx": null,
+"id": "Loading Settings...",
+"pl": null,
+"flags": []
+},
+{
+"i": 25,
+"ctx": null,
+"id": "Extras",
+"pl": null,
+"flags": []
+},
+{
+"i": 26,
+"ctx": null,
+"id": "Loading Extras...",
+"pl": null,
+"flags": []
+},
+{
+"i": 27,
+"ctx": null,
+"id": "Scripts",
+"pl": null,
+"flags": []
+},
+{
+"i": 28,
+"ctx": null,
+"id": "Loading Scripts...",
+"pl": null,
+"flags": []
+},
+{
+"i": 29,
+"ctx": null,
+"id": "Click to refresh extension list",
+"pl": null,
+"flags": []
+},
+{
+"i": 30,
+"ctx": null,
+"id": "Restart the systemd user service immediately",
+"pl": null,
+"flags": []
+},
+{
+"i": 31,
+"ctx": null,
+"id": "Key Mapping Window (Legacy)",
+"pl": null,
+"flags": []
+},
+{
+"i": 32,
+"ctx": null,
+"id": "Manage key mapping overlay window for game control",
+"pl": null,
+"flags": []
+},
+{
+"i": 33,
+"ctx": null,
+"id": "Key Mapping Settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 34,
+"ctx": null,
+"id": "Open",
+"pl": null,
+"flags": []
+},
+{
+"i": 35,
+"ctx": null,
+"id": "Key Mapping Window",
+"pl": null,
+"flags": []
+},
+{
+"i": 36,
+"ctx": null,
+"id": "Use Android and its key mappings together in a Casilda window.",
+"pl": null,
+"flags": []
+},
+{
+"i": 37,
+"ctx": null,
+"id": "Close Key Mapping Window",
+"pl": null,
+"flags": []
+},
+{
+"i": 38,
+"ctx": null,
+"id": "Choose how to close the key mapping window",
+"pl": null,
+"flags": []
+},
+{
+"i": 39,
+"ctx": null,
+"id": "Cancel",
+"pl": null,
+"flags": []
+},
+{
+"i": 40,
+"ctx": null,
+"id": "Close Key Mapping Only",
+"pl": null,
+"flags": []
+},
+{
+"i": 41,
+"ctx": null,
+"id": "Close and Stop Session",
+"pl": null,
+"flags": []
+},
+{
+"i": 42,
+"ctx": null,
+"id": "Emulator process exited with status %s.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 43,
+"ctx": null,
+"id": "Could not open the emulator",
+"pl": null,
+"flags": []
+},
+{
+"i": 44,
+"ctx": null,
+"id": "OK",
+"pl": null,
+"flags": []
+},
+{
+"i": 45,
+"ctx": null,
+"id": "Session Will Be Stopped",
+"pl": null,
+"flags": []
+},
+{
+"i": 46,
+"ctx": null,
+"id": "Cage is enabled and Waydroid session is running. Opening the key mapping window will stop the current session.\n\nDo you want to continue?",
+"pl": null,
+"flags": []
+},
+{
+"i": 47,
+"ctx": null,
+"id": "Continue",
+"pl": null,
+"flags": []
+},
+{
+"i": 48,
+"ctx": null,
+"id": "Could not stop Waydroid",
+"pl": null,
+"flags": []
+},
+{
+"i": 49,
+"ctx": null,
+"id": "Timed out waiting for the Waydroid session",
+"pl": null,
+"flags": []
+},
+{
+"i": 50,
+"ctx": null,
+"id": "Cage exited unexpectly.\n\n{0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 51,
+"ctx": null,
+"id": "Android did not finish booting",
+"pl": null,
+"flags": []
+},
+{
+"i": 52,
+"ctx": null,
+"id": "Error",
+"pl": null,
+"flags": []
+},
+{
+"i": 53,
+"ctx": null,
+"id": "Failed to open key mapping window:\n\n{0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 54,
+"ctx": null,
+"id": "Key Mapping Preferences",
+"pl": null,
+"flags": []
+},
+{
+"i": 55,
+"ctx": null,
+"id": "Failed to open key mapping preferences dialog:\n\n{0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 56,
+"ctx": null,
+"id": "Google Play Services",
+"pl": null,
+"flags": []
+},
+{
+"i": 57,
+"ctx": null,
+"id": "GSF ID Retriever",
+"pl": null,
+"flags": []
+},
+{
+"i": 58,
+"ctx": null,
+"id": "Retrieve Google Services Framework ID for Google Play registration",
+"pl": null,
+"flags": []
+},
+{
+"i": 59,
+"ctx": null,
+"id": "Retrieve GSF ID",
+"pl": null,
+"flags": []
+},
+{
+"i": 60,
+"ctx": null,
+"id": "Restart the session to apply the changes",
+"pl": null,
+"flags": []
+},
+{
+"i": 61,
+"ctx": null,
+"id": "Save and restart the container",
+"pl": null,
+"flags": []
+},
+{
+"i": 62,
+"ctx": null,
+"id": "Graphics details",
+"pl": null,
+"flags": []
+},
+{
+"i": 63,
+"ctx": null,
+"id": "GPU unavailable",
+"pl": null,
+"flags": []
+},
+{
+"i": 64,
+"ctx": null,
+"id": "Select a native GPU to uninstall the graphics extension.",
+"pl": null,
+"flags": []
+},
+{
+"i": 65,
+"ctx": null,
+"id": "Selecting a GPU with an extension opens the installation dialog.",
+"pl": null,
+"flags": []
+},
+{
+"i": 66,
+"ctx": null,
+"id": "Choose which GPU should be used by Waydroid",
+"pl": null,
+"flags": []
+},
+{
+"i": 67,
+"ctx": null,
+"id": "Waydroid will switch to {0}. Open Android apps will close.",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 68,
+"ctx": null,
+"id": "Vendor build: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 69,
+"ctx": null,
+"id": "Unknown",
+"pl": null,
+"flags": []
+},
+{
+"i": 70,
+"ctx": null,
+"id": "Render node",
+"pl": null,
+"flags": []
+},
+{
+"i": 71,
+"ctx": null,
+"id": "Open Waydroid to see the active Android graphics settings.",
+"pl": null,
+"flags": []
+},
+{
+"i": 72,
+"ctx": null,
+"id": "Privileged properties in ERROR state, attempting recovery...",
+"pl": null,
+"flags": []
+},
+{
+"i": 73,
+"ctx": null,
+"id": "Waydroid properties in ERROR state, attempting recovery...",
+"pl": null,
+"flags": []
+},
+{
+"i": 74,
+"ctx": null,
+"id": "Invalid images path",
+"pl": null,
+"flags": []
+},
+{
+"i": 75,
+"ctx": null,
+"id": "Shared Folders",
+"pl": null,
+"flags": []
+},
+{
+"i": 76,
+"ctx": null,
+"id": "Mount service update required",
+"pl": null,
+"flags": []
+},
+{
+"i": 77,
+"ctx": null,
+"id": "The running waydroid-mount.service is outdated. Restart it with 'sudo systemctl restart waydroid-mount.service' and try again.",
+"pl": null,
+"flags": []
+},
+{
+"i": 78,
+"ctx": null,
+"id": "Failed to add shared folder",
+"pl": null,
+"flags": []
+},
+{
+"i": 79,
+"ctx": null,
+"id": "Legacy shared folders found",
+"pl": null,
+"flags": []
+},
+{
+"i": 80,
+"ctx": null,
+"id": "Authorize once to migrate {count} existing shared folder(s) to the system mount service.",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 81,
+"ctx": null,
+"id": "Migrate",
+"pl": null,
+"flags": []
+},
+{
+"i": 82,
+"ctx": null,
+"id": "Failed to migrate legacy shared folders",
+"pl": null,
+"flags": []
+},
+{
+"i": 83,
+"ctx": null,
+"id": "Failed to remove shared folder {target}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 84,
+"ctx": null,
+"id": "Use the button below to add your first shared folder. For file sharing to work, you need to have <a href='https://bindfs.org/'>bindfs</a> installed.",
+"pl": null,
+"flags": []
+},
+{
+"i": 85,
+"ctx": null,
+"id": "Obtain your Google Services Framework (GSF) Android ID for device registration.",
+"pl": null,
+"flags": []
+},
+{
+"i": 86,
+"ctx": null,
+"id": "Retrieve",
+"pl": null,
+"flags": []
+},
+{
+"i": 87,
+"ctx": null,
+"id": "GSF ID Retrieved",
+"pl": null,
+"flags": []
+},
+{
+"i": 88,
+"ctx": null,
+"id": "After registration, please clear data for Google Play Services and Google Play Store, then wait for a while.",
+"pl": null,
+"flags": []
+},
+{
+"i": 89,
+"ctx": null,
+"id": "Clear Package Data",
+"pl": null,
+"flags": []
+},
+{
+"i": 90,
+"ctx": null,
+"id": "Copy",
+"pl": null,
+"flags": []
+},
+{
+"i": 91,
+"ctx": null,
+"id": "Open registration page",
+"pl": null,
+"flags": []
+},
+{
+"i": 92,
+"ctx": null,
+"id": "Done",
+"pl": null,
+"flags": []
+},
+{
+"i": 93,
+"ctx": null,
+"id": "Retry",
+"pl": null,
+"flags": []
+},
+{
+"i": 94,
+"ctx": null,
+"id": "Could not start Waydroid",
+"pl": null,
+"flags": []
+},
+{
+"i": 95,
+"ctx": null,
+"id": "Timeout waiting for Waydroid to start",
+"pl": null,
+"flags": []
+},
+{
+"i": 96,
+"ctx": null,
+"id": "Timeout waiting for Waydroid to boot",
+"pl": null,
+"flags": []
+},
+{
+"i": 97,
+"ctx": null,
+"id": "Copied",
+"pl": null,
+"flags": []
+},
+{
+"i": 98,
+"ctx": null,
+"id": "GSF ID copied to clipboard!",
+"pl": null,
+"flags": []
+},
+{
+"i": 99,
+"ctx": null,
+"id": "Clearing...",
+"pl": null,
+"flags": []
+},
+{
+"i": 100,
+"ctx": null,
+"id": "Failed to clear package data: {error}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 101,
+"ctx": null,
+"id": "Success",
+"pl": null,
+"flags": []
+},
+{
+"i": 102,
+"ctx": null,
+"id": "Package data cleared successfully! Please wait for a while before using Google services.",
+"pl": null,
+"flags": []
+},
+{
+"i": 103,
+"ctx": null,
+"id": "Confirm",
+"pl": null,
+"flags": []
+},
+{
+"i": 104,
+"ctx": null,
+"id": "Default Input Handler",
+"pl": null,
+"flags": []
+},
+{
+"i": 105,
+"ctx": null,
+"id": "Configure default keyboard and mouse input behavior",
+"pl": null,
+"flags": []
+},
+{
+"i": 106,
+"ctx": null,
+"id": "Cage Settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 107,
+"ctx": null,
+"id": "Configure cage functionality. You can download prebuilt cage from: <a href='https://github.com/waydroid-helper/cage/releases'>https://github.com/waydroid-helper/cage/releases</a>",
+"pl": null,
+"flags": []
+},
+{
+"i": 108,
+"ctx": null,
+"id": "Enable Cage",
+"pl": null,
+"flags": []
+},
+{
+"i": 109,
+"ctx": null,
+"id": "Enable cage for key mapping",
+"pl": null,
+"flags": []
+},
+{
+"i": 110,
+"ctx": null,
+"id": "Cage Executable",
+"pl": null,
+"flags": []
+},
+{
+"i": 111,
+"ctx": null,
+"id": "Path to cage executable",
+"pl": null,
+"flags": []
+},
+{
+"i": 112,
+"ctx": null,
+"id": "Choose executable file",
+"pl": null,
+"flags": []
+},
+{
+"i": 113,
+"ctx": null,
+"id": "Window Size",
+"pl": null,
+"flags": []
+},
+{
+"i": 114,
+"ctx": null,
+"id": "Cage window size",
+"pl": null,
+"flags": []
+},
+{
+"i": 115,
+"ctx": null,
+"id": "Logical Resolution",
+"pl": null,
+"flags": []
+},
+{
+"i": 116,
+"ctx": null,
+"id": "Cage logical resolution",
+"pl": null,
+"flags": []
+},
+{
+"i": 117,
+"ctx": null,
+"id": "Scale",
+"pl": null,
+"flags": []
+},
+{
+"i": 118,
+"ctx": null,
+"id": "Cage display scale percentage",
+"pl": null,
+"flags": []
+},
+{
+"i": 119,
+"ctx": null,
+"id": "Refresh Rate",
+"pl": null,
+"flags": []
+},
+{
+"i": 120,
+"ctx": null,
+"id": "Cage display refresh rate (Hz)",
+"pl": null,
+"flags": []
+},
+{
+"i": 121,
+"ctx": null,
+"id": "Socket Name",
+"pl": null,
+"flags": []
+},
+{
+"i": 122,
+"ctx": null,
+"id": "Custom socket name (default: waydroid-0)",
+"pl": null,
+"flags": []
+},
+{
+"i": 123,
+"ctx": null,
+"id": "Hide Title Bar",
+"pl": null,
+"flags": []
+},
+{
+"i": 124,
+"ctx": null,
+"id": "Hide cage window title bar (X11 backend only)",
+"pl": null,
+"flags": []
+},
+{
+"i": 125,
+"ctx": null,
+"id": "Confine Pointer",
+"pl": null,
+"flags": []
+},
+{
+"i": 126,
+"ctx": null,
+"id": "Confine mouse pointer within cage window",
+"pl": null,
+"flags": []
+},
+{
+"i": 127,
+"ctx": null,
+"id": "Choose Cage Executable",
+"pl": null,
+"flags": []
+},
+{
+"i": 128,
+"ctx": null,
+"id": "Natural Scroll",
+"pl": null,
+"flags": []
+},
+{
+"i": 129,
+"ctx": null,
+"id": "Use natural mouse wheel scrolling",
+"pl": null,
+"flags": []
+},
+{
+"i": 130,
+"ctx": null,
+"id": "Mouse Hover",
+"pl": null,
+"flags": []
+},
+{
+"i": 131,
+"ctx": null,
+"id": "Enabling hover may affect key mapping",
+"pl": null,
+"flags": []
+},
+{
+"i": 132,
+"ctx": null,
+"id": "Mixed",
+"pl": null,
+"flags": []
+},
+{
+"i": 133,
+"ctx": null,
+"id": "Text",
+"pl": null,
+"flags": []
+},
+{
+"i": 134,
+"ctx": null,
+"id": "Raw",
+"pl": null,
+"flags": []
+},
+{
+"i": 135,
+"ctx": null,
+"id": "Keyboard Inject Mode",
+"pl": null,
+"flags": []
+},
+{
+"i": 136,
+"ctx": null,
+"id": "Keyboard injection mode",
+"pl": null,
+"flags": []
+},
+{
+"i": 137,
+"ctx": null,
+"id": "Left stick",
+"pl": null,
+"flags": []
+},
+{
+"i": 138,
+"ctx": null,
+"id": "Right stick",
+"pl": null,
+"flags": []
+},
+{
+"i": 139,
+"ctx": null,
+"id": "%s button",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 140,
+"ctx": null,
+"id": "Controller name",
+"pl": null,
+"flags": []
+},
+{
+"i": 141,
+"ctx": null,
+"id": "Advanced settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 142,
+"ctx": null,
+"id": "Use Nintendo button layout",
+"pl": null,
+"flags": []
+},
+{
+"i": 143,
+"ctx": null,
+"id": "Swap A with B and X with Y for mapping and key capture.",
+"pl": null,
+"flags": []
+},
+{
+"i": 144,
+"ctx": null,
+"id": "Test device input",
+"pl": null,
+"flags": []
+},
+{
+"i": 145,
+"ctx": null,
+"id": "Start test",
+"pl": null,
+"flags": []
+},
+{
+"i": 146,
+"ctx": null,
+"id": "Back",
+"pl": null,
+"flags": []
+},
+{
+"i": 147,
+"ctx": null,
+"id": "Default",
+"pl": null,
+"flags": []
+},
+{
+"i": 148,
+"ctx": null,
+"id": "Cage is enabled, but the Cage executable path is empty. Open Key Mapping Settings and choose the Cage executable.",
+"pl": null,
+"flags": []
+},
+{
+"i": 149,
+"ctx": null,
+"id": "Cage executable does not exist: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 150,
+"ctx": null,
+"id": "Cage executable is not executable: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 151,
+"ctx": null,
+"id": "Cage executable was not found in PATH: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 152,
+"ctx": null,
+"id": "Administrator authorization was cancelled.",
+"pl": null,
+"flags": []
+},
+{
+"i": 153,
+"ctx": null,
+"id": "View Script Info",
+"pl": null,
+"flags": []
+},
+{
+"i": 154,
+"ctx": null,
+"id": "Run Script",
+"pl": null,
+"flags": []
+},
+{
+"i": 155,
+"ctx": null,
+"id": "Available Scripts",
+"pl": null,
+"flags": []
+},
+{
+"i": 156,
+"ctx": null,
+"id": "No Scripts Found",
+"pl": null,
+"flags": []
+},
+{
+"i": 157,
+"ctx": null,
+"id": "No scripts found in the scripts directory",
+"pl": null,
+"flags": []
+},
+{
+"i": 158,
+"ctx": null,
+"id": "Create script folders in: {script_dir}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 159,
+"ctx": null,
+"id": "Refresh Scripts",
+"pl": null,
+"flags": []
+},
+{
+"i": 160,
+"ctx": null,
+"id": "Script execution completed. You can close this window.",
+"pl": null,
+"flags": []
+},
+{
+"i": 161,
+"ctx": null,
+"id": "Confirm Close",
+"pl": null,
+"flags": []
+},
+{
+"i": 162,
+"ctx": null,
+"id": "Script '{script_name}' is still running.\nForce closing will terminate the running script.\n\nAre you sure you want to close?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 163,
+"ctx": null,
+"id": "Script Error",
+"pl": null,
+"flags": []
+},
+{
+"i": 164,
+"ctx": null,
+"id": "Script executable not found: {}",
+"pl": null,
+"flags": []
+},
+{
+"i": 165,
+"ctx": null,
+"id": "Failed to run script: {}",
+"pl": null,
+"flags": []
+},
+{
+"i": 166,
+"ctx": null,
+"id": "Script Information",
+"pl": null,
+"flags": []
+},
+{
+"i": 167,
+"ctx": null,
+"id": "Failed to show script info: {}",
+"pl": null,
+"flags": []
+},
+{
+"i": 168,
+"ctx": null,
+"id": "Hardware architecture mismatch. Supported: {0}, Current: {1}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 169,
+"ctx": null,
+"id": "Android version mismatch. Supported: {0}, Current: {1}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 170,
+"ctx": null,
+"id": "This release declares an invalid minimum Helper version.",
+"pl": null,
+"flags": []
+},
+{
+"i": 171,
+"ctx": null,
+"id": "Requires Waydroid Helper {0} or later (Cocoon Settings is based on it). The current version is unknown.",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 172,
+"ctx": null,
+"id": "Requires Waydroid Helper {0} or later (Cocoon Settings is based on it). You have {1}. Update Cocoon to continue.",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 173,
+"ctx": null,
+"id": "Could not refresh the extension catalog.",
+"pl": null,
+"flags": []
+},
+{
+"i": 174,
+"ctx": null,
+"id": "Operation cancelled",
+"pl": null,
+"flags": []
+},
+{
+"i": 175,
+"ctx": null,
+"id": "Operation failed: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 176,
+"ctx": null,
+"id": "Uninstalled",
+"pl": null,
+"flags": []
+},
+{
+"i": 177,
+"ctx": null,
+"id": "Completed",
+"pl": null,
+"flags": []
+},
+{
+"i": 178,
+"ctx": null,
+"id": "Package is missing the following systemd user units. {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 179,
+"ctx": null,
+"id": "Another installed extension owns the following systemd user units. {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 180,
+"ctx": null,
+"id": "{0} failed with exit code {1}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 181,
+"ctx": null,
+"id": "Unexpected transaction phase",
+"pl": null,
+"flags": []
+},
+{
+"i": 182,
+"ctx": null,
+"id": "Executing {0} ({1}/{2})...",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 183,
+"ctx": null,
+"id": "Privileged transaction failed with exit code {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 184,
+"ctx": null,
+"id": "Invalid extension setting.",
+"pl": null,
+"flags": []
+},
+{
+"i": 185,
+"ctx": null,
+"id": "The installed extension changed. Reopen its settings.",
+"pl": null,
+"flags": []
+},
+{
+"i": 186,
+"ctx": null,
+"id": "Could not save extension settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 187,
+"ctx": null,
+"id": "The installation plan changed. Select the release again.",
+"pl": null,
+"flags": []
+},
+{
+"i": 188,
+"ctx": null,
+"id": "Conflicting extensions installed: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 189,
+"ctx": null,
+"id": "Downloading {0} {1}...",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 190,
+"ctx": null,
+"id": "Downloading {0} ({1:.1f} / {2:.1f} MB)",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 191,
+"ctx": null,
+"id": "Downloading {0} ({1:.1f} MB)",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 192,
+"ctx": null,
+"id": "Building package in fakeroot...",
+"pl": null,
+"flags": []
+},
+{
+"i": 193,
+"ctx": null,
+"id": "Package build failed with exit code {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 194,
+"ctx": null,
+"id": "Uninstalling {0}...",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 195,
+"ctx": null,
+"id": "The user unit {0} is already installed outside this extension. Remove it with its original installer first.",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 196,
+"ctx": null,
+"id": "The systemd user unit {0} already points to {1}.",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 197,
+"ctx": null,
+"id": "Unknown Extension",
+"pl": null,
+"flags": []
+},
+{
+"i": 198,
+"ctx": null,
+"id": "Unavailable in catalog",
+"pl": null,
+"flags": []
+},
+{
+"i": 199,
+"ctx": null,
+"id": "Conflict",
+"pl": null,
+"flags": []
+},
+{
+"i": 200,
+"ctx": null,
+"id": "Incompatible",
+"pl": null,
+"flags": []
+},
+{
+"i": 201,
+"ctx": null,
+"id": "Update",
+"pl": null,
+"flags": []
+},
+{
+"i": 202,
+"ctx": null,
+"id": "Uninstall",
+"pl": null,
+"flags": []
+},
+{
+"i": 203,
+"ctx": null,
+"id": "More actions",
+"pl": null,
+"flags": []
+},
+{
+"i": 204,
+"ctx": null,
+"id": "No Extensions Installed",
+"pl": null,
+"flags": []
+},
+{
+"i": 205,
+"ctx": null,
+"id": "Browse available extensions to install ARM translation, Google Apps, MicroG, root managers, launchers, and more.",
+"pl": null,
+"flags": []
+},
+{
+"i": 206,
+"ctx": null,
+"id": "Browse Extensions",
+"pl": null,
+"flags": []
+},
+{
+"i": 207,
+"ctx": null,
+"id": "Search extensions",
+"pl": null,
+"flags": []
+},
+{
+"i": 208,
+"ctx": null,
+"id": "Category",
+"pl": null,
+"flags": []
+},
+{
+"i": 209,
+"ctx": null,
+"id": "Compatible only",
+"pl": null,
+"flags": []
+},
+{
+"i": 210,
+"ctx": null,
+"id": "Filters",
+"pl": null,
+"flags": []
+},
+{
+"i": 211,
+"ctx": null,
+"id": "No Matching Extensions",
+"pl": null,
+"flags": []
+},
+{
+"i": 212,
+"ctx": null,
+"id": "Try adjusting your search keywords or filters.",
+"pl": null,
+"flags": []
+},
+{
+"i": 213,
+"ctx": null,
+"id": "Clear Filters",
+"pl": null,
+"flags": []
+},
+{
+"i": 214,
+"ctx": null,
+"id": "Failed to Load Catalog",
+"pl": null,
+"flags": []
+},
+{
+"i": 215,
+"ctx": null,
+"id": "Could not fetch the extension catalog.",
+"pl": null,
+"flags": []
+},
+{
+"i": 216,
+"ctx": null,
+"id": "All",
+"pl": null,
+"flags": []
+},
+{
+"i": 217,
+"ctx": null,
+"id": "Filters ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 218,
+"ctx": null,
+"id": "Search Results ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 219,
+"ctx": null,
+"id": "After this operation, no installed extension will need these system calls. Keep allowing them in Waydroid or restore their previous seccomp restrictions?",
+"pl": null,
+"flags": []
+},
+{
+"i": 220,
+"ctx": null,
+"id": "Keep Allowed",
+"pl": null,
+"flags": []
+},
+{
+"i": 221,
+"ctx": null,
+"id": "Restore Restrictions",
+"pl": null,
+"flags": []
+},
+{
+"i": 222,
+"ctx": null,
+"id": "Do you want to uninstall {0} ({1})?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 223,
+"ctx": null,
+"id": "Uninstallation stops and unregisters the systemd user units below.",
+"pl": null,
+"flags": []
+},
+{
+"i": 224,
+"ctx": null,
+"id": "Uninstall {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 225,
+"ctx": null,
+"id": "Uninstallation Failed",
+"pl": null,
+"flags": []
+},
+{
+"i": 226,
+"ctx": null,
+"id": "Could not open extension settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 227,
+"ctx": null,
+"id": "Extension Settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 228,
+"ctx": null,
+"id": "Save",
+"pl": null,
+"flags": []
+},
+{
+"i": 229,
+"ctx": null,
+"id": "Not set",
+"pl": null,
+"flags": []
+},
+{
+"i": 230,
+"ctx": null,
+"id": "Custom ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 231,
+"ctx": null,
+"id": "Restore Defaults",
+"pl": null,
+"flags": []
+},
+{
+"i": 232,
+"ctx": null,
+"id": "Restart Waydroid?",
+"pl": null,
+"flags": []
+},
+{
+"i": 233,
+"ctx": null,
+"id": "Open Android apps will close.",
+"pl": null,
+"flags": []
+},
+{
+"i": 234,
+"ctx": null,
+"id": "Save and Restart",
+"pl": null,
+"flags": []
+},
+{
+"i": 235,
+"ctx": null,
+"id": "Execution Logs",
+"pl": null,
+"flags": []
+},
+{
+"i": 236,
+"ctx": null,
+"id": "Variant",
+"pl": null,
+"flags": []
+},
+{
+"i": 237,
+"ctx": null,
+"id": "Preparing...",
+"pl": null,
+"flags": []
+},
+{
+"i": 238,
+"ctx": null,
+"id": "Uninstallation completed",
+"pl": null,
+"flags": []
+},
+{
+"i": 239,
+"ctx": null,
+"id": "Installation completed",
+"pl": null,
+"flags": []
+},
+{
+"i": 240,
+"ctx": null,
+"id": "Loading Extensions...",
+"pl": null,
+"flags": []
+},
+{
+"i": 241,
+"ctx": null,
+"id": "This extension is unavailable in the current catalog.",
+"pl": null,
+"flags": []
+},
+{
+"i": 242,
+"ctx": null,
+"id": "Refresh catalog",
+"pl": null,
+"flags": []
+},
+{
+"i": 243,
+"ctx": null,
+"id": "Homepage",
+"pl": null,
+"flags": []
+},
+{
+"i": 244,
+"ctx": null,
+"id": "Installed",
+"pl": null,
+"flags": []
+},
+{
+"i": 245,
+"ctx": null,
+"id": "Post-Operation Notice",
+"pl": null,
+"flags": []
+},
+{
+"i": 246,
+"ctx": null,
+"id": "{0} ({1}) — conflicts on: {2}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 247,
+"ctx": null,
+"id": "Installing this extension will uninstall the conflicting extension(s) first.",
+"pl": null,
+"flags": []
+},
+{
+"i": 248,
+"ctx": null,
+"id": "Conflicts with Installed Extension",
+"pl": null,
+"flags": []
+},
+{
+"i": 249,
+"ctx": null,
+"id": "Incompatible Helper version",
+"pl": null,
+"flags": []
+},
+{
+"i": 250,
+"ctx": null,
+"id": "Compatibility Warning ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 251,
+"ctx": null,
+"id": "Recommended",
+"pl": null,
+"flags": []
+},
+{
+"i": 252,
+"ctx": null,
+"id": "Available Versions ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 253,
+"ctx": null,
+"id": "Android {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 254,
+"ctx": null,
+"id": "Any Android",
+"pl": null,
+"flags": []
+},
+{
+"i": 255,
+"ctx": null,
+"id": "Any Arch",
+"pl": null,
+"flags": []
+},
+{
+"i": 256,
+"ctx": null,
+"id": "Latest",
+"pl": null,
+"flags": []
+},
+{
+"i": 257,
+"ctx": null,
+"id": "Install",
+"pl": null,
+"flags": []
+},
+{
+"i": 258,
+"ctx": null,
+"id": "Downgrade",
+"pl": null,
+"flags": []
+},
+{
+"i": 259,
+"ctx": null,
+"id": "Switch",
+"pl": null,
+"flags": []
+},
+{
+"i": 260,
+"ctx": null,
+"id": "Reinstall",
+"pl": null,
+"flags": []
+},
+{
+"i": 261,
+"ctx": null,
+"id": "Details & Hooks",
+"pl": null,
+"flags": []
+},
+{
+"i": 262,
+"ctx": null,
+"id": "Description",
+"pl": null,
+"flags": []
+},
+{
+"i": 263,
+"ctx": null,
+"id": "Compatibility",
+"pl": null,
+"flags": []
+},
+{
+"i": 264,
+"ctx": null,
+"id": "Android: {0}  ·  Architecture: {1}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 265,
+"ctx": null,
+"id": "Package Relations",
+"pl": null,
+"flags": []
+},
+{
+"i": 266,
+"ctx": null,
+"id": "Provides: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 267,
+"ctx": null,
+"id": "Conflicts: {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 268,
+"ctx": null,
+"id": "Waydroid Properties ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 269,
+"ctx": null,
+"id": "System properties applied automatically during installation",
+"pl": null,
+"flags": []
+},
+{
+"i": 270,
+"ctx": null,
+"id": "Lifecycle Hooks ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 271,
+"ctx": null,
+"id": "Declarative pre/post operations executed with scoped privileges",
+"pl": null,
+"flags": []
+},
+{
+"i": 272,
+"ctx": null,
+"id": "Installation Failed",
+"pl": null,
+"flags": []
+},
+{
+"i": 273,
+"ctx": null,
+"id": "Install {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 274,
+"ctx": null,
+"id": "Install {0} version {1}?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 275,
+"ctx": null,
+"id": "Update {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 276,
+"ctx": null,
+"id": "Update {0} from {1} to {2}?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 277,
+"ctx": null,
+"id": "Downgrade {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 278,
+"ctx": null,
+"id": "Downgrade {0} from {1} to {2}?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 279,
+"ctx": null,
+"id": "Switch Variant",
+"pl": null,
+"flags": []
+},
+{
+"i": 280,
+"ctx": null,
+"id": "Switch {0} to {1} ({2})?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 281,
+"ctx": null,
+"id": "Reinstall {0}",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 282,
+"ctx": null,
+"id": "Reinstall {0} version {1}?",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 283,
+"ctx": null,
+"id": "Compatibility warning:",
+"pl": null,
+"flags": []
+},
+{
+"i": 284,
+"ctx": null,
+"id": "The following conflicting extension(s) will be uninstalled first:",
+"pl": null,
+"flags": []
+},
+{
+"i": 285,
+"ctx": null,
+"id": "This extension relaxes Waydroid's seccomp filter to allow additional system calls:",
+"pl": null,
+"flags": []
+},
+{
+"i": 286,
+"ctx": null,
+"id": "This extension registers the systemd user units below. They can start automatically and run code on the host as your user.",
+"pl": null,
+"flags": []
+},
+{
+"i": 287,
+"ctx": null,
+"id": "Browse",
+"pl": null,
+"flags": []
+},
+{
+"i": 288,
+"ctx": null,
+"id": "Installed ({0})",
+"pl": null,
+"flags": [
+"python-brace-format"
+]
+},
+{
+"i": 289,
+"ctx": null,
+"id": "Extension list is up to date",
+"pl": null,
+"flags": []
+},
+{
+"i": 290,
+"ctx": null,
+"id": "Update failed. Showing the saved list.",
+"pl": null,
+"flags": []
+},
+{
+"i": 291,
+"ctx": null,
+"id": "Could not update the extension list",
+"pl": null,
+"flags": []
+},
+{
+"i": 292,
+"ctx": null,
+"id": "Select",
+"pl": null,
+"flags": []
+},
+{
+"i": 293,
+"ctx": null,
+"id": "Source",
+"pl": null,
+"flags": []
+},
+{
+"i": 294,
+"ctx": null,
+"id": "Target",
+"pl": null,
+"flags": []
+},
+{
+"i": 295,
+"ctx": null,
+"id": "Target Directory",
+"pl": null,
+"flags": []
+},
+{
+"i": 296,
+"ctx": null,
+"id": "Select Folder",
+"pl": null,
+"flags": []
+},
+{
+"i": 297,
+"ctx": null,
+"id": "This widget has no settings.",
+"pl": null,
+"flags": []
+},
+{
+"i": 298,
+"ctx": null,
+"id": "Tap “Allow” in Android’s USB debugging prompt.",
+"pl": null,
+"flags": []
+},
+{
+"i": 299,
+"ctx": null,
+"id": "Control hints shown · %s to hide",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 300,
+"ctx": null,
+"id": "Control hints hidden · %s to show",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 301,
+"ctx": null,
+"id": "Mapping mode · %s to edit",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 302,
+"ctx": null,
+"id": "Edit mode · %s to finish",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 303,
+"ctx": null,
+"id": "Could not load the Casilda compositor: %s",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 304,
+"ctx": null,
+"id": "Could not determine the Waydroid session status.",
+"pl": null,
+"flags": []
+},
+{
+"i": 305,
+"ctx": null,
+"id": "The active Waydroid session changed. Please try again.",
+"pl": null,
+"flags": []
+},
+{
+"i": 306,
+"ctx": null,
+"id": "Another Waydroid session is running.",
+"pl": null,
+"flags": []
+},
+{
+"i": 307,
+"ctx": null,
+"id": "Waydroid exited during startup (status %s).",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 308,
+"ctx": null,
+"id": "Tablet",
+"pl": null,
+"flags": []
+},
+{
+"i": 309,
+"ctx": null,
+"id": "Phone",
+"pl": null,
+"flags": []
+},
+{
+"i": 310,
+"ctx": null,
+"id": "Ultrawide",
+"pl": null,
+"flags": []
+},
+{
+"i": 311,
+"ctx": null,
+"id": "Android display information is unavailable.",
+"pl": null,
+"flags": []
+},
+{
+"i": 312,
+"ctx": null,
+"id": "Could not clear the old Waydroid display size.",
+"pl": null,
+"flags": []
+},
+{
+"i": 313,
+"ctx": null,
+"id": "Android did not accept the selected display mode.",
+"pl": null,
+"flags": []
+},
+{
+"i": 314,
+"ctx": null,
+"id": "Custom",
+"pl": null,
+"flags": []
+},
+{
+"i": 315,
+"ctx": null,
+"id": "Resolution",
+"pl": null,
+"flags": []
+},
+{
+"i": 316,
+"ctx": null,
+"id": "Width",
+"pl": null,
+"flags": []
+},
+{
+"i": 317,
+"ctx": null,
+"id": "Height",
+"pl": null,
+"flags": []
+},
+{
+"i": 318,
+"ctx": null,
+"id": "Window management",
+"pl": null,
+"flags": []
+},
+{
+"i": 319,
+"ctx": null,
+"id": "Fix window size",
+"pl": null,
+"flags": []
+},
+{
+"i": 320,
+"ctx": null,
+"id": "Remember window size",
+"pl": null,
+"flags": []
+},
+{
+"i": 321,
+"ctx": null,
+"id": "Could not save display settings.",
+"pl": null,
+"flags": []
+},
+{
+"i": 322,
+"ctx": null,
+"id": "Restart Android to apply the new resolution and DPI.",
+"pl": null,
+"flags": []
+},
+{
+"i": 323,
+"ctx": null,
+"id": "Restart Now",
+"pl": null,
+"flags": []
+},
+{
+"i": 324,
+"ctx": null,
+"id": "Tutorial",
+"pl": null,
+"flags": []
+},
+{
+"i": 325,
+"ctx": null,
+"id": "Clear",
+"pl": null,
+"flags": []
+},
+{
+"i": 326,
+"ctx": null,
+"id": "Add control",
+"pl": null,
+"flags": []
+},
+{
+"i": 327,
+"ctx": null,
+"id": "Right-click the Android image to place a control.",
+"pl": null,
+"flags": []
+},
+{
+"i": 328,
+"ctx": null,
+"id": "Edit controls",
+"pl": null,
+"flags": []
+},
+{
+"i": 329,
+"ctx": null,
+"id": "Click a key label and press the input to bind. Drag the control to move it. Open its settings to adjust it.",
+"pl": null,
+"flags": []
+},
+{
+"i": 330,
+"ctx": null,
+"id": "Save profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 331,
+"ctx": null,
+"id": "Save applies this profile. Cancel restores your previous controls.",
+"pl": null,
+"flags": []
+},
+{
+"i": 332,
+"ctx": null,
+"id": "Press a shortcut…",
+"pl": null,
+"flags": []
+},
+{
+"i": 333,
+"ctx": null,
+"id": "Press Esc to cancel.",
+"pl": null,
+"flags": []
+},
+{
+"i": 334,
+"ctx": null,
+"id": "Set shortcut",
+"pl": null,
+"flags": []
+},
+{
+"i": 335,
+"ctx": null,
+"id": "Runs on the desktop and maps keyboard, mouse and gamepad input to touch gestures.",
+"pl": null,
+"flags": []
+},
+{
+"i": 336,
+"ctx": null,
+"id": "Runs on the desktop and maps keyboard and mouse input to touch gestures.",
+"pl": null,
+"flags": []
+},
+{
+"i": 337,
+"ctx": null,
+"id": "Runs in Android and maps keyboard and mouse input to touch gestures.",
+"pl": null,
+"flags": []
+},
+{
+"i": 338,
+"ctx": null,
+"id": "Key mapper",
+"pl": null,
+"flags": []
+},
+{
+"i": 339,
+"ctx": null,
+"id": "Open XtMapper",
+"pl": null,
+"flags": []
+},
+{
+"i": 340,
+"ctx": null,
+"id": "Window shortcuts",
+"pl": null,
+"flags": []
+},
+{
+"i": 341,
+"ctx": null,
+"id": "Reset to defaults",
+"pl": null,
+"flags": []
+},
+{
+"i": 342,
+"ctx": null,
+"id": "To edit controls here, open a game and press %s.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 343,
+"ctx": null,
+"id": "Pass through unmapped keys and mouse events",
+"pl": null,
+"flags": []
+},
+{
+"i": 344,
+"ctx": null,
+"id": "Send unbound input through Wayland. Profiles with bindings use scrcpy for left clicks so dragging and mapped touches work together. Recording also uses scrcpy.",
+"pl": null,
+"flags": []
+},
+{
+"i": 345,
+"ctx": null,
+"id": "Window renderer",
+"pl": null,
+"flags": []
+},
+{
+"i": 346,
+"ctx": null,
+"id": "The window renderer takes effect the next time you open the emulator.",
+"pl": null,
+"flags": []
+},
+{
+"i": 347,
+"ctx": null,
+"id": "Automatic",
+"pl": null,
+"flags": []
+},
+{
+"i": 348,
+"ctx": null,
+"id": "Device settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 349,
+"ctx": null,
+"id": "Performance",
+"pl": null,
+"flags": []
+},
+{
+"i": 350,
+"ctx": null,
+"id": "Display",
+"pl": null,
+"flags": []
+},
+{
+"i": 351,
+"ctx": null,
+"id": "Input",
+"pl": null,
+"flags": []
+},
+{
+"i": 352,
+"ctx": null,
+"id": "Screenshot",
+"pl": null,
+"flags": []
+},
+{
+"i": 353,
+"ctx": null,
+"id": "Android returned an invalid screenshot.",
+"pl": null,
+"flags": []
+},
+{
+"i": 354,
+"ctx": null,
+"id": "Screenshot saved",
+"pl": null,
+"flags": []
+},
+{
+"i": 355,
+"ctx": null,
+"id": "Install APK",
+"pl": null,
+"flags": []
+},
+{
+"i": 356,
+"ctx": null,
+"id": "APK installation failed.",
+"pl": null,
+"flags": []
+},
+{
+"i": 357,
+"ctx": null,
+"id": "APK installed",
+"pl": null,
+"flags": []
+},
+{
+"i": 358,
+"ctx": null,
+"id": "Screen recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 359,
+"ctx": null,
+"id": "Could not start screen recording.",
+"pl": null,
+"flags": []
+},
+{
+"i": 360,
+"ctx": null,
+"id": "Recording started",
+"pl": null,
+"flags": []
+},
+{
+"i": 361,
+"ctx": null,
+"id": "Recording failed.",
+"pl": null,
+"flags": []
+},
+{
+"i": 362,
+"ctx": null,
+"id": "Android returned an empty recording.",
+"pl": null,
+"flags": []
+},
+{
+"i": 363,
+"ctx": null,
+"id": "Recording saved",
+"pl": null,
+"flags": []
+},
+{
+"i": 364,
+"ctx": null,
+"id": "Could not identify the current Android user.",
+"pl": null,
+"flags": []
+},
+{
+"i": 365,
+"ctx": null,
+"id": "This folder is outside the current Android user's shared storage.",
+"pl": null,
+"flags": []
+},
+{
+"i": 366,
+"ctx": null,
+"id": "Shared folders",
+"pl": null,
+"flags": []
+},
+{
+"i": 367,
+"ctx": null,
+"id": "Choose a shared folder",
+"pl": null,
+"flags": []
+},
+{
+"i": 368,
+"ctx": null,
+"id": "No shared folder configured.",
+"pl": null,
+"flags": []
+},
+{
+"i": 369,
+"ctx": null,
+"id": "Device diagnostics",
+"pl": null,
+"flags": []
+},
+{
+"i": 370,
+"ctx": null,
+"id": "Invalid GPS coordinates.",
+"pl": null,
+"flags": []
+},
+{
+"i": 371,
+"ctx": null,
+"id": "Start Android to set a virtual location.",
+"pl": null,
+"flags": []
+},
+{
+"i": 372,
+"ctx": null,
+"id": "This device already uses a different GNSS driver.",
+"pl": null,
+"flags": []
+},
+{
+"i": 373,
+"ctx": null,
+"id": "The GNSS driver did not start on this device.",
+"pl": null,
+"flags": []
+},
+{
+"i": 374,
+"ctx": null,
+"id": "Could not check the GNSS driver.",
+"pl": null,
+"flags": []
+},
+{
+"i": 375,
+"ctx": null,
+"id": "Android did not save the virtual location.",
+"pl": null,
+"flags": []
+},
+{
+"i": 376,
+"ctx": null,
+"id": "Turn on Location in Android settings first.",
+"pl": null,
+"flags": []
+},
+{
+"i": 377,
+"ctx": null,
+"id": "Virtual location",
+"pl": null,
+"flags": []
+},
+{
+"i": 378,
+"ctx": null,
+"id": "Search places or enter latitude, longitude",
+"pl": null,
+"flags": []
+},
+{
+"i": 379,
+"ctx": null,
+"id": "Location history",
+"pl": null,
+"flags": []
+},
+{
+"i": 380,
+"ctx": null,
+"id": "Altitude (m)",
+"pl": null,
+"flags": []
+},
+{
+"i": 381,
+"ctx": null,
+"id": "Speed (m/s)",
+"pl": null,
+"flags": []
+},
+{
+"i": 382,
+"ctx": null,
+"id": "Bearing (°)",
+"pl": null,
+"flags": []
+},
+{
+"i": 383,
+"ctx": null,
+"id": "GPS details",
+"pl": null,
+"flags": []
+},
+{
+"i": 384,
+"ctx": null,
+"id": "Clear virtual location",
+"pl": null,
+"flags": []
+},
+{
+"i": 385,
+"ctx": null,
+"id": "Set location",
+"pl": null,
+"flags": []
+},
+{
+"i": 386,
+"ctx": null,
+"id": "Place search is unavailable. You can still enter coordinates.",
+"pl": null,
+"flags": []
+},
+{
+"i": 387,
+"ctx": null,
+"id": "No places found",
+"pl": null,
+"flags": []
+},
+{
+"i": 388,
+"ctx": null,
+"id": "No recent locations",
+"pl": null,
+"flags": []
+},
+{
+"i": 389,
+"ctx": null,
+"id": "Some map tiles could not be loaded.",
+"pl": null,
+"flags": []
+},
+{
+"i": 390,
+"ctx": null,
+"id": "Select a point on the map",
+"pl": null,
+"flags": []
+},
+{
+"i": 391,
+"ctx": null,
+"id": "Current location · %s",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 392,
+"ctx": null,
+"id": "Virtual location cleared",
+"pl": null,
+"flags": []
+},
+{
+"i": 393,
+"ctx": null,
+"id": "Virtual location set",
+"pl": null,
+"flags": []
+},
+{
+"i": 394,
+"ctx": null,
+"id": "%(keys)s is bound to a control in “%(profile)s”",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 395,
+"ctx": null,
+"id": "Enter a profile name",
+"pl": null,
+"flags": []
+},
+{
+"i": 396,
+"ctx": null,
+"id": "This profile belongs to the other input device",
+"pl": null,
+"flags": []
+},
+{
+"i": 397,
+"ctx": null,
+"id": "This layout has no controls for this input device",
+"pl": null,
+"flags": []
+},
+{
+"i": 398,
+"ctx": null,
+"id": "Could not load every control in this profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 399,
+"ctx": null,
+"id": "Custom profile (%d)",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 400,
+"ctx": null,
+"id": "Keyboard and mouse",
+"pl": null,
+"flags": []
+},
+{
+"i": 401,
+"ctx": null,
+"id": "Gamepad",
+"pl": null,
+"flags": []
+},
+{
+"i": 402,
+"ctx": null,
+"id": "New profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 403,
+"ctx": null,
+"id": "Manage profiles",
+"pl": null,
+"flags": []
+},
+{
+"i": 404,
+"ctx": null,
+"id": "Opacity",
+"pl": null,
+"flags": []
+},
+{
+"i": 405,
+"ctx": null,
+"id": "No gamepad profiles",
+"pl": null,
+"flags": []
+},
+{
+"i": 406,
+"ctx": null,
+"id": "No keyboard and mouse profiles",
+"pl": null,
+"flags": []
+},
+{
+"i": 407,
+"ctx": null,
+"id": "Rename",
+"pl": null,
+"flags": []
+},
+{
+"i": 408,
+"ctx": null,
+"id": "Editing profile · %s",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 409,
+"ctx": null,
+"id": "Rename profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 410,
+"ctx": null,
+"id": "Profile name",
+"pl": null,
+"flags": []
+},
+{
+"i": 411,
+"ctx": null,
+"id": "Mapping profiles",
+"pl": null,
+"flags": []
+},
+{
+"i": 412,
+"ctx": null,
+"id": "Android Home",
+"pl": null,
+"flags": []
+},
+{
+"i": 413,
+"ctx": null,
+"id": "Connected gamepads",
+"pl": null,
+"flags": []
+},
+{
+"i": 414,
+"ctx": null,
+"id": "Hint opacity",
+"pl": null,
+"flags": []
+},
+{
+"i": 415,
+"ctx": null,
+"id": "Saved profiles",
+"pl": null,
+"flags": []
+},
+{
+"i": 416,
+"ctx": null,
+"id": "Refresh",
+"pl": null,
+"flags": []
+},
+{
+"i": 417,
+"ctx": null,
+"id": "Save current controls as…",
+"pl": null,
+"flags": []
+},
+{
+"i": 418,
+"ctx": null,
+"id": "Import layout…",
+"pl": null,
+"flags": []
+},
+{
+"i": 419,
+"ctx": null,
+"id": "Configure",
+"pl": null,
+"flags": []
+},
+{
+"i": 420,
+"ctx": null,
+"id": "Gamepad bindings require libmanette 0.2",
+"pl": null,
+"flags": []
+},
+{
+"i": 421,
+"ctx": null,
+"id": "No gamepad connected",
+"pl": null,
+"flags": []
+},
+{
+"i": 422,
+"ctx": null,
+"id": "Could not update mapping profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 423,
+"ctx": null,
+"id": "No saved profiles",
+"pl": null,
+"flags": []
+},
+{
+"i": 424,
+"ctx": null,
+"id": "In use",
+"pl": null,
+"flags": []
+},
+{
+"i": 425,
+"ctx": null,
+"id": "Apply",
+"pl": null,
+"flags": []
+},
+{
+"i": 426,
+"ctx": null,
+"id": "Profile notes",
+"pl": null,
+"flags": []
+},
+{
+"i": 427,
+"ctx": null,
+"id": "Duplicate",
+"pl": null,
+"flags": []
+},
+{
+"i": 428,
+"ctx": null,
+"id": "Unpin",
+"pl": null,
+"flags": []
+},
+{
+"i": 429,
+"ctx": null,
+"id": "Pin",
+"pl": null,
+"flags": []
+},
+{
+"i": 430,
+"ctx": null,
+"id": "Export layout…",
+"pl": null,
+"flags": []
+},
+{
+"i": 431,
+"ctx": null,
+"id": "Open file location",
+"pl": null,
+"flags": []
+},
+{
+"i": 432,
+"ctx": null,
+"id": "Delete",
+"pl": null,
+"flags": []
+},
+{
+"i": 433,
+"ctx": null,
+"id": "Clear shortcut",
+"pl": null,
+"flags": []
+},
+{
+"i": 434,
+"ctx": null,
+"id": "Switch to this profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 435,
+"ctx": null,
+"id": "Notes",
+"pl": null,
+"flags": []
+},
+{
+"i": 436,
+"ctx": null,
+"id": "Duplicate profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 437,
+"ctx": null,
+"id": "%s (copy)",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 438,
+"ctx": null,
+"id": "Delete mapping profile?",
+"pl": null,
+"flags": []
+},
+{
+"i": 439,
+"ctx": null,
+"id": "Record or import input first",
+"pl": null,
+"flags": []
+},
+{
+"i": 440,
+"ctx": null,
+"id": "Input recording stopped",
+"pl": null,
+"flags": []
+},
+{
+"i": 441,
+"ctx": null,
+"id": "Recording Android input",
+"pl": null,
+"flags": []
+},
+{
+"i": 442,
+"ctx": null,
+"id": "No recorded input",
+"pl": null,
+"flags": []
+},
+{
+"i": 443,
+"ctx": null,
+"id": "Export recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 444,
+"ctx": null,
+"id": "Unknown recording format",
+"pl": null,
+"flags": []
+},
+{
+"i": 445,
+"ctx": null,
+"id": "Invalid recording timestamp",
+"pl": null,
+"flags": []
+},
+{
+"i": 446,
+"ctx": null,
+"id": "Recording loaded",
+"pl": null,
+"flags": []
+},
+{
+"i": 447,
+"ctx": null,
+"id": "Import recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 448,
+"ctx": null,
+"id": "More",
+"pl": null,
+"flags": []
+},
+{
+"i": 449,
+"ctx": null,
+"id": "Fullscreen",
+"pl": null,
+"flags": []
+},
+{
+"i": 450,
+"ctx": null,
+"id": "Android Back",
+"pl": null,
+"flags": []
+},
+{
+"i": 451,
+"ctx": null,
+"id": "Volume",
+"pl": null,
+"flags": []
+},
+{
+"i": 452,
+"ctx": null,
+"id": "Volume up",
+"pl": null,
+"flags": []
+},
+{
+"i": 453,
+"ctx": null,
+"id": "Volume down",
+"pl": null,
+"flags": []
+},
+{
+"i": 454,
+"ctx": null,
+"id": "Mute",
+"pl": null,
+"flags": []
+},
+{
+"i": 455,
+"ctx": null,
+"id": "Key mapping",
+"pl": null,
+"flags": []
+},
+{
+"i": 456,
+"ctx": null,
+"id": "Edit XtMapper controls",
+"pl": null,
+"flags": []
+},
+{
+"i": 457,
+"ctx": null,
+"id": "Recent apps",
+"pl": null,
+"flags": []
+},
+{
+"i": 458,
+"ctx": null,
+"id": "System window menu (Always on Top)",
+"pl": null,
+"flags": []
+},
+{
+"i": 459,
+"ctx": null,
+"id": "Mini mode",
+"pl": null,
+"flags": []
+},
+{
+"i": 460,
+"ctx": null,
+"id": "Rotate screen",
+"pl": null,
+"flags": []
+},
+{
+"i": 461,
+"ctx": null,
+"id": "Restore window size",
+"pl": null,
+"flags": []
+},
+{
+"i": 462,
+"ctx": null,
+"id": "Set up desktop input method…",
+"pl": null,
+"flags": []
+},
+{
+"i": 463,
+"ctx": null,
+"id": "Start or stop input recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 464,
+"ctx": null,
+"id": "Play or stop recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 465,
+"ctx": null,
+"id": "Input recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 466,
+"ctx": null,
+"id": "Start or stop screen recording",
+"pl": null,
+"flags": []
+},
+{
+"i": 467,
+"ctx": null,
+"id": "Open computer shared folder",
+"pl": null,
+"flags": []
+},
+{
+"i": 468,
+"ctx": null,
+"id": "Open Android shared folder",
+"pl": null,
+"flags": []
+},
+{
+"i": 469,
+"ctx": null,
+"id": "Change shared folders",
+"pl": null,
+"flags": []
+},
+{
+"i": 470,
+"ctx": null,
+"id": "More tools",
+"pl": null,
+"flags": []
+},
+{
+"i": 471,
+"ctx": null,
+"id": "User guide",
+"pl": null,
+"flags": []
+},
+{
+"i": 472,
+"ctx": null,
+"id": "Report an issue",
+"pl": null,
+"flags": []
+},
+{
+"i": 473,
+"ctx": null,
+"id": "Help center",
+"pl": null,
+"flags": []
+},
+{
+"i": 474,
+"ctx": null,
+"id": "Restart device",
+"pl": null,
+"flags": []
+},
+{
+"i": 475,
+"ctx": null,
+"id": "Android navigation",
+"pl": null,
+"flags": []
+},
+{
+"i": 476,
+"ctx": null,
+"id": "Turn off desktop input method",
+"pl": null,
+"flags": []
+},
+{
+"i": 477,
+"ctx": null,
+"id": "Open the title bar’s system menu to change window stacking.",
+"pl": null,
+"flags": []
+},
+{
+"i": 478,
+"ctx": null,
+"id": "Remove from title bar",
+"pl": null,
+"flags": []
+},
+{
+"i": 479,
+"ctx": null,
+"id": "Add to title bar",
+"pl": null,
+"flags": []
+},
+{
+"i": 480,
+"ctx": null,
+"id": "Open applications",
+"pl": null,
+"flags": []
+},
+{
+"i": 481,
+"ctx": null,
+"id": "Close %s",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 482,
+"ctx": null,
+"id": "Application tabs disconnected. Reconnecting…",
+"pl": null,
+"flags": []
+},
+{
+"i": 483,
+"ctx": null,
+"id": "Could not change the Android task.",
+"pl": null,
+"flags": []
+},
+{
+"i": 484,
+"ctx": null,
+"id": "Android could not open the desktop input method.",
+"pl": null,
+"flags": []
+},
+{
+"i": 485,
+"ctx": null,
+"id": "Another emulator window is using the host input method.",
+"pl": null,
+"flags": []
+},
+{
+"i": 486,
+"ctx": null,
+"id": "The desktop input method disconnected.",
+"pl": null,
+"flags": []
+},
+{
+"i": 487,
+"ctx": null,
+"id": "Setting up the desktop input method…",
+"pl": null,
+"flags": []
+},
+{
+"i": 488,
+"ctx": null,
+"id": "Android input is not connected.",
+"pl": null,
+"flags": []
+},
+{
+"i": 489,
+"ctx": null,
+"id": "Could not save the input method setting.",
+"pl": null,
+"flags": []
+},
+{
+"i": 490,
+"ctx": null,
+"id": "Desktop input method turned off.",
+"pl": null,
+"flags": []
+},
+{
+"i": 491,
+"ctx": null,
+"id": "Desktop input method enabled.",
+"pl": null,
+"flags": []
+},
+{
+"i": 492,
+"ctx": null,
+"id": "Android did not respond.",
+"pl": null,
+"flags": []
+},
+{
+"i": 493,
+"ctx": null,
+"id": "Could not enable the desktop input method: %s",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 494,
+"ctx": null,
+"id": "The active Android user changed. Set up the input method again.",
+"pl": null,
+"flags": []
+},
+{
+"i": 495,
+"ctx": null,
+"id": "Waydroid Emulator",
+"pl": null,
+"flags": []
+},
+{
+"i": 496,
+"ctx": null,
+"id": "Opening the emulator will restart the current Waydroid session. Open Android apps will close.",
+"pl": null,
+"flags": []
+},
+{
+"i": 497,
+"ctx": null,
+"id": "Waydroid session ended.",
+"pl": null,
+"flags": []
+},
+{
+"i": 498,
+"ctx": null,
+"id": "Timed out waiting for Waydroid.",
+"pl": null,
+"flags": []
+},
+{
+"i": 499,
+"ctx": null,
+"id": "Reconnect Android input",
+"pl": null,
+"flags": []
+},
+{
+"i": 500,
+"ctx": null,
+"id": "Exit fullscreen",
+"pl": null,
+"flags": []
+},
+{
+"i": 501,
+"ctx": null,
+"id": "Later",
+"pl": null,
+"flags": []
+},
+{
+"i": 502,
+"ctx": null,
+"id": "Restart",
+"pl": null,
+"flags": []
+},
+{
+"i": 503,
+"ctx": null,
+"id": "Close Waydroid?",
+"pl": null,
+"flags": []
+},
+{
+"i": 504,
+"ctx": null,
+"id": "Do not ask again",
+"pl": null,
+"flags": []
+},
+{
+"i": 505,
+"ctx": null,
+"id": "The XtMapper extension is missing. Using Waydroid Helper.",
+"pl": null,
+"flags": []
+},
+{
+"i": 506,
+"ctx": null,
+"id": "Could not save the key mapper setting.",
+"pl": null,
+"flags": []
+},
+{
+"i": 507,
+"ctx": null,
+"id": "Invalid XtMapper coordinate.",
+"pl": null,
+"flags": []
+},
+{
+"i": 508,
+"ctx": null,
+"id": "Android screen size is unavailable.",
+"pl": null,
+"flags": []
+},
+{
+"i": 509,
+"ctx": null,
+"id": "Unsupported XtMapper control.",
+"pl": null,
+"flags": []
+},
+{
+"i": 510,
+"ctx": null,
+"id": "Remove duplicate XtMapper controls before saving.",
+"pl": null,
+"flags": []
+},
+{
+"i": 511,
+"ctx": null,
+"id": "Invalid XtMapper shortcut.",
+"pl": null,
+"flags": []
+},
+{
+"i": 512,
+"ctx": null,
+"id": "This control is already at XtMapper’s limit.",
+"pl": null,
+"flags": []
+},
+{
+"i": 513,
+"ctx": null,
+"id": "XtMapper does not recognize this physical key.",
+"pl": null,
+"flags": []
+},
+{
+"i": 514,
+"ctx": null,
+"id": "Invalid XtMapper settings.",
+"pl": null,
+"flags": []
+},
+{
+"i": 515,
+"ctx": null,
+"id": "Draw a path for the recording.",
+"pl": null,
+"flags": []
+},
+{
+"i": 516,
+"ctx": null,
+"id": "This XtMapper profile needs physical Wayland keys.",
+"pl": null,
+"flags": []
+},
+{
+"i": 517,
+"ctx": null,
+"id": "Could not read the XtMapper layout. No keys were changed.",
+"pl": null,
+"flags": []
+},
+{
+"i": 518,
+"ctx": null,
+"id": "Open the Android app you want to map first.",
+"pl": null,
+"flags": []
+},
+{
+"i": 519,
+"ctx": null,
+"id": "The foreground app changed. Open the editor again.",
+"pl": null,
+"flags": []
+},
+{
+"i": 520,
+"ctx": null,
+"id": "Editing a copy of “%s”. Saving will bind the copy to this app.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 521,
+"ctx": null,
+"id": "Saving and activating the XtMapper profile…",
+"pl": null,
+"flags": []
+},
+{
+"i": 522,
+"ctx": null,
+"id": "XtMapper did not restart. Choose “Open XtMapper” to try again.",
+"pl": null,
+"flags": []
+},
+{
+"i": 523,
+"ctx": null,
+"id": "Profile saved. Reopen XtMapper to start mapping.",
+"pl": null,
+"flags": []
+},
+{
+"i": 524,
+"ctx": null,
+"id": "XtMapper controls saved for %s.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 525,
+"ctx": null,
+"id": "Saved. Activate “%s” in XtMapper.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 526,
+"ctx": null,
+"id": "Invalid XtMapper control.",
+"pl": null,
+"flags": []
+},
+{
+"i": 527,
+"ctx": null,
+"id": "Bind a key to “%s” before saving.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 528,
+"ctx": null,
+"id": "Assign distinct keys to each position in “%s”.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 529,
+"ctx": null,
+"id": "Tap",
+"pl": null,
+"flags": []
+},
+{
+"i": 530,
+"ctx": null,
+"id": "D-pad",
+"pl": null,
+"flags": []
+},
+{
+"i": 531,
+"ctx": null,
+"id": "Mouse walk",
+"pl": null,
+"flags": []
+},
+{
+"i": 532,
+"ctx": null,
+"id": "Right click",
+"pl": null,
+"flags": []
+},
+{
+"i": 533,
+"ctx": null,
+"id": "Two-way swipe",
+"pl": null,
+"flags": []
+},
+{
+"i": 534,
+"ctx": null,
+"id": "Shift key",
+"pl": null,
+"flags": []
+},
+{
+"i": 535,
+"ctx": null,
+"id": "Camera",
+"pl": null,
+"flags": []
+},
+{
+"i": 536,
+"ctx": null,
+"id": "Mouse aim",
+"pl": null,
+"flags": []
+},
+{
+"i": 537,
+"ctx": null,
+"id": "Record macro",
+"pl": null,
+"flags": []
+},
+{
+"i": 538,
+"ctx": null,
+"id": "Update the XtMapper extension and restart Waydroid to edit controls.",
+"pl": null,
+"flags": []
+},
+{
+"i": 539,
+"ctx": null,
+"id": "The XtMapper profile changed. Cancel and reopen the editor before saving.",
+"pl": null,
+"flags": []
+},
+{
+"i": 540,
+"ctx": null,
+"id": "This profile is too large. Shorten the recorded gestures.",
+"pl": null,
+"flags": []
+},
+{
+"i": 541,
+"ctx": null,
+"id": "Could not contact the XtMapper profile service. Restart Waydroid.",
+"pl": null,
+"flags": []
+},
+{
+"i": 542,
+"ctx": null,
+"id": "XtMapper could not read or validate this profile.",
+"pl": null,
+"flags": []
+},
+{
+"i": 543,
+"ctx": null,
+"id": "Restart Waydroid to load the XtMapper extension.",
+"pl": null,
+"flags": []
+},
+{
+"i": 544,
+"ctx": null,
+"id": "Another installation of XtMapper is overriding the extension.",
+"pl": null,
+"flags": []
+},
+{
+"i": 545,
+"ctx": null,
+"id": "XtMapper did not start. Restart Waydroid after installing the extension.",
+"pl": null,
+"flags": []
+},
+{
+"i": 546,
+"ctx": null,
+"id": "XtMapper is still running. Helper mappings remain off.",
+"pl": null,
+"flags": []
+},
+{
+"i": 547,
+"ctx": null,
+"id": "Drag to record a gesture. Release to finish.",
+"pl": null,
+"flags": []
+},
+{
+"i": 548,
+"ctx": null,
+"id": "Drag on the Android screen to record a swipe",
+"pl": null,
+"flags": []
+},
+{
+"i": 549,
+"ctx": null,
+"id": "Press a physical key to bind it. Esc cancels.",
+"pl": null,
+"flags": []
+},
+{
+"i": 550,
+"ctx": null,
+"id": "Up to three D-pads per profile.",
+"pl": null,
+"flags": []
+},
+{
+"i": 551,
+"ctx": null,
+"id": "Left click",
+"pl": null,
+"flags": []
+},
+{
+"i": 552,
+"ctx": null,
+"id": "Place Mouse aim first, then move its left-click target.",
+"pl": null,
+"flags": []
+},
+{
+"i": 553,
+"ctx": null,
+"id": "Bind",
+"pl": null,
+"flags": []
+},
+{
+"i": 554,
+"ctx": null,
+"id": "Disable shortcut",
+"pl": null,
+"flags": []
+},
+{
+"i": 555,
+"ctx": null,
+"id": "Up",
+"pl": null,
+"flags": []
+},
+{
+"i": 556,
+"ctx": null,
+"id": "Down",
+"pl": null,
+"flags": []
+},
+{
+"i": 557,
+"ctx": null,
+"id": "Left",
+"pl": null,
+"flags": []
+},
+{
+"i": 558,
+"ctx": null,
+"id": "Right",
+"pl": null,
+"flags": []
+},
+{
+"i": 559,
+"ctx": null,
+"id": "First point",
+"pl": null,
+"flags": []
+},
+{
+"i": 560,
+"ctx": null,
+"id": "Second point",
+"pl": null,
+"flags": []
+},
+{
+"i": 561,
+"ctx": null,
+"id": "Transition (ms)",
+"pl": null,
+"flags": []
+},
+{
+"i": 562,
+"ctx": null,
+"id": "Use −1 for the XtMapper default. Hold one key and press the other to slide without lifting.",
+"pl": null,
+"flags": []
+},
+{
+"i": 563,
+"ctx": null,
+"id": "Each key swipes from the centre to its endpoint. Drag the centre to move both.",
+"pl": null,
+"flags": []
+},
+{
+"i": 564,
+"ctx": null,
+"id": "Trigger",
+"pl": null,
+"flags": []
+},
+{
+"i": 565,
+"ctx": null,
+"id": "Radius (%)",
+"pl": null,
+"flags": []
+},
+{
+"i": 566,
+"ctx": null,
+"id": "Middle button",
+"pl": null,
+"flags": []
+},
+{
+"i": 567,
+"ctx": null,
+"id": "Right button",
+"pl": null,
+"flags": []
+},
+{
+"i": 568,
+"ctx": null,
+"id": "Horizontal sensitivity",
+"pl": null,
+"flags": []
+},
+{
+"i": 569,
+"ctx": null,
+"id": "Vertical sensitivity",
+"pl": null,
+"flags": []
+},
+{
+"i": 570,
+"ctx": null,
+"id": "Toggle camera",
+"pl": null,
+"flags": []
+},
+{
+"i": 571,
+"ctx": null,
+"id": "Limit aim area",
+"pl": null,
+"flags": []
+},
+{
+"i": 572,
+"ctx": null,
+"id": "Nonlinear horizontal sensitivity",
+"pl": null,
+"flags": []
+},
+{
+"i": 573,
+"ctx": null,
+"id": "Drag the handles to resize the aim area. Drag the mouse icon to move the firing point.",
+"pl": null,
+"flags": []
+},
+{
+"i": 574,
+"ctx": null,
+"id": "Recorded gesture · %d ms",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 575,
+"ctx": null,
+"id": "Mouse walk takes priority over other right-button actions.",
+"pl": null,
+"flags": []
+},
+{
+"i": 576,
+"ctx": null,
+"id": "XtMapper settings",
+"pl": null,
+"flags": []
+},
+{
+"i": 577,
+"ctx": null,
+"id": "These settings apply to all XtMapper profiles.",
+"pl": null,
+"flags": []
+},
+{
+"i": 578,
+"ctx": null,
+"id": "Show controls in Android",
+"pl": null,
+"flags": []
+},
+{
+"i": 579,
+"ctx": null,
+"id": "Opacity (%)",
+"pl": null,
+"flags": []
+},
+{
+"i": 580,
+"ctx": null,
+"id": "Toggle mouse aim",
+"pl": null,
+"flags": []
+},
+{
+"i": 581,
+"ctx": null,
+"id": "Right-click to aim",
+"pl": null,
+"flags": []
+},
+{
+"i": 582,
+"ctx": null,
+"id": "Ctrl + wheel to zoom",
+"pl": null,
+"flags": []
+},
+{
+"i": 583,
+"ctx": null,
+"id": "Ctrl + drag to zoom",
+"pl": null,
+"flags": []
+},
+{
+"i": 584,
+"ctx": null,
+"id": "Swipe delay (ms)",
+"pl": null,
+"flags": []
+},
+{
+"i": 585,
+"ctx": null,
+"id": "Shift duration (ms)",
+"pl": null,
+"flags": []
+},
+{
+"i": 586,
+"ctx": null,
+"id": "Profile shortcuts use the modifier keys configured in XtMapper.",
+"pl": null,
+"flags": []
+},
+{
+"i": 587,
+"ctx": null,
+"id": "Pause or resume",
+"pl": null,
+"flags": []
+},
+{
+"i": 588,
+"ctx": null,
+"id": "Android editor",
+"pl": null,
+"flags": []
+},
+{
+"i": 589,
+"ctx": null,
+"id": "Switch profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 590,
+"ctx": null,
+"id": "Alternate aim key",
+"pl": null,
+"flags": []
+},
+{
+"i": 591,
+"ctx": null,
+"id": "Invalid mapping layout",
+"pl": null,
+"flags": []
+},
+{
+"i": 592,
+"ctx": null,
+"id": "This control does not support that binding",
+"pl": null,
+"flags": []
+},
+{
+"i": 593,
+"ctx": null,
+"id": "Unknown control in layout",
+"pl": null,
+"flags": []
+},
+{
+"i": 594,
+"ctx": null,
+"id": "%s is bound more than once",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 595,
+"ctx": null,
+"id": "%s cannot be both a standalone key and a prefix",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 596,
+"ctx": null,
+"id": "Show control hints",
+"pl": null,
+"flags": []
+},
+{
+"i": 597,
+"ctx": null,
+"id": "Previous profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 598,
+"ctx": null,
+"id": "Next profile",
+"pl": null,
+"flags": []
+},
+{
+"i": 599,
+"ctx": null,
+"id": "Switch to %s",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 600,
+"ctx": null,
+"id": "%(keys)s is already used by “%(action)s”",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 601,
+"ctx": null,
+"id": "No widgets found",
+"pl": null,
+"flags": []
+},
+{
+"i": 602,
+"ctx": null,
+"id": "Requires a controller with analog triggers",
+"pl": null,
+"flags": []
+},
+{
+"i": 603,
+"ctx": null,
+"id": "Clear all",
+"pl": null,
+"flags": []
+},
+{
+"i": 604,
+"ctx": null,
+"id": "Save layout",
+"pl": null,
+"flags": []
+},
+{
+"i": 605,
+"ctx": null,
+"id": "Load layout",
+"pl": null,
+"flags": []
+},
+{
+"i": 606,
+"ctx": null,
+"id": "Show control hint",
+"pl": null,
+"flags": []
+},
+{
+"i": 607,
+"ctx": null,
+"id": "Hint label",
+"pl": null,
+"flags": []
+},
+{
+"i": 608,
+"ctx": null,
+"id": "Hold %s, then press %s. Only Helper receives the first key.",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 609,
+"ctx": null,
+"id": "Legacy combination. Record it again to set the key order.",
+"pl": null,
+"flags": []
+},
+{
+"i": 610,
+"ctx": null,
+"id": "Hold to look around",
+"pl": null,
+"flags": []
+},
+{
+"i": 611,
+"ctx": null,
+"id": "Place the left stick over the game's movement wheel and resize it to fit",
+"pl": null,
+"flags": []
+},
+{
+"i": 612,
+"ctx": null,
+"id": "Place on a movement wheel or camera area and choose the physical stick.",
+"pl": null,
+"flags": []
+},
+{
+"i": 613,
+"ctx": null,
+"id": "Stick",
+"pl": null,
+"flags": []
+},
+{
+"i": 614,
+"ctx": null,
+"id": "Action",
+"pl": null,
+"flags": []
+},
+{
+"i": 615,
+"ctx": null,
+"id": "Movement wheel",
+"pl": null,
+"flags": []
+},
+{
+"i": 616,
+"ctx": null,
+"id": "Camera pan",
+"pl": null,
+"flags": []
+},
+{
+"i": 617,
+"ctx": null,
+"id": "Dead zone (%)",
+"pl": null,
+"flags": []
+},
+{
+"i": 618,
+"ctx": null,
+"id": "Camera speed (%)",
+"pl": null,
+"flags": []
+},
+{
+"i": 619,
+"ctx": null,
+"id": "Resume panning at the edge",
+"pl": null,
+"flags": []
+},
+{
+"i": 620,
+"ctx": null,
+"id": "Place the right stick where you swipe to turn the camera",
+"pl": null,
+"flags": []
+},
+{
+"i": 621,
+"ctx": null,
+"id": "Swipe path",
+"pl": null,
+"flags": []
+},
+{
+"i": 622,
+"ctx": null,
+"id": "Drag on the Android screen to record a path. Press the bound key to replay it.",
+"pl": null,
+"flags": []
+},
+{
+"i": 623,
+"ctx": null,
+"id": "Hold at start (ms)",
+"pl": null,
+"flags": []
+},
+{
+"i": 624,
+"ctx": null,
+"id": "Use a straight line",
+"pl": null,
+"flags": []
+},
+{
+"i": 625,
+"ctx": null,
+"id": "Scroll gesture",
+"pl": null,
+"flags": []
+},
+{
+"i": 626,
+"ctx": null,
+"id": "Bind a key or wheel notch to scroll within the selected area",
+"pl": null,
+"flags": []
+},
+{
+"i": 627,
+"ctx": null,
+"id": "Swipe direction",
+"pl": null,
+"flags": []
+},
+{
+"i": 628,
+"ctx": null,
+"id": "Pinch zoom",
+"pl": null,
+"flags": []
+},
+{
+"i": 629,
+"ctx": null,
+"id": "Scroll the wheel in either direction to pinch in or out around this point",
+"pl": null,
+"flags": []
+},
+{
+"i": 630,
+"ctx": null,
+"id": "Pinch inward",
+"pl": null,
+"flags": []
+},
+{
+"i": 631,
+"ctx": null,
+"id": "Trigger slider",
+"pl": null,
+"flags": []
+},
+{
+"i": 632,
+"ctx": null,
+"id": "Squeeze or release a trigger to drag in either direction along the drawn path.",
+"pl": null,
+"flags": []
+},
+{
+"i": 633,
+"ctx": null,
+"id": "Draw the slider path, then squeeze the trigger to bind it",
+"pl": null,
+"flags": []
+},
+{
+"i": 634,
+"ctx": null,
+"id": "Dual-stage trigger",
+"pl": null,
+"flags": []
+},
+{
+"i": 635,
+"ctx": null,
+"id": "Hold the first point on a soft pull and add the second point on a full pull.",
+"pl": null,
+"flags": []
+},
+{
+"i": 636,
+"ctx": null,
+"id": "Drag from the soft-pull target to the full-pull target, then squeeze the trigger",
+"pl": null,
+"flags": []
+},
+{
+"i": 637,
+"ctx": null,
+"id": "Trigger thresholds",
+"pl": null,
+"flags": []
+},
+{
+"i": 638,
+"ctx": null,
+"id": "Press the key or button that should replay this swipe",
+"pl": null,
+"flags": []
+},
+{
+"i": 639,
+"ctx": null,
+"id": "Draw the swipe path",
+"pl": null,
+"flags": []
+},
+{
+"i": 640,
+"ctx": null,
+"id": "Squeeze the trigger you want to bind to this path",
+"pl": null,
+"flags": []
+},
+{
+"i": 641,
+"ctx": null,
+"id": "Soft pull (%)",
+"pl": null,
+"flags": []
+},
+{
+"i": 642,
+"ctx": null,
+"id": "Full pull (%)",
+"pl": null,
+"flags": []
+},
+{
+"i": 643,
+"ctx": null,
+"id": "Use latest recording (%d events attached)",
+"pl": null,
+"flags": [
+"python-format"
+]
+},
+{
+"i": 644,
+"ctx": null,
+"id": "Recorded action",
+"pl": null,
+"flags": []
+},
+{
+"i": 645,
+"ctx": null,
+"id": "Bind a recording made or imported from the Input recording menu",
+"pl": null,
+"flags": []
+},
+{
+"i": 646,
+"ctx": null,
+"id": "Gesture distance",
+"pl": null,
+"flags": []
+},
+{
+"i": 647,
+"ctx": null,
+"id": "Gesture duration (ms)",
+"pl": null,
+"flags": []
+},
+{
+"i": 648,
+"ctx": null,
+"id": "Vary rate with trigger travel",
+"pl": null,
+"flags": []
+},
+{
+"i": 649,
+"ctx": null,
+"id": "A soft pull starts at two taps per second. A full pull uses the configured rate.",
+"pl": null,
+"flags": []
+},
+{
+"i": 650,
+"ctx": null,
+"id": "Hold the bound button, aim with the right stick, and release the button to cast",
+"pl": null,
+"flags": []
+},
+{
+"i": 651,
+"ctx": null,
+"id": "Start",
+"pl": null,
+"flags": []
+},
+{
+"i": 652,
+"ctx": null,
+"id": "Stop",
+"pl": null,
+"flags": []
+},
+{
+"i": 653,
+"ctx": null,
+"id": "Show full ui",
+"pl": null,
+"flags": []
+},
+{
+"i": 654,
+"ctx": null,
+"id": "Restart(Update configs)",
+"pl": null,
+"flags": []
+},
+{
+"i": 655,
+"ctx": null,
+"id": "Initialize",
+"pl": null,
+"flags": []
+},
+{
+"i": 656,
+"ctx": null,
+"id": "Effective only while Waydroid session is running. Some settings require restarting the Waydroid session to apply",
+"pl": null,
+"flags": []
+},
+{
+"i": 657,
+"ctx": null,
+"id": "Enable window integration with the desktop",
+"pl": null,
+"flags": []
+},
+{
+"i": 658,
+"ctx": null,
+"id": "Workaround for showing the cursor inmulti_windows mode on some compositors",
+"pl": null,
+"flags": []
+},
+{
+"i": 659,
+"ctx": null,
+"id": "Swaps the color space from RGBA to BGRA (only works with our patched mutter so far)",
+"pl": null,
+"flags": []
+},
+{
+"i": 660,
+"ctx": null,
+"id": "Let the Waydroid container sleep (after the display timeout) when no apps are active",
+"pl": null,
+"flags": []
+},
+{
+"i": 661,
+"ctx": null,
+"id": "Allow android direct access to hotplugged devices",
+"pl": null,
+"flags": []
+},
+{
+"i": 662,
+"ctx": null,
+"id": "Interpret mouse inputs as touch inputs. Enter the package names separated by \",\". Use the wildcard \"*\" to match all Apps",
+"pl": null,
+"flags": []
+},
+{
+"i": 663,
+"ctx": null,
+"id": "Package names",
+"pl": null,
+"flags": []
+},
+{
+"i": 664,
+"ctx": null,
+"id": "Make the Apps appear as if connected to WiFi. Enter the package names separated by \",\". Use the wildcard \"*\" to match all Apps",
+"pl": null,
+"flags": []
+},
+{
+"i": 665,
+"ctx": null,
+"id": "Adjust height padding",
+"pl": null,
+"flags": []
+},
+{
+"i": 666,
+"ctx": null,
+"id": "empty or 0-9999",
+"pl": null,
+"flags": []
+},
+{
+"i": 667,
+"ctx": null,
+"id": "Adjust width padding",
+"pl": null,
+"flags": []
+},
+{
+"i": 668,
+"ctx": null,
+"id": "Used for user to override desired resolution",
+"pl": null,
+"flags": []
+},
+{
+"i": 669,
+"ctx": null,
+"id": "hide navbar",
+"pl": null,
+"flags": []
+},
+{
+"i": 670,
+"ctx": null,
+"id": "spoof device",
+"pl": null,
+"flags": []
+},
+{
+"i": 671,
+"ctx": null,
+"id": "Configuration options for Waydroid itself. Changes require restarting Waydroid to take effect",
+"pl": null,
+"flags": []
+},
+{
+"i": 672,
+"ctx": null,
+"id": "Enable overlay mounting",
+"pl": null,
+"flags": []
+},
+{
+"i": 673,
+"ctx": null,
+"id": "Enable automatic ADB connection",
+"pl": null,
+"flags": []
+},
+{
+"i": 674,
+"ctx": null,
+"id": "Path to Waydroid images",
+"pl": null,
+"flags": []
+},
+{
+"i": 675,
+"ctx": null,
+"id": "Detect",
+"pl": null,
+"flags": []
+},
+{
+"i": 676,
+"ctx": null,
+"id": "Auto-detect images_path",
+"pl": null,
+"flags": []
+},
+{
+"i": 677,
+"ctx": null,
+"id": "Android rendering GPU",
+"pl": null,
+"flags": []
+},
+{
+"i": 678,
+"ctx": null,
+"id": "Reset",
+"pl": null,
+"flags": []
+},
+{
+"i": 679,
+"ctx": "shortcut window",
+"id": "General",
+"pl": null,
+"flags": []
+},
+{
+"i": 680,
+"ctx": "shortcut window",
+"id": "Show Shortcuts",
+"pl": null,
+"flags": []
+},
+{
+"i": 681,
+"ctx": "shortcut window",
+"id": "Quit",
+"pl": null,
+"flags": []
+}
+]

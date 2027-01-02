@@ -1,0 +1,494 @@
+#!/usr/bin/env python3
+"""
+技能释放按钮组件
+一个圆形的半透明灰色按钮，支持技能释放操作
+"""
+
+import asyncio
+import math
+from enum import Enum
+from gettext import pgettext
+
+from waydroid_helper.controller.widgets.spec import SPECS
+from waydroid_helper.controller.core.utils import timed_steps
+from waydroid_helper.controller.widgets.base import control_art as art
+
+from waydroid_helper.util.log import logger
+from gi.repository import Gtk
+
+from waydroid_helper.controller.android.input import AMotionEventAction
+from waydroid_helper.controller.core.event_bus import CircleProjection
+from waydroid_helper.controller.bindings import BindingRows
+from waydroid_helper.controller.core import (
+    ControllerRuntimeContext,
+    Event,
+    EventType,
+)
+from waydroid_helper.controller.widgets.base.touch_control import PositionedTouchControl
+from waydroid_helper.controller.core.key_mapping import Activation
+from waydroid_helper.controller.widgets.config import create_dropdown_config, create_slider_config
+from waydroid_helper.util.numeric import clamp
+
+class SkillState(Enum):
+    """技能释放状态枚举"""
+
+    INACTIVE = "inactive"  # 未激活
+    MOVING = "moving"  # 移动中（向目标位置移动）
+    ACTIVE = "active"  # 激活状态（可以瞬移）
+    LOCKED = "locked"  # 锁定状态（手动释放模式）
+    CANCELING = "canceling"  # 取消施法移动状态
+
+
+class CastTiming(Enum):
+    """施法时机枚举"""
+
+    ON_RELEASE = "on_release"  # 松开释放
+    IMMEDIATE = "immediate"  # 立即释放
+    MANUAL = "manual"  # 手动释放
+
+
+class SkillCasting(PositionedTouchControl):
+    """技能释放按钮组件 - 圆形半透明按钮"""
+
+    # 组件元数据
+    SPEC = SPECS["skillcasting"]
+    EDIT_REGION_NAME = "按键映射"
+    WIDGET_NAME = pgettext("Controller Widgets", "Skill Casting")
+    PLACED_HINT = pgettext(
+        "Controller Widgets",
+        "Place this over the skill button, bind a key and aim with the mouse",
+    )
+    WIDGET_DESCRIPTION = pgettext(
+        "Controller Widgets",
+        "Commonly used when using the characters' skills, click and cooperate with the mouse to release skills.",
+    )
+
+    # 映射模式固定尺寸
+    MAPPING_MODE_HEIGHT = 30
+    _PROJECTION_KEYS = ("circle_radius", "tilt_angle", "camera_fov", "origin_x", "origin_y")
+
+    @property
+    def MAPPING_MODE_WIDTH(self):
+        return self._mapping_label_width()
+
+    def __init__(
+        self,
+        x: int = 0,
+        y: int = 0,
+        width: int = 150,
+        height: int = 150,
+        text: str = "",
+        binding_rows: BindingRows | None = None,
+        *,
+        runtime_context: ControllerRuntimeContext,
+    ):
+        # 初始化基类，传入默认按键
+        super().__init__(
+            x,
+            y,
+            min(width, height),
+            min(width, height),
+            pgettext("Controller Widgets", "Skill Casting"),
+            text,
+            binding_rows,
+            min_width=25,
+            min_height=25,
+            runtime_context=runtime_context,
+        )
+
+        self._skill_state = SkillState.INACTIVE
+        self._current_position = (self.center_x, self.center_y)
+        self._current_task: asyncio.Task[None] | None = None
+        self._key_released_during_moving = False
+        self._cancel_target_position: tuple[float, float] | None = None
+        self._move_interval = 0.02
+        self._move_steps_total = 6
+
+        # 设置配置项
+        self.setup_config()
+        self._install_radius_drag()
+
+        # 监听选中状态变化，用于圆形绘制通知
+        self.connect("notify::is-selected", self._update_circle_overlay)
+
+        self.event_bus.subscribe(EventType.CANCEL_CASTING, self._on_cancel_casting, subscriber=self)
+
+    def on_pointer_motion(self, position: tuple[int, int]) -> None:
+        if self._skill_state in (SkillState.ACTIVE, SkillState.LOCKED):
+            self._current_position = self._map_circle_to_circle(*position)
+            self._emit_touch_event(AMotionEventAction.MOVE, replaceable=True)
+
+    def on_key_triggered(self, event: "Activation") -> bool:
+        if self._skill_state == SkillState.LOCKED:
+            self.stop_gesture()
+            return True
+        if self._cancel_target_position is not None:
+            # Finish at the cancel button before starting the next cast.
+            self._current_position = self._cancel_target_position
+            self._emit_touch_event(AMotionEventAction.MOVE)
+            self.stop_gesture()
+        elif (
+            self._key_released_during_moving
+            and self.get_config_value("cast_timing") == CastTiming.ON_RELEASE.value
+        ):
+            # A quick second press finishes the preceding short cast first.
+            self.stop_gesture()
+        if self._skill_state == SkillState.INACTIVE:
+            target = self._map_circle_to_circle(*event.position)
+            if self.pointer_id_manager.allocate(self) is None:
+                return False
+            # GTK may deliver the release before the event loop starts the
+            # movement task. Commit the state and DOWN together so a short
+            # press still receives exactly one UP at the end of the move.
+            self._skill_state = SkillState.MOVING
+            self._current_position = (self.center_x, self.center_y)
+            self._emit_touch_event(AMotionEventAction.DOWN)
+            self._current_task = asyncio.create_task(self._move_to_target(target))
+        return True
+
+    def on_key_released(self, event: "Activation") -> None:
+        if self._skill_state == SkillState.ACTIVE:
+            self.stop_gesture()
+        elif self._skill_state == SkillState.MOVING:
+            self._key_released_during_moving = True
+
+    def _on_cancel_casting(self, event: Event[tuple[float, float]]) -> None:
+        if self._skill_state in (SkillState.INACTIVE, SkillState.CANCELING):
+            return
+        # A moving cast finishes its initial stroke before the cancel stroke.
+        self._cancel_target_position = event.data
+        if self._skill_state != SkillState.MOVING:
+            self._skill_state = SkillState.CANCELING
+            self._current_task = asyncio.create_task(self._move_to_target(event.data))
+
+    async def _move_to_target(self, target: tuple[float, float]) -> None:
+        try:
+            await self._smooth_move_to_target(target)
+            if self._skill_state == SkillState.MOVING and self._cancel_target_position is not None:
+                self._skill_state = SkillState.CANCELING
+                await self._smooth_move_to_target(self._cancel_target_position)
+
+            if self._skill_state != SkillState.CANCELING:
+                timing = self.get_config_value("cast_timing")
+                if timing == CastTiming.MANUAL.value:
+                    self._skill_state = SkillState.LOCKED
+                elif timing == CastTiming.ON_RELEASE.value and not self._key_released_during_moving:
+                    self._skill_state = SkillState.ACTIVE
+        except Exception:
+            logger.exception("SkillCasting movement failed")
+
+        # stop_gesture() owns external cancellation and releases synchronously.
+        # CancelledError must bypass this block so an old task can never lift
+        # the next gesture if the user presses again before it unwinds.
+        self._current_task = None
+        if self._skill_state in (SkillState.MOVING, SkillState.CANCELING):
+            self.stop_gesture()
+
+    async def _smooth_move_to_target(self, target: tuple[float, float]):
+        start_x, start_y = self._current_position
+        target_x, target_y = target
+        async for progress in timed_steps(self._move_steps_total, self._move_interval):
+            self._current_position = (
+                start_x + (target_x - start_x) * progress,
+                start_y + (target_y - start_y) * progress,
+            )
+            self._emit_touch_event(AMotionEventAction.MOVE)
+
+        # Give the final aim sample its full dwell before an immediate release.
+        await self.runtime_context.wait_for_control()
+        await asyncio.sleep(self._move_interval)
+
+    def stop_gesture(self) -> None:
+        if self._skill_state == SkillState.INACTIVE:
+            return
+        if self._current_task is not None:
+            self._current_task.cancel()
+            self._current_task = None
+        self._emit_touch_event(AMotionEventAction.UP)
+        self.pointer_id_manager.release(self)
+        self._skill_state = SkillState.INACTIVE
+        self._key_released_during_moving = False
+        self._cancel_target_position = None
+
+    def on_delete(self) -> None:
+        self.stop_gesture()
+        super().on_delete()
+
+    def setup_config(self) -> None:
+        """设置配置项"""
+
+        # 添加圆半径配置（世界空间半径，而非屏幕像素）
+        circle_radius_config = create_slider_config(
+            key="circle_radius",
+            label=pgettext("Controller Widgets", "Casting Radius"),
+            value=5.0,
+            min_value=1.0,
+            max_value=12.0,
+            step=0.1,
+            description=pgettext(
+                "Controller Widgets",
+                "Radius of the ground-circle in world space used for perspective mapping",
+            ),
+        )
+
+        # 相机俯仰角（tilt）
+        tilt_angle_config = create_slider_config(
+            key="tilt_angle",
+            label=pgettext("Controller Widgets", "Camera Tilt"),
+            value=45.0,
+            min_value=8.0,
+            max_value=85.0,
+            step=0.5,
+            description=pgettext(
+                "Controller Widgets",
+                "Camera tilt angle for perspective circle mapping",
+            ),
+        )
+
+        # 垂直视野（FOV）
+        camera_fov_config = create_slider_config(
+            key="camera_fov",
+            label=pgettext("Controller Widgets", "Vertical FOV"),
+            value=36.0,
+            min_value=20.0,
+            max_value=120.0,
+            step=0.5,
+            description=pgettext(
+                "Controller Widgets",
+                "Vertical field of view used in the perspective projection",
+            ),
+        )
+
+        # 地面原点在屏幕上的位置，使用百分比（0~100）
+        origin_x_config = create_slider_config(
+            key="origin_x",
+            label=pgettext("Controller Widgets", "Origin X"),
+            value=50.0,
+            min_value=0.0,
+            max_value=100.0,
+            step=0.1,
+            description=pgettext(
+                "Controller Widgets",
+                "Horizontal position of ground origin on screen",
+            ),
+        )
+
+        origin_y_config = create_slider_config(
+            key="origin_y",
+            label=pgettext("Controller Widgets", "Origin Y"),
+            value=50.0,
+            min_value=0.0,
+            max_value=100.0,
+            step=0.1,
+            description=pgettext(
+                "Controller Widgets",
+                "Vertical position of ground origin on screen",
+            ),
+        )
+
+        # 添加施法时机配置
+        cast_timing_config = create_dropdown_config(
+            key="cast_timing",
+            label=pgettext("Controller Widgets", "Cast Timing"),
+            options=[
+                CastTiming.ON_RELEASE.value,
+                CastTiming.IMMEDIATE.value,
+                CastTiming.MANUAL.value,
+            ],
+            option_labels={
+                CastTiming.ON_RELEASE.value: pgettext(
+                    "Controller Widgets", "On Release"
+                ),
+                CastTiming.IMMEDIATE.value: pgettext("Controller Widgets", "Immediate"),
+                CastTiming.MANUAL.value: pgettext("Controller Widgets", "Manual"),
+            },
+            value=CastTiming.ON_RELEASE.value,
+            description=pgettext(
+                "Controller Widgets",
+                "Determines when the skill casting ends: On Release (default), Immediate (auto-release after moving), or Manual (sticky mode)",
+            ),
+        )
+
+        self.add_config_item(circle_radius_config)
+        self._radius_config = circle_radius_config
+        self.add_config_item(tilt_angle_config)
+        self.add_config_item(camera_fov_config)
+        self.add_config_item(origin_x_config)
+        self.add_config_item(origin_y_config)
+        self.add_config_item(cast_timing_config)
+
+        for key in self._PROJECTION_KEYS:
+            self.add_config_change_callback(key, self._on_projection_changed)
+
+    def _on_projection_changed(self, key, value, restoring):
+        if self.is_selected:
+            self._update_circle_overlay()
+        if key == "circle_radius":
+            self.queue_draw()
+
+    def _update_circle_overlay(self, *_args):
+        circle_data = None
+        if self.is_selected:
+            circle_data = CircleProjection(**{
+                key: float(self.get_config_value(key)) for key in self._PROJECTION_KEYS
+            })
+        self.event_bus.emit(Event(EventType.WIDGET_SELECTION_OVERLAY, self, circle_data))
+
+    def get_edit_chrome_radius(self):
+        return clamp(min(self.width, self.height) / 2 - 4, 5, 24)
+
+    def _radius_track(self):
+        """Leave the center and resize handles usable in small saved layouts."""
+        x = self.width / 2 - self.get_edit_chrome_radius() - 15
+        if x < 13:
+            return None
+        half = min(28, self.height / 3)
+        return x, self.height / 2 - half, self.height / 2 + half
+
+    def _install_radius_drag(self):
+        # Claim only presses on the scale. Ordinary drags and keycap clicks
+        # must continue to reach the shared workspace interaction handlers.
+        drag = Gtk.GestureDrag(button=1)
+        drag.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+
+        def begin(gesture, x, y):
+            track = self._radius_track()
+            if (
+                self.mapping_mode or not track
+                or abs(x - track[0]) > 10
+                or not track[1] - 5 <= y <= track[2] + 5
+            ):
+                gesture.set_state(Gtk.EventSequenceState.DENIED)
+                return
+            gesture.set_state(Gtk.EventSequenceState.CLAIMED)
+            self._set_radius_at(y)
+
+        def update(gesture, dx, dy):
+            valid, _, start_y = gesture.get_start_point()
+            if valid and gesture.is_recognized():
+                self._set_radius_at(start_y + dy)
+
+        drag.connect("drag-begin", begin)
+        drag.connect("drag-update", update)
+        self.add_controller(drag)
+
+    def _set_radius_at(self, y):
+        _, top, bottom = self._radius_track()
+        cfg = self._radius_config
+        fraction = clamp((bottom - y) / (bottom - top), 0, 1)
+        value = cfg.min_value + fraction * (cfg.max_value - cfg.min_value)
+        self.set_config_value(cfg.key, round(round(value / cfg.step) * cfg.step, 1))
+
+    def _draw_radius_track(self, cr):
+        track = self._radius_track()
+        if not track:
+            return
+        x, top, bottom = track
+        cfg = self._radius_config
+        value = float(cfg.value)
+        fraction = (value - cfg.min_value) / (cfg.max_value - cfg.min_value)
+        knob = bottom - fraction * (bottom - top)
+        cr.set_line_width(2)
+        for start, end, color in ((top, knob, art.OUTLINE), (knob, bottom, (0.02, 0.77, 1, 1))):
+            cr.set_source_rgba(*color)
+            cr.move_to(x, start)
+            cr.line_to(x, end)
+            cr.stroke()
+        art.rounded(cr, x - 11, knob - 6, 22, 12, 2)
+        cr.set_source_rgba(1, 1, 1, 0.94)
+        cr.fill()
+        art.caption(cr, x, knob, f"{value:g}", 8, (0.12, 0.14, 0.19, 1))
+
+    def draw_selection_border(self, cr, width, height):
+        art.ring(cr, width / 2, height / 2, self.get_edit_chrome_radius(), self.is_selected)
+
+    def draw_widget_content(self, cr, width, height):
+        # Keep the key legible independently of the configured cast radius.
+        # The selected range still follows the original projection and resize
+        # geometry, which is also used by the runtime touch calculation.
+        x, y, radius = width / 2, height / 2, self.get_edit_chrome_radius()
+        art.disc(cr, x, y, radius, art.BODY, art.OUTLINE)
+        art.disc(cr, x, y, radius * .74, (.16, .26, .32, .78))
+        art.disc(cr, x, y, radius * .48, (.2, .34, .40, .66))
+        self._draw_radius_track(cr)
+        if self.is_selected:
+            cr.set_source_rgba(.6, .85, 1, .65)
+            cr.set_line_width(1)
+            # The slider caption leaves a current point. Start the range circle
+            # separately so Cairo does not connect that point to the arc.
+            cr.new_sub_path()
+            cr.arc(x, y, max(radius, min(x, y) - 4), 0, math.tau)
+            cr.stroke()
+
+    def _map_circle_to_circle(
+        self, mouse_x: float, mouse_y: float
+    ) -> tuple[float, float]:
+        """
+        使用透视投影，将屏幕上的坐标映射到地面圆（世界空间）上，
+        再将该圆上的点归一化映射到技能按钮自身的圆形范围内。
+
+        参考 `perspective_circle_static.html` 中的 screenToWorld + 归一化逻辑：
+        - 世界平面：X 轴向右，Z 轴向前，Y=0 为地面
+        - 相机绕 X 轴俯仰 tilt_angle，垂直视野 camera_fov
+        - (origin_x, origin_y) 定义地面原点在屏幕上的位置（归一化 0~1）
+        """
+        # 获取窗口分辨率
+        window_width, window_height = self.screen_geometry.get_host_resolution()
+        if window_width <= 0 or window_height <= 0:
+            return (self.center_x, self.center_y)
+
+        # The sliders supply validated defaults. Zero is a valid origin at the
+        # left or top edge and must match the position shown by CircleOverlay.
+        radius_world = float(self.get_config_value("circle_radius"))
+        tilt_deg = float(self.get_config_value("tilt_angle"))
+        fov_deg = float(self.get_config_value("camera_fov"))
+        origin_sx = float(self.get_config_value("origin_x")) / 100.0 * window_width
+        origin_sy = float(self.get_config_value("origin_y")) / 100.0 * window_height
+
+        # 垂直 FOV -> 焦距（以窗口高度为参考）
+        fov_rad = math.radians(fov_deg)
+        focal = (window_height / 2.0) / math.tan(fov_rad / 2.0)
+
+        # 相机到原点的距离 L：保持常量，避免被半径缩放抵消屏幕效果
+        # 对齐 HTML demo：默认半径 5、距离约 13.66
+        cam_dist = 13.66
+
+        tilt_rad = math.radians(tilt_deg)
+
+        # 将屏幕坐标反投影到地面 (Y=0) 上的世界坐标 (wx, wz)
+        sx_n = (mouse_x - origin_sx) / focal
+        sy_n = (origin_sy - mouse_y) / focal
+
+        denom = math.sin(tilt_rad) - sy_n * math.cos(tilt_rad)
+        if abs(denom) < 1e-7:
+            # 退化情况，直接返回技能按钮中心
+            return (self.center_x, self.center_y)
+
+        wz = sy_n * cam_dist / denom
+        depth = cam_dist + wz * math.cos(tilt_rad)
+        wx = sx_n * depth
+
+        # 世界空间中，地面圆心固定为 (0, 0)
+        dx = wx
+        dz = wz
+        dist = math.hypot(dx, dz)
+
+        widget_center_x = self.center_x
+        widget_center_y = self.center_y
+        widget_radius = self.width / 2.0
+
+        if dist <= 1e-6 or radius_world <= 0 or widget_radius <= 0:
+            return (widget_center_x, widget_center_y)
+
+        # 归一化到 [0, 1]，超过圆半径则截断到边界
+        ratio_world = min(1.0, dist / radius_world)
+        nx = dx / dist * ratio_world
+        nz = dz / dist * ratio_world
+
+        # 将世界归一化坐标映射到 widget 自身的圆形范围
+        # 注意：世界中的 +Z 在屏幕上是“向上”（参考 perspective_circle_static.html 的 top view），
+        # 所以这里要对 Y 轴取反，保证方向一致。
+        target_x = widget_center_x + nx * widget_radius
+        target_y = widget_center_y - nz * widget_radius
+
+        return (target_x, target_y)

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="waydroid-helper">
+  <schema id="io.github.aquilescbt.Cocoon.Settings" path="/io/github/aquilescbt/Cocoon/Settings/">
+    <key name="mapper-window-shortcuts" type="a{sas}">
+      <default>{}</default>
+      <summary>Custom keyboard shortcuts for the mapping windows</summary>
+    </key>
+    <key name="emulator-display-mode" type="(iii)"><default>(1920, 1080, 280)</default></key>
+    <key name="emulator-location-enabled" type="b"><default>false</default></key>
+    <key name="emulator-location-history" type="a(sddddd)"><default>[]</default></key>
+    <key name="emulator-last-display-mode" type="(iii)"><default>(0, 0, 0)</default></key>
+    <key name="emulator-window-renderer" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="gl"/>
+        <choice value="vulkan"/>
+      </choices>
+      <default>'auto'</default>
+    </key>
+    <key name="emulator-lock-size" type="b"><default>false</default></key>
+    <key name="emulator-hint-opacity" type="d"><range min="0.0" max="1.0"/><default>1.0</default></key>
+    <key name="emulator-remember-size" type="b"><default>true</default></key>
+    <key name="emulator-window-width" type="i"><default>0</default></key>
+    <key name="emulator-titlebar-shortcuts" type="as">
+      <default>['mapping', 'xtmapper-edit']</default>
+      <summary>Shortcuts on the emulator title bar, in display order</summary>
+    </key>
+    <key name="emulator-desktop-ime-enabled" type="b"><default>false</default></key>
+    <key name="emulator-key-mapper" type="s">
+      <choices>
+        <choice value="helper"/>
+        <choice value="xtmapper"/>
+      </choices>
+      <default>'helper'</default>
+      <summary>Key mapper for the embedded emulator</summary>
+    </key>
+    <key name="emulator-input-passthrough" type="b">
+      <default>false</default>
+      <summary>Pass unmapped keyboard and mouse input to the embedded Wayland compositor</summary>
+    </key>
+    <key name="emulator-confirm-close" type="b"><default>true</default></key>
+    <key name="width" type="i">
+      <default>640</default>
+    </key>
+    <key name="height" type="i">
+      <default>480</default>
+    </key>
+    <key name="is-maximized" type="b">
+      <default>false</default>
+    </key>
+    <key name="is-fullscreen" type="b">
+      <default>false</default>
+    </key>
+    <key name="show-legacy-key-mapping-window" type="b">
+      <default>false</default>
+      <summary>Show the legacy key mapping window entry in instance details</summary>
+    </key>
+    <key name="key-mapping-config-migrated" type="b">
+      <default>false</default>
+      <summary>Whether the legacy key mapping window configuration was migrated</summary>
+      <description>Used internally to migrate the old JSON-backed key mapping preferences to GSettings only once.</description>
+    </key>
+    <key name="cage-enabled" type="b">
+      <default>false</default>
+    </key>
+    <key name="cage-executable-path" type="s">
+      <default>''</default>
+    </key>
+    <key name="cage-refresh-rate" type="i">
+      <default>60</default>
+    </key>
+    <key name="cage-window-width" type="i">
+      <default>1920</default>
+    </key>
+    <key name="cage-window-height" type="i">
+      <default>1080</default>
+    </key>
+    <key name="cage-logical-width" type="i">
+      <default>1920</default>
+    </key>
+    <key name="cage-logical-height" type="i">
+      <default>1080</default>
+    </key>
+    <key name="cage-scale" type="i">
+      <default>100</default>
+    </key>
+    <key name="cage-socket-name" type="s">
+      <default>'waydroid-0'</default>
+    </key>
+    <key name="cage-hide-titlebar" type="b">
+      <default>false</default>
+    </key>
+    <key name="cage-confine-pointer" type="b">
+      <default>false</default>
+    </key>
+    <key name="default-handler-keyboard-inject-mode" type="s">
+      <default>'mixed'</default>
+      <choices>
+        <choice value="mixed"/>
+        <choice value="text"/>
+        <choice value="raw"/>
+      </choices>
+    </key>
+    <key name="default-handler-mouse-natural-scroll" type="b">
+      <default>true</default>
+    </key>
+    <key name="default-handler-mouse-hover" type="b">
+      <default>false</default>
+    </key>
+  </schema>
+  <schema id="io.github.aquilescbt.Cocoon.Settings.Gamepad">
+    <key name="name" type="s"><default>''</default></key>
+    <key name="nintendo-layout" type="b"><default>false</default></key>
+  </schema>
+</schemalist>

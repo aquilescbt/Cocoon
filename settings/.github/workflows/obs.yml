@@ -1,0 +1,78 @@
+name: Publish main to the Open Build Service
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Each push owns the OBS package until its builds finish. Queuing prevents a
+# second push from replacing a revision that OBS has not built yet.
+concurrency:
+  group: waydroid-helper-obs-main
+  queue: max
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install source packaging tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends dpkg-dev python3-venv meson
+          python3 -m venv "$RUNNER_TEMP/obs-client"
+          "$RUNNER_TEMP/obs-client/bin/pip" install 'osc==1.28.0'
+          echo "$RUNNER_TEMP/obs-client/bin" >> "$GITHUB_PATH"
+
+      - name: Prepare DEB, RPM and Arch sources from the pushed commit
+        run: packaging/obs/prepare.sh "$RUNNER_TEMP/sources" "$GITHUB_RUN_NUMBER"
+
+      - name: Commit all recipes to OBS and watch the native builds
+        env:
+          OBS_USER: ${{ secrets.OBS_USER }}
+          OBS_PASS: ${{ secrets.OBS_PASS }}
+          OBS_PROJECT: ${{ secrets.OBS_PROJECT }}
+          OBS_PACKAGE: ${{ secrets.OBS_PACKAGE }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          umask 077
+          config=$(mktemp)
+          trap 'rm -f "$config"' EXIT
+          printf '[general]\napiurl = https://api.opensuse.org\n[https://api.opensuse.org]\nuser = %s\npass = %s\n' \
+            "$OBS_USER" "$OBS_PASS" > "$config"
+          unset OBS_PASS
+          obs() { osc --config "$config" "$@"; }
+          obs checkout "$OBS_PROJECT" "$OBS_PACKAGE"
+          cd "$OBS_PROJECT/$OBS_PACKAGE"
+
+          # Replace only archives owned by this publisher. A manual rerun of an
+          # earlier push must never roll a newer repository snapshot back.
+          shopt -s nullglob
+          new_dsc=("$RUNNER_TEMP"/sources/*.dsc)
+          new_version=$(sed -n 's/^Version: //p' "${new_dsc[0]}")
+          for dsc in waydroid-helper_*.dsc; do
+            old_version=$(sed -n 's/^Version: //p' "$dsc")
+            if dpkg --compare-versions "$old_version" gt "$new_version"; then
+              echo "OBS already has $old_version, newer than $new_version."
+              exit 0
+            fi
+          done
+          for file in waydroid-helper_*.dsc waydroid-helper_*.tar.*; do
+            if [[ ! -e "$RUNNER_TEMP/sources/$file" ]]; then obs remove "$file"; fi
+          done
+          cp "$RUNNER_TEMP"/sources/* .
+          obs addremove
+          if [[ -n $(obs status) ]]; then
+            obs commit -m "GitHub main $GITHUB_SHA (run $GITHUB_RUN_NUMBER)"
+          fi
+          obs api "/source/$OBS_PROJECT/$OBS_PACKAGE" > "$RUNNER_TEMP/obs-revision.xml"
+          python3 "$GITHUB_WORKSPACE/packaging/obs/wait.py" "$OBS_PROJECT" "$OBS_PACKAGE" \
+            "$RUNNER_TEMP/obs-revision.xml" "${new_dsc[0]}"

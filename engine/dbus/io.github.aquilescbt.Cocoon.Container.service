@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=io.github.aquilescbt.Cocoon.Container
+Exec=/usr/bin/cocoonctl -w container start
+User=root
+SystemdService=cocoon-container.service

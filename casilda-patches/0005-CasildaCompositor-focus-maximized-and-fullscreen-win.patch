@@ -1,0 +1,33 @@
+From 7a28b75e5eead7f622504a093efc6465282814c9 Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 11:55:12 +0000
+Subject: [PATCH 5/8] CasildaCompositor: focus maximized and fullscreen windows
+ on map
+
+A toplevel that was mapped maximized or fullscreen (requested, or
+restored from its saved state) got no keyboard focus until it was
+clicked, so keys went nowhere. Focus it like any other new toplevel.
+---
+ src/casilda-compositor.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 6be671f..2cecc9b 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -2984,8 +2984,10 @@ xdg_toplevel_map (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+                                              gtk_widget_get_width (widget),
+                                              gtk_widget_get_height (widget));
+     }
+-  else
+-    casilda_compositor_focus_toplevel (toplevel, xdg_toplevel->base->surface);
++
++  /* Maximized and fullscreen windows get the keyboard too, not only after a
++   * click: a client that starts fullscreen could not be typed into */
++  casilda_compositor_focus_toplevel (toplevel, xdg_toplevel->base->surface);
+ 
+   casilda_compositor_queue_draw (toplevel->priv);
+ }
+-- 
+2.43.0
+

@@ -1,0 +1,2 @@
+option('wlroots_version', type: 'string', value: '0.20.3',
+  description: 'wlroots version linked into Casilda, shown in the debug information')

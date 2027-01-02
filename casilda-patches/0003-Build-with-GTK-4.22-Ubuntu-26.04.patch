@@ -1,0 +1,97 @@
+From 9acf8264777cc041e03d2892834855455256def8 Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 02:13:59 +0000
+Subject: [PATCH 3/8] Build with GTK 4.22 (Ubuntu 26.04)
+
+gtk_snapshot_set_snap() is new in GTK 4.24. With older GTK, snap
+surface positions to the device pixel grid by hand again, as before
+commit 1d58348. Not meant for upstream.
+---
+ meson.build              |  2 +-
+ src/casilda-compositor.c | 34 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+), 1 deletion(-)
+
+diff --git a/meson.build b/meson.build
+index 1abaa48..3612335 100644
+--- a/meson.build
++++ b/meson.build
+@@ -20,7 +20,7 @@ pixman_dep = dependency('pixman-1', version: '>= 0.42.0')
+ libdrm_dep = dependency('libdrm')
+ wayland_server_dep = dependency('wayland-server', version: '>= 1.22')
+ wlroots_dep = dependency('wlroots-0.20', version: '>= 0.20')
+-gtk4_dep = dependency('gtk4', version: '>= 4.24.0')
++gtk4_dep = dependency('gtk4', version: '>= 4.22.0')
+ 
+ gio_unix_dep = dependency('gio-unix-2.0')
+ x11_xcb_dep = dependency('x11-xcb', version: '>=1.8.7', required : false)
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 491a2c1..699673d 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -300,6 +300,10 @@ typedef struct
+   /* Widget logical coordinates in root surface */
+   GdkSurface *root_surface;
+   gdouble scale;
++#if !GTK_CHECK_VERSION (4, 23, 0)
++  /* Without gtk_snapshot_set_snap(): widget origin in the root surface */
++  gdouble surface_origin_x, surface_origin_y;
++#endif
+ 
+   /* Toplevel resize state */
+   gdouble                    pointer_x, pointer_y; /* Current pointer position */
+@@ -720,6 +724,18 @@ snapshot_surfaces (struct wlr_surface *surface, int sx, int sy, void *data)
+   gfloat x = (sdata->parent_x + sx) - sdata->scroll_offset_x;
+   gfloat y = (sdata->parent_y + sy) - sdata->scroll_offset_y;
+ 
++#if !GTK_CHECK_VERSION (4, 23, 0)
++  /* Snap logical coordinates to device pixel grid */
++  if (sdata->priv->scale > 1.0)
++    {
++      CasildaCompositorPrivate *priv = sdata->priv;
++      gfloat scale = priv->scale;
++
++      x = floorf ((x + priv->surface_origin_x) * scale) / scale - priv->surface_origin_x;
++      y = floorf ((y + priv->surface_origin_y) * scale) / scale - priv->surface_origin_y;
++    }
++#endif
++
+   offload = sdata->priv->offloads ? g_hash_table_lookup (sdata->priv->offloads, surface) : NULL;
+   if (offload)
+     {
+@@ -896,6 +912,22 @@ casilda_compositor_update_native_data (CasildaCompositorPrivate *priv)
+ 
+   /* Get scale */
+   priv->scale = gdk_surface_get_scale (surface);
++
++#if !GTK_CHECK_VERSION (4, 23, 0)
++  {
++    graphene_point_t out_point;
++
++    /* Get native surface transform */
++    gtk_native_get_surface_transform (GTK_NATIVE (root), &priv->surface_origin_x, &priv->surface_origin_y);
++
++    /* Add widget offset */
++    if (gtk_widget_compute_point (priv->self, GTK_WIDGET (root), &GRAPHENE_POINT_INIT (0, 0), &out_point))
++      {
++        priv->surface_origin_x += out_point.x;
++        priv->surface_origin_y += out_point.y;
++      }
++  }
++#endif
+ }
+ 
+ static void
+@@ -909,8 +941,10 @@ casilda_compositor_snapshot (GtkWidget *widget, GtkSnapshot *snapshot)
+   /* Get scrollable offset */
+   casilda_compositor_get_scroll_offset (priv, &data.scroll_offset_x, &data.scroll_offset_y);
+ 
++#if GTK_CHECK_VERSION (4, 23, 0)
+   /* Snap logical coordinates to device pixel grid */
+   gtk_snapshot_set_snap (snapshot, GSK_RECT_SNAP_ROUND);
++#endif
+ 
+   /* Iterate all toplevels */
+   for (GList *l = g_list_last (priv->toplevels); l; l = g_list_previous (l))
+-- 
+2.43.0
+

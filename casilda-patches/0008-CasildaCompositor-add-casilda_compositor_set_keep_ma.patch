@@ -1,0 +1,109 @@
+From 24b12ca7943e75bfc8056cffbd6dd268650822bd Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 13:46:25 +0000
+Subject: [PATCH 8/8] CasildaCompositor: add
+ casilda_compositor_set_keep_maximized()
+
+An application that embeds a single window filling the compositor does
+not want it to be unmaximized when its title bar is dragged or double
+clicked. With this set, move, resize and unmaximize requests from
+maximized windows are ignored. Used by Cocoon for its Settings dialog.
+---
+ src/casilda-compositor.c | 38 ++++++++++++++++++++++++++++++++++++++
+ src/casilda-compositor.h |  3 +++
+ 2 files changed, 41 insertions(+)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index db71460..5ffab46 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -350,6 +350,9 @@ typedef struct
+   gchar       *socket;
+ 
+   GtkAdjustment *adjustment[2];
++
++  /* casilda_compositor_set_keep_maximized() */
++  gboolean keep_maximized;
+ } CasildaCompositorPrivate;
+ 
+ 
+@@ -3301,6 +3304,10 @@ xdg_toplevel_request_move (struct wl_listener *listener, G_GNUC_UNUSED void *dat
+   if (!casilda_compositor_toplevel_has_focus (toplevel))
+     return;
+ 
++  /* Dragging would unmaximize it */
++  if (priv->keep_maximized && toplevel->xdg_toplevel->current.maximized)
++    return;
++
+   priv->grabbed_toplevel = toplevel;
+   priv->pointer_mode = CASILDA_POINTER_MODE_MOVE;
+   priv->grab_x = priv->pointer_x - toplevel->x;
+@@ -3319,6 +3326,9 @@ xdg_toplevel_request_resize (struct wl_listener *listener, void *data)
+   if (!casilda_compositor_toplevel_has_focus (toplevel))
+     return;
+ 
++  if (priv->keep_maximized && toplevel->xdg_toplevel->current.maximized)
++    return;
++
+   priv->grabbed_toplevel = toplevel;
+   priv->pointer_mode = CASILDA_POINTER_MODE_RESIZE;
+   priv->resize_edges = event->edges;
+@@ -3343,6 +3353,16 @@ xdg_toplevel_request_maximize (struct wl_listener *listener, G_GNUC_UNUSED void
+   CasildaCompositorToplevel *toplevel =
+     wl_container_of (listener, toplevel, request_maximize);
+ 
++  /* Unmaximize (double click on the title bar): answer with the same state */
++  if (toplevel->priv->keep_maximized &&
++      toplevel->xdg_toplevel->current.maximized &&
++      !toplevel->xdg_toplevel->requested.maximized)
++    {
++      if (toplevel->xdg_toplevel->base->initialized)
++        wlr_xdg_surface_schedule_configure (toplevel->xdg_toplevel->base);
++      return;
++    }
++
+   casilda_compositor_toplevel_toggle_maximize_fullscreen (toplevel, FALSE);
+ }
+ 
+@@ -3740,6 +3760,24 @@ casilda_compositor_send_key (CasildaCompositor *compositor,
+                                           WL_KEYBOARD_KEY_STATE_RELEASED);
+ }
+ 
++/**
++ * casilda_compositor_set_keep_maximized:
++ * @compositor: a #CasildaCompositor
++ * @keep_maximized: whether maximized windows stay maximized
++ *
++ * Keeps maximized windows maximized: their requests to be moved, resized or
++ * unmaximized (dragging or double clicking the title bar) are ignored. For
++ * an application that embeds a single window filling the compositor.
++ */
++void
++casilda_compositor_set_keep_maximized (CasildaCompositor *compositor,
++                                       gboolean           keep_maximized)
++{
++  g_return_if_fail (CASILDA_IS_COMPOSITOR (compositor));
++
++  GET_PRIVATE (compositor)->keep_maximized = !!keep_maximized;
++}
++
+ int
+ casilda_compositor_get_client_socket_fd (CasildaCompositor *compositor)
+ {
+diff --git a/src/casilda-compositor.h b/src/casilda-compositor.h
+index 2378d36..2f535df 100644
+--- a/src/casilda-compositor.h
++++ b/src/casilda-compositor.h
+@@ -38,6 +38,9 @@ void               casilda_compositor_send_key (CasildaCompositor *compositor,
+                                                 guint32            keycode,
+                                                 gboolean           pressed);
+ 
++void               casilda_compositor_set_keep_maximized (CasildaCompositor *compositor,
++                                                          gboolean           keep_maximized);
++
+ gboolean           casilda_compositor_spawn_async (CasildaCompositor *compositor,
+                                                    const gchar *working_directory,
+                                                    gchar **argv,
+-- 
+2.43.0
+

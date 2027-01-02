@@ -1,0 +1,260 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon-settings\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 13:31+0000\n"
+"PO-Revision-Date: 2025-01-16 21:36+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+
+#: src/settings/cs-window.c:732
+msgid "Home"
+msgstr "Übersicht"
+
+#: src/settings/cs-window.c:78
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/settings/cs-window.c:79
+msgid "Cocoon session is running"
+msgstr "Cocoon-Sitzung läuft"
+
+#: src/settings/cs-window.c:87
+msgid "Stopped"
+msgstr "Gestoppt"
+
+#: src/settings/cs-window.c:88
+msgid "Cocoon session is stopped"
+msgstr "Cocoon-Sitzung ist gestoppt"
+
+#: src/settings/cs-window.c:96
+msgid "Uninitialized"
+msgstr "Uninitialisiert"
+
+#: src/settings/cs-ext-manager.c:3294
+msgid "Cocoon is not initialized"
+msgstr "Cocoon ist nicht initialisiert"
+
+#: src/settings/cs-window.c:105
+msgid "Loading"
+msgstr "Lade"
+
+#: src/settings/cs-window.c:281
+msgid "Details"
+msgstr "Details"
+
+#: src/settings/cs-window.c:418
+msgid "System"
+msgstr "System"
+
+#: src/settings/cs-window.c:419
+msgid "Extensions"
+msgstr "Erweiterungen"
+
+#: src/settings/cs-details.c:983
+msgid "Restart the systemd user service immediately"
+msgstr "Der systemd user service muss umgehend neu gestartet werden"
+
+#: src/settings/cs-details.c:747
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/settings/cs-scripts.c:202
+msgid "OK"
+msgstr "OK"
+
+#: src/settings/cs-system.c:339
+msgid "Default"
+msgstr "Standard"
+
+#: src/settings/cs-system.c:1109
+msgid "Restart the session to apply the changes"
+msgstr "Die Sitzung neu starten um die Änderungen zu übernehmen"
+
+#: src/settings/cs-system.c:1111
+msgid "Save and restart the container"
+msgstr "Speichern und die Instanz neu starten"
+
+#: src/settings/cs-system.c:1070
+msgid "Android TV setup assistant"
+msgstr "Einrichtungsassistent von Android TV"
+
+#: src/settings/cs-system.c:1072
+msgid "Turn it off to skip the remote pairing and the first setup"
+msgstr ""
+"Ausschalten, um die Fernbedienungskopplung und die Ersteinrichtung zu "
+"überspringen"
+
+#: src/settings/cs-details.c:938
+msgid "Shared Folders"
+msgstr "Freigegebene Ordner"
+
+#: src/settings/cs-details.c:157
+msgid ""
+"Use the button below to add your first shared folder. For file sharing to "
+"work, you need to have <a href='https://bindfs.org/'>bindfs</a> installed."
+msgstr ""
+"Verwenden Sie den unteren Knopf um Ihren ersten freizugeben Ordner "
+"hinzuzufügen. Damit das Teilen funktioniert muss <a "
+"href='https://bindfs.org/'>bindfs</a> installiert sein."
+
+#: src/settings/cs-ext-ui.c:108
+msgid "Uninstallation Failed"
+msgstr "Deinstallieren fehlgeschlagen"
+
+#: src/settings/cs-details.c:748
+msgid "Save"
+msgstr "Speichern"
+
+#: src/settings/cs-ext-detail.c:165
+msgid "This extension is unavailable in the current catalog."
+msgstr "Diese Erweiterung ist im aktuellen Katalog nicht verfügbar."
+
+#: src/settings/cs-ext-detail.c:163
+msgid "Refresh catalog"
+msgstr "Katalog aktualisieren"
+
+#: src/settings/cs-ext-detail.c:985
+msgid "Installation Failed"
+msgstr "Installation fehlgeschlagen"
+
+#: src/settings/cs-ext-ui.c:1000
+msgid "Extension list is up to date"
+msgstr "Erweiterungsliste ist aktuell"
+
+#: src/settings/cs-ext-ui.c:1002
+msgid "Update failed. Showing the saved list."
+msgstr "Aktualisierung fehlgeschlagen. Gespeicherte Liste wird angezeigt."
+
+#: src/settings/cs-ext-ui.c:1004
+msgid "Could not update the extension list"
+msgstr "Erweiterungsliste konnte nicht aktualisiert werden"
+
+#: src/settings/cs-details.c:744
+msgid "Source"
+msgstr "Ausgangspfad"
+
+#: src/settings/cs-details.c:745
+msgid "Target"
+msgstr "Zielpfad"
+
+#: src/settings/cs-details.c:785
+msgid "Target Directory"
+msgstr "Zielordner"
+
+#: src/settings/cs-details.c:704
+msgid "Select Folder"
+msgstr "Ordner wählen"
+
+#: src/settings/cs-window.c:287
+msgid "Start"
+msgstr "Starten"
+
+#: src/settings/cs-window.c:288
+msgid "Stop"
+msgstr "Stoppen"
+
+#: src/settings/cs-window.c:289
+msgid "Restart(Update configs)"
+msgstr "Neustart (Konfiguration aktualisieren)"
+
+#: src/settings/cs-window.c:290
+msgid "Install Cocoon"
+msgstr "Cocoon installieren"
+
+#: src/settings/cs-system.c:1030
+msgid "Cocoon Properties"
+msgstr "Cocoon-Eigenschaften"
+
+#: src/settings/cs-system.c:1032
+msgid ""
+"Effective only while Cocoon session is running. Some settings require "
+"restarting the Cocoon session to apply"
+msgstr ""
+"Nur aktiv während die Cocoon-Sitzung läuft. Einige Einstellungen benötigen "
+"einen Neustart der Cocoon-Instanz um aktiv zu werden"
+
+#: src/settings/cs-system.c:1036
+msgid "USB devices in Android"
+msgstr "USB-Geräte in Android"
+
+#: src/settings/cs-system.c:1036
+msgid "Allow android direct access to hotplugged devices"
+msgstr "Erlaube Android direkten Zugriff auf Geräte"
+
+#: src/settings/cs-system.c:1040
+msgid "Mouse as touch screen"
+msgstr "Maus als Touchscreen"
+
+#: src/settings/cs-system.c:1041
+msgid ""
+"Interpret mouse inputs as touch inputs. Enter the package names separated by"
+" \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+"Interpretiere Mauseingaben als Toucheingaben. Paketnamen separat mit \",\" "
+"eingeben. Verwende Platzhalter \"*\" um alle Applikationen auszuwählen."
+
+#: src/settings/cs-system.c:1042
+msgid "Package names"
+msgstr "Paketnamen"
+
+#: src/settings/cs-system.c:1044
+msgid "Pretend to be on Wi-Fi"
+msgstr "WLAN-Verbindung vortäuschen"
+
+#: src/settings/cs-system.c:1045
+msgid ""
+"Make the Apps appear as if connected to WiFi. Enter the package names "
+"separated by \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+"Lässt Anwendungen als im Drahtlosnetzwerk erscheinen.  Paketnamen separat "
+"mit \",\" eingeben. Verwende Platzhalter \"*\" um alle Applikationen "
+"auszuwählen."
+
+#: src/settings/cs-system.c:1048
+msgid "Android screen width"
+msgstr "Breite des Android-Bildschirms"
+
+#: src/settings/cs-system.c:1048
+msgid "In pixels, 1920 when empty. Cocoon scales the screen to the window"
+msgstr ""
+"In Pixeln, leer bedeutet 1920. Cocoon passt den Bildschirm an das Fenster an"
+
+#: src/settings/cs-system.c:1051
+msgid "Android screen height"
+msgstr "Höhe des Android-Bildschirms"
+
+#: src/settings/cs-system.c:1051
+msgid "In pixels, 1080 when empty. Cocoon scales the screen to the window"
+msgstr ""
+"In Pixeln, leer bedeutet 1080. Cocoon passt den Bildschirm an das Fenster an"
+
+#: src/settings/cs-system.c:1056
+msgid "Privileged Cocoon Options"
+msgstr "Privilegierte Cocoon-Optionen"
+
+#: src/settings/cs-system.c:1063
+msgid "Device to imitate"
+msgstr "Nachzuahmendes Gerät"
+
+#: src/settings/cs-system.c:1079
+msgid "Cocoon Configuration"
+msgstr "Cocoon-Konfiguration"
+
+#: src/settings/cs-system.c:1085
+msgid "Connect ADB automatically"
+msgstr "ADB automatisch verbinden"
+
+#: src/settings/cs-system.c:1085
+msgid "When Android starts, this computer's adb connects to it"
+msgstr "Beim Start von Android verbindet sich adb dieses Computers damit"
+
+#: src/settings/cs-system.c:963
+msgid "Reset"
+msgstr "Reset"

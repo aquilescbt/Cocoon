@@ -1,0 +1,10 @@
+[Unit]
+Description=Cocoon Android container
+
+[Service]
+UMask=0022
+BusName=io.github.aquilescbt.Cocoon.Container
+ExecStart=/usr/bin/cocoonctl container start
+
+[Install]
+WantedBy=multi-user.target

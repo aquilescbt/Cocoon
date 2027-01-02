@@ -1,0 +1,301 @@
+# pyright: reportAny=false
+# pyright: reportAttributeAccessIssue=false,reportUnknownArgumentType=false,reportUnknownMemberType=false
+
+import gi
+
+gi.require_version("Gtk", "4.0")
+gi.require_version("Adw", "1")
+
+from typing import Any
+
+from gi.repository import GLib, GObject
+
+from waydroid_helper.util import Task, logger
+
+# Import new architecture components
+from waydroid_helper.model_controller import ModelController
+from waydroid_helper.models import SessionState, ModelState
+
+# Compatibility aliases for existing code
+WaydroidState = SessionState
+PropsState = ModelState
+
+
+# 有一说一, 将来直接通过 app_process 跑一个 java 服务器比 subprocess 更好
+class _PropertyAdapter(GObject.Object):
+    """Expose one model state while forwarding ordinary values to the shared model."""
+
+    state = GObject.Property(type=object)
+    state_property = "state"
+    local_properties = ("state",)
+    binding_flags = GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL
+
+    def __init__(self, controller: ModelController, *, defer_binding: bool = True):
+        super().__init__()
+        self._controller = controller
+        # The original persistent and privileged adapters become ready on the
+        # next main-loop iteration. Configuration values are needed immediately
+        # by consumers that construct their controls before GTK starts running.
+        if defer_binding:
+            self.state = PropsState.UNINITIALIZED
+            GLib.idle_add(self._setup_state_binding)
+        else:
+            self._setup_state_binding()
+
+    def _setup_state_binding(self):
+        self._controller.property_model.bind_property(
+            self.state_property, self, "state", self.binding_flags
+        )
+
+    def get_property(self, property_name: str) -> Any:
+        if property_name.replace("_", "-") in self.local_properties:
+            return super().get_property(property_name)
+        return self._controller.property_model.get_property(property_name)
+
+    def set_property(self, property_name: str, value: Any):
+        if property_name.replace("_", "-") in self.local_properties:
+            super().set_property(property_name, value)
+        else:
+            self._controller.property_model.set_property(property_name, value)
+
+    async def fetch(self):
+        """Retained for callers that used to load properties manually."""
+
+
+class PersistPropsCompat(_PropertyAdapter):
+    async def reset(self):
+        """Reset properties (compatibility method)"""
+        await self._controller.reset_persist_properties()
+
+    async def save(self, name: str):
+        """Save a property (compatibility method)"""
+        await self._controller.save_persist_property(name)
+
+    async def refresh(self, name: str):
+        """Refresh a property from Waydroid (compatibility method)"""
+        return await self._controller.refresh_persist_property(name)
+
+
+class PrivilegedPropsCompat(_PropertyAdapter):
+    state_property = "privileged-state"
+    local_properties = ("state", "android-version")
+    android_version = GObject.Property(type=str, default="")
+
+    def _setup_state_binding(self):
+        super()._setup_state_binding()
+        self._controller.session_model.bind_property(
+            "android-version", self, "android-version", self.binding_flags
+        )
+
+    def set_device_info(self, data: dict[str, Any]):
+        """Set device info (compatibility method)"""
+        Task.create_task(self._controller.set_device_info(data))
+
+    async def reset(self):
+        """Reset properties (compatibility method)"""
+        await self._controller.reset_privileged_properties()
+
+    async def save(
+        self, properties: dict[str, str] | None = None, *, expected: dict[str, str | None] | None = None,
+    ) -> bool:
+        return await self._controller.save_privileged_properties(properties, expected=expected)
+
+    async def restore(self):
+        """Restore properties (compatibility method)"""
+        await self._controller.restore_privileged_properties()
+
+
+class WaydroidPropsCompat(_PropertyAdapter):
+    state_property = "waydroid-state"
+
+    def __init__(self, controller: ModelController):
+        super().__init__(controller, defer_binding=False)
+
+
+class WaydroidCompat(GObject.Object):
+    """
+    Compatibility wrapper for the old Waydroid class.
+
+    This class provides the same interface as the original Waydroid class
+    but uses the new clean architecture internally. This allows for
+    incremental migration of the codebase.
+    """
+
+    state: WaydroidState = GObject.Property(  # pyright: ignore[reportAssignmentType]
+        type=object
+    )
+
+    def __init__(self) -> None:
+        super().__init__()
+
+        # Initialize the new architecture
+        self._controller = ModelController()
+
+        # Set up property bindings for compatibility
+        self._setup_compatibility_bindings()
+
+        self._persist_props_compat: PersistPropsCompat = PersistPropsCompat(
+            self._controller
+        )
+        self._privileged_props_compat: PrivilegedPropsCompat = PrivilegedPropsCompat(
+            self._controller
+        )
+        self._waydroid_props_compat: WaydroidPropsCompat = WaydroidPropsCompat(
+            self._controller
+        )
+
+        # Initialize state
+        self.set_property("state", WaydroidState.LOADING)
+
+    def _setup_compatibility_bindings(self):
+        """Set up bindings between new models and old interface"""
+        # Bind session state
+        _ = self._controller.session_model.bind_property(
+            "state",
+            self,
+            "state",
+            GObject.BindingFlags.SYNC_CREATE | GObject.BindingFlags.BIDIRECTIONAL,
+        )
+
+    # Compatibility properties
+    @property
+    def persist_props(self):
+        """Compatibility property for persist props"""
+        return self._persist_props_compat
+
+    @property
+    def privileged_props(self):
+        """Compatibility property for privileged props"""
+        return self._privileged_props_compat
+
+    @property
+    def waydroid_props(self):
+        """Compatibility property for waydroid config props"""
+        return self._waydroid_props_compat
+
+    # Session management methods (delegate to controller)
+    async def start_session(self):
+        """Start Waydroid session"""
+        return await self._controller.start_session()
+
+    async def stop_session(self):
+        """Stop Waydroid session"""
+        return await self._controller.stop_session()
+
+    async def restart_session(self):
+        """Restart Waydroid session"""
+        return await self._controller.restart_session()
+
+    async def show_full_ui(self):
+        """Show Waydroid full UI"""
+        return await self._controller.show_full_ui()
+
+    async def wait_for_boot(self, timeout: float = 30) -> bool:
+        """Wait for Android to finish booting."""
+        return await self._controller.wait_for_boot(timeout)
+
+    def subscribe_property(self, name: str, callback) -> None:
+        """Subscribe to property value changes."""
+        self._controller.subscribe_property(name, callback)
+
+    async def get_android_id(self, timeout: int = 30) -> str:
+        return await self._controller.get_android_id(timeout)
+
+    async def clear_package_data(self, packages: list[str]) -> None:
+        await self._controller.clear_package_data(packages)
+
+    async def get_graphics_info(self, units: tuple[str, ...] = ()) -> dict[str, str]:
+        return await self._controller.get_graphics_info(units)
+
+    async def get_gpu_info(self) -> list[tuple[str, str, str]]:
+        return await self._controller.get_gpu_info()
+
+    async def upgrade(self, offline: bool = False) -> bool:
+        """Upgrade Waydroid"""
+        return await self._controller.upgrade(offline)
+
+    # Property management methods (delegate to controller)
+    async def reset_persist_props(self):
+        """Reset persist properties"""
+        return await self._controller.reset_persist_properties()
+
+    async def reset_privileged_props(self):
+        """Reset privileged properties"""
+        return await self._controller.reset_privileged_properties()
+
+    async def save_persist_prop(self, name: str):
+        """Save a persist property"""
+        return await self._controller.save_persist_property(name)
+
+    async def refresh_persist_prop(self, name: str):
+        """Refresh a persist property from Waydroid"""
+        return await self._controller.refresh_persist_property(name)
+
+    def get_privileged_props(self, keys: list[str]) -> dict[str, str | None]:
+        return self._controller.get_privileged_properties(keys)
+
+    async def save_privileged_props(
+        self, properties: dict[str, str] | None = None, *, expected: dict[str, str | None] | None = None,
+    ) -> bool:
+        """Apply named [properties] or the current Privileged Options draft."""
+        return await self.privileged_props.save(properties, expected=expected)
+
+    async def restore_privileged_props(self):
+        """Restore privileged properties"""
+        return await self._controller.restore_privileged_properties()
+
+    async def save_waydroid_props(self, upgrade: bool = False):
+        """Save waydroid config properties"""
+        success = await self._controller.save_all_waydroid_properties()
+        if success and upgrade:
+            logger.debug("Upgrade waydroid config properties")
+            return await self._controller.upgrade(offline=True)
+        return success
+
+    async def reset_waydroid_props(self):
+        """Reset waydroid config properties"""
+        return await self._controller.reset_waydroid_properties()
+    
+    async def refresh_images_path(self):
+        """Refresh images path"""
+        return await self._controller.refresh_images_path()
+
+    async def restore_waydroid_props(self):
+        """Restore waydroid config properties"""
+        return await self._controller.restore_waydroid_properties()
+
+    def get_android_version(self):
+        """Get Android version"""
+        return self._controller.session_model.get_property("android_version")
+
+    async def retry_load_privileged_properties(self):
+        """Retry loading privileged properties (public interface)"""
+        return await self._controller.load_privileged_properties_with_retry()
+
+    async def retry_load_waydroid_properties(self):
+        """Retry loading waydroid properties (public interface)"""
+        return await self._controller.load_waydroid_properties_with_retry()
+
+    def bind(
+        self,
+        source_property: str,
+        target: GObject.Object,
+        target_property: str,
+        flags: GObject.BindingFlags = GObject.BindingFlags.DEFAULT,
+        transform_to=None,
+        transform_from=None,
+        user_data=None,
+    ) -> GObject.Binding:
+        return self._controller.property_model.bind_property(
+            source_property,
+            target,
+            target_property,
+            flags,
+            transform_to,
+            transform_from,
+            user_data,
+        )
+
+
+# Create alias for backward compatibility
+Waydroid = WaydroidCompat

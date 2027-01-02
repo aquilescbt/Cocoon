@@ -1,0 +1,6 @@
+{
+    "name": "Save Cocoon Logs",
+    "description": "Capture and save Cocoon system logs to a file for debugging and troubleshooting",
+    "author": "Waydroid Helper",
+    "entry_file": "run.sh"
+}

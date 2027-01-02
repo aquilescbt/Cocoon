@@ -1,0 +1,1018 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon-settings\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: src/settings/cs-details.c:140
+msgid "Mount service update required"
+msgstr ""
+
+#: src/settings/cs-details.c:141
+msgid ""
+"The running waydroid-mount.service is outdated. Restart it with 'sudo "
+"systemctl restart waydroid-mount.service' and try again."
+msgstr ""
+
+#: src/settings/cs-details.c:147
+msgid "Error"
+msgstr ""
+
+#: src/settings/cs-details.c:157
+msgid ""
+"Use the button below to add your first shared folder. For file sharing to "
+"work, you need to have <a href='https://bindfs.org/'>bindfs</a> installed."
+msgstr ""
+
+#: src/settings/cs-details.c:377
+msgid "Migrate"
+msgstr ""
+
+#: src/settings/cs-details.c:379
+msgid ""
+"Authorize once to migrate {count} existing shared folder(s) to the system "
+"mount service."
+msgstr ""
+
+#: src/settings/cs-details.c:381
+msgid "Legacy shared folders found"
+msgstr ""
+
+#: src/settings/cs-details.c:538
+msgid "Failed to add shared folder"
+msgstr ""
+
+#: src/settings/cs-details.c:573
+msgid "Failed to remove shared folder {target}"
+msgstr ""
+
+#: src/settings/cs-details.c:628
+msgid "Failed to migrate legacy shared folders"
+msgstr ""
+
+#: src/settings/cs-details.c:704
+msgid "Select Folder"
+msgstr ""
+
+#: src/settings/cs-details.c:744
+msgid "Source"
+msgstr ""
+
+#: src/settings/cs-details.c:745
+msgid "Target"
+msgstr ""
+
+#: src/settings/cs-details.c:747
+msgid "Cancel"
+msgstr ""
+
+#: src/settings/cs-details.c:748
+msgid "Save"
+msgstr ""
+
+#: src/settings/cs-details.c:785
+msgid "Target Directory"
+msgstr ""
+
+#: src/settings/cs-details.c:938
+msgid "Shared Folders"
+msgstr ""
+
+#: src/settings/cs-details.c:983
+msgid "Restart the systemd user service immediately"
+msgstr ""
+
+#: src/settings/cs-details.c:988
+msgid "Retrieve GSF ID"
+msgstr ""
+
+#: src/settings/cs-details.c:993
+msgid "Google Play Services"
+msgstr ""
+
+#: src/settings/cs-details.c:994
+msgid "GSF ID Retriever"
+msgstr ""
+
+#: src/settings/cs-details.c:996
+msgid "Retrieve Google Services Framework ID for Google Play registration"
+msgstr ""
+
+#: src/settings/cs-ext-catalog.c:1094
+msgid "Hardware architecture mismatch. Supported: {0}, Current: {1}"
+msgstr ""
+
+#: src/settings/cs-ext-catalog.c:1103
+msgid "Android version mismatch. Supported: {0}, Current: {1}"
+msgstr ""
+
+#: src/settings/cs-ext-catalog.c:209
+msgid "This release declares an invalid minimum Helper version."
+msgstr ""
+
+#: src/settings/cs-ext-catalog.c:211
+msgid ""
+"Requires Waydroid Helper {0} or later (Cocoon Settings is based on it). You "
+"have {1}. Update Cocoon to continue."
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1038
+msgid "Install {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1040
+msgid "Install {0} version {1}?"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1043
+msgid "Update {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1045
+msgid "Update {0} from {1} to {2}?"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1049
+msgid "Downgrade {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1051
+msgid "Downgrade {0} from {1} to {2}?"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1055
+msgid "Switch Variant"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1057
+msgid "Switch {0} to {1} ({2})?"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1063
+msgid "Reinstall {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1065
+msgid "Reinstall {0} version {1}?"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1075
+msgid "Compatibility warning:"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1079
+msgid "The following conflicting extension(s) will be uninstalled first:"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1092
+msgid ""
+"This extension relaxes Cocoon's seccomp filter to allow additional system "
+"calls:"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1101
+msgid ""
+"This extension registers the systemd user units below. They can start "
+"automatically and run code on the host as your user."
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1164
+msgid "Variant"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:1198
+msgid "Execution Logs"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:159
+msgid "Loading Extensions..."
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:163
+msgid "Refresh catalog"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:165
+msgid "This extension is unavailable in the current catalog."
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:185
+msgid "Homepage"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:238
+msgid "Installed"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:269
+msgid "Post-Operation Notice"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:284
+msgid "{0} ({1}) — conflicts on: {2}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:288
+msgid ""
+"Installing this extension will uninstall the conflicting extension(s) first."
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:290
+msgid "Conflicts with Installed Extension"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:301
+msgid "Incompatible Helper version"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:302
+msgid "Compatibility Warning ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:378
+msgid "Incompatible"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:380
+msgid "Recommended"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:478
+msgid "Available Versions ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:526
+msgid "Android {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:529
+msgid "Any Android"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:530
+msgid "Any Arch"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:548
+msgid "Latest"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:577
+msgid "Update"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:578
+msgid "Downgrade"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:579
+msgid "Switch"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:580
+msgid "Reinstall"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:583
+msgid "Install"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:595
+msgid "Uninstall"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:688
+msgid "Details & Hooks"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:700
+msgid "Description"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:705
+msgid "All"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:707
+msgid "Android: {0}  ·  Architecture: {1}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:708
+msgid "Compatibility"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:720
+msgid "Provides: {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:726
+msgid "Conflicts: {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:730
+msgid "Package Relations"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:741
+msgid "Cocoon Properties ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:743
+msgid "System properties applied automatically during installation"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:760
+msgid "Lifecycle Hooks ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:762
+msgid "Declarative pre/post operations executed with scoped privileges"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:847
+msgid "Preparing..."
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:892
+msgid "Uninstallation completed"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:892
+msgid "Installation completed"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:913
+msgid "Operation failed: {0}"
+msgstr ""
+
+#: src/settings/cs-ext-detail.c:985
+msgid "Installation Failed"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1074
+msgid "Uninstalled"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1074
+msgid "Completed"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1099
+msgid "Timed out waiting for the Cocoon session"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1110
+msgid "Could not stop Cocoon"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1152
+msgid "Android did not finish booting"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1220
+msgid "{0} failed with exit code {1}"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1509
+msgid ""
+"The user unit {0} is already installed outside this extension. Remove it "
+"with its original installer first."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1522
+msgid "The systemd user unit {0} already points to {1}."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:1990
+msgid "Unexpected transaction phase"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2033
+msgid "Executing {0} ({1}/{2})..."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2050
+msgid "Administrator authorization was cancelled."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2055
+msgid "Privileged transaction failed with exit code {0}"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2156
+msgid "Package is missing the following systemd user units. {0}"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2186
+msgid "Another installed extension owns the following systemd user units. {0}"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2637
+msgid "Package build failed with exit code {0}"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2723
+msgid "Building package in fakeroot..."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2742
+msgid "Downloading {0} ({1:.1f} / {2:.1f} MB)"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2748
+msgid "Downloading {0} ({1:.1f} MB)"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2912
+msgid "The installation plan changed. Select the release again."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:2948
+msgid "Downloading {0} {1}..."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:3038
+msgid "Could not refresh the extension catalog."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:3151
+msgid "Uninstalling {0}..."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:3205
+msgid "Could not save extension settings"
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:3233
+msgid "The installed extension changed. Reopen its settings."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:3284
+msgid "Invalid extension setting."
+msgstr ""
+
+#: src/settings/cs-ext-manager.c:3294
+msgid "Cocoon is not initialized"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1000
+msgid "Extension list is up to date"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1002
+msgid "Update failed. Showing the saved list."
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1004
+msgid "Could not update the extension list"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1009
+msgid "Retry"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:108
+msgid "Uninstallation Failed"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1108
+msgid "Category"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1111
+msgid "Clear Filters"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1122
+msgid "Search extensions"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1136
+msgid "Compatible only"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1159
+msgid "No Matching Extensions"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1160
+msgid "Try adjusting your search keywords or filters."
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1168
+msgid "Failed to Load Catalog"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1185
+msgid "Browse Extensions"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1193
+msgid "No Extensions Installed"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1195
+msgid ""
+"Browse available extensions to install ARM translation, Google Apps, MicroG,"
+" root managers, launchers, and more."
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:1253
+msgid "Browse"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:142
+msgid "Do you want to uninstall {0} ({1})?"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:153
+msgid "Uninstallation stops and unregisters the systemd user units below."
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:165
+msgid "Uninstall {0}"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:253
+msgid "Restart Cocoon?"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:253
+msgid "Open Android apps will close."
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:259
+msgid "Save and Restart"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:314
+msgid "Restore Defaults"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:335
+msgid "Extension Settings"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:373
+msgid "Custom ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:373
+msgid "Not set"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:430
+msgid "Unknown Extension"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:455
+msgid "Unavailable in catalog"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:458
+msgid "Conflict"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:517
+msgid "More actions"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:57
+msgid ""
+"After this operation, no installed extension will need these system calls. "
+"Keep allowing them in Cocoon or restore their previous seccomp restrictions?"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:67
+msgid "Keep Allowed"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:68
+msgid "Restore Restrictions"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:762
+msgid "Filters ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:766
+msgid "Filters"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:815
+msgid "Search Results ({0})"
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:849
+msgid "Could not fetch the extension catalog."
+msgstr ""
+
+#: src/settings/cs-ext-ui.c:892
+msgid "Installed ({0})"
+msgstr ""
+
+#: src/settings/cs-gsf.c:116
+msgid "Timeout waiting for Cocoon to boot"
+msgstr ""
+
+#: src/settings/cs-gsf.c:135
+msgid "Timeout waiting for Cocoon to start"
+msgstr ""
+
+#: src/settings/cs-gsf.c:179
+msgid "Copied"
+msgstr ""
+
+#: src/settings/cs-gsf.c:179
+msgid "GSF ID copied to clipboard!"
+msgstr ""
+
+#: src/settings/cs-gsf.c:201
+msgid "Clear Package Data"
+msgstr ""
+
+#: src/settings/cs-gsf.c:204
+msgid "Success"
+msgstr ""
+
+#: src/settings/cs-gsf.c:205
+msgid ""
+"Package data cleared successfully! Please wait for a while before using "
+"Google services."
+msgstr ""
+
+#: src/settings/cs-gsf.c:211
+msgid "Failed to clear package data: {error}"
+msgstr ""
+
+#: src/settings/cs-gsf.c:231
+msgid "Clearing..."
+msgstr ""
+
+#: src/settings/cs-gsf.c:294
+msgid ""
+"Obtain your Google Services Framework (GSF) Android ID for device "
+"registration."
+msgstr ""
+
+#: src/settings/cs-gsf.c:302
+msgid "Retrieve"
+msgstr ""
+
+#: src/settings/cs-gsf.c:337
+msgid "Close"
+msgstr ""
+
+#: src/settings/cs-gsf.c:342
+msgid "GSF ID Retrieved"
+msgstr ""
+
+#: src/settings/cs-gsf.c:356
+msgid ""
+"After registration, please clear data for Google Play Services and Google "
+"Play Store, then wait for a while."
+msgstr ""
+
+#: src/settings/cs-gsf.c:368
+msgid "Copy"
+msgstr ""
+
+#: src/settings/cs-gsf.c:369
+msgid "Open registration page"
+msgstr ""
+
+#: src/settings/cs-gsf.c:370
+msgid "Done"
+msgstr ""
+
+#: src/settings/cs-scripts.c:198
+msgid ""
+"Script '{script_name}' is still running.\n"
+"Force closing will terminate the running script.\n"
+"\n"
+"Are you sure you want to close?"
+msgstr ""
+
+#: src/settings/cs-scripts.c:200
+msgid "Confirm Close"
+msgstr ""
+
+#: src/settings/cs-scripts.c:202
+msgid "OK"
+msgstr ""
+
+#: src/settings/cs-scripts.c:234
+msgid "Script execution completed. You can close this window."
+msgstr ""
+
+#: src/settings/cs-scripts.c:300
+msgid "Script executable not found: {}"
+msgstr ""
+
+#: src/settings/cs-scripts.c:301
+msgid "Script Error"
+msgstr ""
+
+#: src/settings/cs-scripts.c:313
+msgid "Script"
+msgstr ""
+
+#: src/settings/cs-scripts.c:315
+msgid "Author"
+msgstr ""
+
+#: src/settings/cs-scripts.c:316
+msgid "Entry File"
+msgstr ""
+
+#: src/settings/cs-scripts.c:317
+msgid "Script Directory"
+msgstr ""
+
+#: src/settings/cs-scripts.c:319
+msgid "Command"
+msgstr ""
+
+#: src/settings/cs-scripts.c:320
+msgid "Script Information"
+msgstr ""
+
+#: src/settings/cs-scripts.c:357
+msgid "Refresh Scripts"
+msgstr ""
+
+#: src/settings/cs-scripts.c:359
+msgid "Create script folders in: {script_dir}"
+msgstr ""
+
+#: src/settings/cs-scripts.c:360
+msgid "No Scripts Found"
+msgstr ""
+
+#: src/settings/cs-scripts.c:361
+msgid "No scripts found in the scripts directory"
+msgstr ""
+
+#: src/settings/cs-scripts.c:369
+msgid "Available Scripts"
+msgstr ""
+
+#: src/settings/cs-scripts.c:375
+msgid "View Script Info"
+msgstr ""
+
+#: src/settings/cs-scripts.c:376
+msgid "Run Script"
+msgstr ""
+
+#: src/settings/cs-system.c:1030
+msgid "Cocoon Properties"
+msgstr ""
+
+#: src/settings/cs-system.c:1032
+msgid ""
+"Effective only while Cocoon session is running. Some settings require "
+"restarting the Cocoon session to apply"
+msgstr ""
+
+#: src/settings/cs-system.c:1036
+msgid "USB devices in Android"
+msgstr ""
+
+#: src/settings/cs-system.c:1036
+msgid "Allow android direct access to hotplugged devices"
+msgstr ""
+
+#: src/settings/cs-system.c:1040
+msgid "Mouse as touch screen"
+msgstr ""
+
+#: src/settings/cs-system.c:1041
+msgid ""
+"Interpret mouse inputs as touch inputs. Enter the package names separated by"
+" \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+
+#: src/settings/cs-system.c:1042
+msgid "Package names"
+msgstr ""
+
+#: src/settings/cs-system.c:1044
+msgid "Pretend to be on Wi-Fi"
+msgstr ""
+
+#: src/settings/cs-system.c:1045
+msgid ""
+"Make the Apps appear as if connected to WiFi. Enter the package names "
+"separated by \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+
+#: src/settings/cs-system.c:1048
+msgid "Android screen width"
+msgstr ""
+
+#: src/settings/cs-system.c:1048
+msgid "In pixels, 1920 when empty. Cocoon scales the screen to the window"
+msgstr ""
+
+#: src/settings/cs-system.c:1049
+msgid "empty or 0-9999"
+msgstr ""
+
+#: src/settings/cs-system.c:1051
+msgid "Android screen height"
+msgstr ""
+
+#: src/settings/cs-system.c:1051
+msgid "In pixels, 1080 when empty. Cocoon scales the screen to the window"
+msgstr ""
+
+#: src/settings/cs-system.c:1056
+msgid "Privileged Cocoon Options"
+msgstr ""
+
+#: src/settings/cs-system.c:1063
+msgid "Device to imitate"
+msgstr ""
+
+#: src/settings/cs-system.c:1064
+msgid "spoof device"
+msgstr ""
+
+#: src/settings/cs-system.c:1065
+msgid "device"
+msgstr ""
+
+#: src/settings/cs-system.c:1070
+msgid "Android TV setup assistant"
+msgstr ""
+
+#: src/settings/cs-system.c:1072
+msgid "Turn it off to skip the remote pairing and the first setup"
+msgstr ""
+
+#: src/settings/cs-system.c:1079
+msgid "Cocoon Configuration"
+msgstr ""
+
+#: src/settings/cs-system.c:1081
+msgid ""
+"Configuration options for Cocoon itself. Changes require restarting Cocoon "
+"to take effect"
+msgstr ""
+
+#: src/settings/cs-system.c:1085
+msgid "Connect ADB automatically"
+msgstr ""
+
+#: src/settings/cs-system.c:1085
+msgid "When Android starts, this computer's adb connects to it"
+msgstr ""
+
+#: src/settings/cs-system.c:1090
+msgid "Android rendering GPU"
+msgstr ""
+
+#: src/settings/cs-system.c:1109
+msgid "Restart the session to apply the changes"
+msgstr ""
+
+#: src/settings/cs-system.c:1111
+msgid "Save and restart the container"
+msgstr ""
+
+#: src/settings/cs-system.c:214
+msgid "Privileged properties in ERROR state, attempting recovery..."
+msgstr ""
+
+#: src/settings/cs-system.c:217
+msgid "Cocoon properties in ERROR state, attempting recovery..."
+msgstr ""
+
+#: src/settings/cs-system.c:339
+msgid "Default"
+msgstr ""
+
+#: src/settings/cs-system.c:693
+msgid "GPU unavailable"
+msgstr ""
+
+#: src/settings/cs-system.c:694
+msgid "Select a native GPU to uninstall the graphics extension."
+msgstr ""
+
+#: src/settings/cs-system.c:697
+msgid "Selecting a GPU with an extension opens the installation dialog."
+msgstr ""
+
+#: src/settings/cs-system.c:699
+msgid "Choose which GPU should be used by Cocoon"
+msgstr ""
+
+#: src/settings/cs-system.c:748
+msgid "Cocoon will switch to {0}. Open Android apps will close."
+msgstr ""
+
+#: src/settings/cs-system.c:816
+msgid "Vendor build: {0}"
+msgstr ""
+
+#: src/settings/cs-system.c:817
+msgid "Unknown"
+msgstr ""
+
+#: src/settings/cs-system.c:823
+msgid "Render node"
+msgstr ""
+
+#: src/settings/cs-system.c:832
+msgid "Start Android to see the graphics settings it is using."
+msgstr ""
+
+#: src/settings/cs-system.c:833
+msgid "Graphics details"
+msgstr ""
+
+#: src/settings/cs-system.c:963
+msgid "Reset"
+msgstr ""
+
+#: src/settings/cs-window.c:105
+msgid "Loading"
+msgstr ""
+
+#: src/settings/cs-window.c:281
+msgid "Details"
+msgstr ""
+
+#: src/settings/cs-window.c:287
+msgid "Start"
+msgstr ""
+
+#: src/settings/cs-window.c:288
+msgid "Stop"
+msgstr ""
+
+#: src/settings/cs-window.c:289
+msgid "Restart(Update configs)"
+msgstr ""
+
+#: src/settings/cs-window.c:290
+msgid "Install Cocoon"
+msgstr ""
+
+#: src/settings/cs-window.c:416
+msgid "Instance Details"
+msgstr ""
+
+#: src/settings/cs-window.c:418
+msgid "System"
+msgstr ""
+
+#: src/settings/cs-window.c:418
+msgid "Loading Settings..."
+msgstr ""
+
+#: src/settings/cs-window.c:419
+msgid "Extensions"
+msgstr ""
+
+#: src/settings/cs-window.c:420
+msgid "Scripts"
+msgstr ""
+
+#: src/settings/cs-window.c:420
+msgid "Loading Scripts..."
+msgstr ""
+
+#: src/settings/cs-window.c:451
+msgid "Click to refresh extension list"
+msgstr ""
+
+#: src/settings/cs-window.c:722
+msgid "Cocoon Settings"
+msgstr ""
+
+#: src/settings/cs-window.c:732
+msgid "Home"
+msgstr ""
+
+#: src/settings/cs-window.c:78
+msgid "Connected"
+msgstr ""
+
+#: src/settings/cs-window.c:79
+msgid "Cocoon session is running"
+msgstr ""
+
+#: src/settings/cs-window.c:87
+msgid "Stopped"
+msgstr ""
+
+#: src/settings/cs-window.c:88
+msgid "Cocoon session is stopped"
+msgstr ""
+
+#: src/settings/cs-window.c:96
+msgid "Uninitialized"
+msgstr ""

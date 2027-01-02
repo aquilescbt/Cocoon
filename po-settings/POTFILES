@@ -1,0 +1,11 @@
+src/settings/cs-details.c
+src/settings/cs-ext-catalog.c
+src/settings/cs-ext-detail.c
+src/settings/cs-ext-manager.c
+src/settings/cs-ext-ui.c
+src/settings/cs-gsf.c
+src/settings/cs-model.c
+src/settings/cs-scripts.c
+src/settings/cs-system.c
+src/settings/cs-util.c
+src/settings/cs-window.c

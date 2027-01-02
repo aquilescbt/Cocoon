@@ -1,0 +1,6 @@
+# Build directories (meson setup b-cocoon ...)
+/b-*/
+/build/
+__pycache__/
+*.pyc
+*.deb

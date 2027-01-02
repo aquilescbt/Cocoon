@@ -1,0 +1,206 @@
+From 1cb715e89f1b8c97c8da4fee0dce2ae77fd2489b Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 01:24:37 +0000
+Subject: [PATCH 1/8] CasildaCompositor: honour the viewport source rectangle
+
+Move the buffer drawing of snapshot_surfaces() to snapshot_surface_buffer(),
+which applies the buffer transform and scale and then the viewport, as
+wl_surface and wp_viewporter define them.
+
+The source rectangle used to be applied as a clip in destination
+coordinates, so a cropped buffer was shown cut rather than scaled
+(see the FIXME). Now the source rectangle is scaled to the destination
+size. Clients that crop their buffers this way, like Android's
+hwcomposer in Waydroid, are shown correctly.
+
+Without a viewport the result is the same as before.
+---
+ src/casilda-compositor.c | 138 ++++++++++++++++++++++++---------------
+ 1 file changed, 87 insertions(+), 51 deletions(-)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 30bb7ac..6efd6e0 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -533,91 +533,127 @@ texture_debug_add_weak (gpointer object)
+ #define texture_debug_add_weak(o)
+ #endif
+ 
+-typedef struct {
+-  CasildaCompositorPrivate *priv;
+-  GtkSnapshot *snapshot;
+-  struct timespec now;
+-  gint scroll_offset_x;
+-  gint scroll_offset_y;
+-  gint parent_x;
+-  gint parent_y;
+-} SnapshotData;
+-
++/*
++ * Draws the surface buffer at the origin, in surface coordinates: the buffer
++ * transform and scale are applied first, then the viewport source crop and
++ * destination size, as wl_surface and wp_viewporter define them.
++ *
++ * The result is a texture node under clip and dihedral transform nodes only,
++ * which is what GtkGraphicsOffload can hand to the host compositor.
++ */
+ static void
+-snapshot_surfaces (struct wlr_surface *surface, int sx, int sy, void *data)
++snapshot_surface_buffer (GtkSnapshot *snapshot,
++                         struct wlr_surface *surface,
++                         GdkTexture *texture)
+ {
+-  SnapshotData *sdata = data;
+-  GdkTexture *texture = surface->data;
++  enum wl_output_transform transform = surface->current.transform;
++  gfloat scale = MAX (surface->current.scale, 1);
++  /* 90 and 270 degrees, flipped or not */
++  gboolean swap = (transform & WL_OUTPUT_TRANSFORM_90) != 0;
++  gfloat tw = gdk_texture_get_width (texture) / scale;
++  gfloat th = gdk_texture_get_height (texture) / scale;
++  /* Buffer size in surface coordinates, after the transform */
++  gfloat bw = swap ? th : tw;
++  gfloat bh = swap ? tw : th;
++  graphene_rect_t src = GRAPHENE_RECT_INIT (0, 0, bw, bh);
++  gboolean crop = surface->current.viewport.has_src;
++  gfloat dw, dh;
+ 
+-  if (!texture)
++  if (crop)
+     {
+-      g_debug ("No texture for wlr_surface %p", surface);
+-      goto frame;
+-    }
+-
+-  texture_debug_add_weak (texture);
+-
+-  gint w = gdk_texture_get_width (texture);
+-  gint h = gdk_texture_get_height (texture);
+-
+-  gtk_snapshot_save (sdata->snapshot);
++      struct wlr_fbox *s = &surface->current.viewport.src;
+ 
+-  /* Calculate subsurface origin with parent surface coordinates and scroll offset */
+-  gfloat x = (sdata->parent_x + sx) - sdata->scroll_offset_x;
+-  gfloat y = (sdata->parent_y + sy) - sdata->scroll_offset_y;
+-
+-  gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (x, y));
++      src = GRAPHENE_RECT_INIT (s->x, s->y, s->width, s->height);
++    }
+ 
+   if (surface->current.viewport.has_dst)
+     {
+-      w = surface->current.viewport.dst_width;
+-      h = surface->current.viewport.dst_height;
++      dw = surface->current.viewport.dst_width;
++      dh = surface->current.viewport.dst_height;
+     }
+-  else if (surface->current.scale > 1)
++  else
+     {
+-      w /= surface->current.scale;
+-      h /= surface->current.scale;
++      dw = src.size.width;
++      dh = src.size.height;
+     }
+ 
+-  switch (surface->current.transform)
++  if (src.size.width <= 0 || src.size.height <= 0)
++    return;
++
++  /* Only the source rectangle is visible, scaled to the destination size */
++  if (crop)
++    gtk_snapshot_push_clip (snapshot, &GRAPHENE_RECT_INIT (0, 0, dw, dh));
++
++  if (dw != src.size.width || dh != src.size.height)
++    gtk_snapshot_scale (snapshot, dw / src.size.width, dh / src.size.height);
++
++  if (src.origin.x != 0 || src.origin.y != 0)
++    gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (-src.origin.x, -src.origin.y));
++
++  switch (transform)
+     {
+     case WL_OUTPUT_TRANSFORM_90:
+     case WL_OUTPUT_TRANSFORM_FLIPPED_90:
+-      gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (h, 0));
+-      gtk_snapshot_rotate (sdata->snapshot, 90);
++      gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (bw, 0));
++      gtk_snapshot_rotate (snapshot, 90);
+       break;
+     case WL_OUTPUT_TRANSFORM_180:
+     case WL_OUTPUT_TRANSFORM_FLIPPED_180:
+-      gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (w, h));
+-      gtk_snapshot_rotate (sdata->snapshot, 180);
++      gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (bw, bh));
++      gtk_snapshot_rotate (snapshot, 180);
+       break;
+     case WL_OUTPUT_TRANSFORM_270:
+     case WL_OUTPUT_TRANSFORM_FLIPPED_270:
+-      gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (0, w));
+-      gtk_snapshot_rotate (sdata->snapshot, 270);
++      gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (0, bh));
++      gtk_snapshot_rotate (snapshot, 270);
+       break;
+     default:
+       break;
+     }
+ 
+-  if (surface->current.transform >= WL_OUTPUT_TRANSFORM_FLIPPED)
++  if (transform >= WL_OUTPUT_TRANSFORM_FLIPPED)
+     {
+-      gtk_snapshot_scale (sdata->snapshot, -1.0, 1.0);
+-      gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (-w, 0));
++      gtk_snapshot_scale (snapshot, -1.0, 1.0);
++      gtk_snapshot_translate (snapshot, &GRAPHENE_POINT_INIT (-tw, 0));
+     }
+ 
+-  if (surface->current.viewport.has_src)
++  gtk_snapshot_append_texture (snapshot, texture, &GRAPHENE_RECT_INIT (0, 0, tw, th));
++
++  if (crop)
++    gtk_snapshot_pop (snapshot);
++}
++
++typedef struct {
++  CasildaCompositorPrivate *priv;
++  GtkSnapshot *snapshot;
++  struct timespec now;
++  gint scroll_offset_x;
++  gint scroll_offset_y;
++  gint parent_x;
++  gint parent_y;
++} SnapshotData;
++
++static void
++snapshot_surfaces (struct wlr_surface *surface, int sx, int sy, void *data)
++{
++  SnapshotData *sdata = data;
++  GdkTexture *texture = surface->data;
++
++  if (!texture)
+     {
+-      struct wlr_fbox *src = &surface->current.viewport.src;
+-      /* FIXME: this was never tested since Gtk clients do no seems to use it */
+-      gtk_snapshot_push_clip (sdata->snapshot, &GRAPHENE_RECT_INIT (src->x, src->y, src->width, src->height));
++      g_debug ("No texture for wlr_surface %p", surface);
++      goto frame;
+     }
+ 
+-  gdk_paintable_snapshot (GDK_PAINTABLE (texture), sdata->snapshot, w, h);
++  texture_debug_add_weak (texture);
+ 
+-  if (surface->current.viewport.has_src)
+-    gtk_snapshot_pop (sdata->snapshot);
++  /* Calculate subsurface origin with parent surface coordinates and scroll offset */
++  gfloat x = (sdata->parent_x + sx) - sdata->scroll_offset_x;
++  gfloat y = (sdata->parent_y + sy) - sdata->scroll_offset_y;
+ 
++  gtk_snapshot_save (sdata->snapshot);
++  gtk_snapshot_translate (sdata->snapshot, &GRAPHENE_POINT_INIT (x, y));
++  snapshot_surface_buffer (sdata->snapshot, surface, texture);
+   gtk_snapshot_restore (sdata->snapshot);
+ 
+ frame:
+-- 
+2.43.0
+

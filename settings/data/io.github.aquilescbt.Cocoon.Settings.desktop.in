@@ -1,0 +1,11 @@
+[Desktop Entry]
+NoDisplay=true
+Name=Cocoon Settings
+Exec=cocoon-settings
+Icon=io.github.aquilescbt.Cocoon.Settings
+Terminal=false
+Type=Application
+Categories=Utility;Application;
+Comment=Configure Cocoon's Android TV and install extensions
+StartupNotify=true
+StartupWMClass=io.github.aquilescbt.Cocoon.Settings

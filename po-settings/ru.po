@@ -1,0 +1,411 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon-settings\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 13:31+0000\n"
+"PO-Revision-Date: 2025-09-11 18:05+0300\n"
+"Last-Translator: Fraxinus Acer\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Generator: Poedit 3.6\n"
+
+#: src/settings/cs-window.c:732
+msgid "Home"
+msgstr "Домой"
+
+#: src/settings/cs-window.c:78
+msgid "Connected"
+msgstr "Подключённый"
+
+#: src/settings/cs-window.c:79
+msgid "Cocoon session is running"
+msgstr "Сессия Cocoon запущена"
+
+#: src/settings/cs-window.c:87
+msgid "Stopped"
+msgstr "Остановленный"
+
+#: src/settings/cs-window.c:88
+msgid "Cocoon session is stopped"
+msgstr "Сессия Cocoon остановлена"
+
+#: src/settings/cs-window.c:96
+msgid "Uninitialized"
+msgstr "Неинициализированный"
+
+#: src/settings/cs-ext-manager.c:3294
+msgid "Cocoon is not initialized"
+msgstr "Cocoon не инициализирован"
+
+#: src/settings/cs-window.c:105
+msgid "Loading"
+msgstr "Загрузка"
+
+#: src/settings/cs-gsf.c:337
+msgid "Close"
+msgstr "Закрыть"
+
+#: src/settings/cs-window.c:416
+msgid "Instance Details"
+msgstr "Сведения об экземпляре"
+
+#: src/settings/cs-window.c:281
+msgid "Details"
+msgstr "Подробности"
+
+#: src/settings/cs-window.c:418
+msgid "System"
+msgstr "Система"
+
+#: src/settings/cs-window.c:418
+msgid "Loading Settings..."
+msgstr "Загрузка настроек..."
+
+#: src/settings/cs-window.c:419
+msgid "Extensions"
+msgstr "Расширения"
+
+#: src/settings/cs-ext-detail.c:159
+msgid "Loading Extensions..."
+msgstr "Загрузка расширений..."
+
+#: src/settings/cs-window.c:451
+msgid "Click to refresh extension list"
+msgstr "Нажмите, для обновления списка расширений"
+
+#: src/settings/cs-details.c:983
+msgid "Restart the systemd user service immediately"
+msgstr "Немедленно перезапустите пользовательскую службу systemd"
+
+#: src/settings/cs-details.c:747
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/settings/cs-scripts.c:202
+msgid "OK"
+msgstr "OK"
+
+#: src/settings/cs-details.c:147
+msgid "Error"
+msgstr "Ошибка"
+
+#: src/settings/cs-details.c:993
+msgid "Google Play Services"
+msgstr "Сервисы Google Play"
+
+#: src/settings/cs-details.c:994
+msgid "GSF ID Retriever"
+msgstr "GSF ID Retriever"
+
+#: src/settings/cs-details.c:996
+msgid "Retrieve Google Services Framework ID for Google Play registration"
+msgstr ""
+"Получить идентификатор платформы Google Services Framework для регистрации в"
+" Google Play"
+
+#: src/settings/cs-details.c:988
+msgid "Retrieve GSF ID"
+msgstr "Получить GSF ID"
+
+#: src/settings/cs-system.c:339
+msgid "Default"
+msgstr "По-умолчанию"
+
+#: src/settings/cs-system.c:1109
+msgid "Restart the session to apply the changes"
+msgstr "Перезапустить сессию для применения изменений"
+
+#: src/settings/cs-system.c:1111
+msgid "Save and restart the container"
+msgstr "Сохранить и перезапустить контейнер"
+
+#: src/settings/cs-system.c:699
+msgid "Choose which GPU should be used by Cocoon"
+msgstr "Выберите, какой графический процессор должен использовать Cocoon"
+
+#: src/settings/cs-system.c:214
+msgid "Privileged properties in ERROR state, attempting recovery..."
+msgstr "ОШИБКА свойств привилегий, попытка восстановления..."
+
+#: src/settings/cs-system.c:217
+msgid "Cocoon properties in ERROR state, attempting recovery..."
+msgstr "ОШИБКА свойств Cocoon, попытка восстановления..."
+
+#: src/settings/cs-system.c:1070
+msgid "Android TV setup assistant"
+msgstr "Мастер настройки Android TV"
+
+#: src/settings/cs-system.c:1072
+msgid "Turn it off to skip the remote pairing and the first setup"
+msgstr ""
+"Выключите, чтобы пропустить сопряжение пульта и первоначальную настройку"
+
+#: src/settings/cs-details.c:938
+msgid "Shared Folders"
+msgstr "Папки общего доступа"
+
+#: src/settings/cs-details.c:157
+msgid ""
+"Use the button below to add your first shared folder. For file sharing to "
+"work, you need to have <a href='https://bindfs.org/'>bindfs</a> installed."
+msgstr ""
+"Используйте кнопку ниже, чтобы добавить свою первую общую папку. Для работы "
+"общего доступа вам нужно иметь установленным <a "
+"href='https://bindfs.org/'>bindfs</a>."
+
+#: src/settings/cs-gsf.c:294
+msgid ""
+"Obtain your Google Services Framework (GSF) Android ID for device "
+"registration."
+msgstr ""
+"Получите свой Android-идентификатор Google Services Framework (GSF) для "
+"регистрации устройства."
+
+#: src/settings/cs-gsf.c:302
+msgid "Retrieve"
+msgstr "Получить"
+
+#: src/settings/cs-gsf.c:342
+msgid "GSF ID Retrieved"
+msgstr "GSF ID восстановлен"
+
+#: src/settings/cs-gsf.c:356
+msgid ""
+"After registration, please clear data for Google Play Services and Google "
+"Play Store, then wait for a while."
+msgstr ""
+"После регистрации, пожалуйста, очистите данные для сервисов Google Play и "
+"Google Play Store, а затем подождите некоторое время."
+
+#: src/settings/cs-gsf.c:201
+msgid "Clear Package Data"
+msgstr "Очистить данные пакета"
+
+#: src/settings/cs-gsf.c:368
+msgid "Copy"
+msgstr "Копировать"
+
+#: src/settings/cs-gsf.c:369
+msgid "Open registration page"
+msgstr "Открыть страницу регистрации"
+
+#: src/settings/cs-gsf.c:370
+msgid "Done"
+msgstr "Готово"
+
+#: src/settings/cs-ext-ui.c:1009
+msgid "Retry"
+msgstr "Повторить"
+
+#: src/settings/cs-gsf.c:135
+msgid "Timeout waiting for Cocoon to start"
+msgstr "Время ожидания запуска Cocoon"
+
+#: src/settings/cs-gsf.c:116
+msgid "Timeout waiting for Cocoon to boot"
+msgstr "Время ожидания включения Cocoon"
+
+#: src/settings/cs-gsf.c:179
+msgid "Copied"
+msgstr "Скопировано"
+
+#: src/settings/cs-gsf.c:179
+msgid "GSF ID copied to clipboard!"
+msgstr "GSF ID скопирован в буфер обмена!"
+
+#: src/settings/cs-gsf.c:231
+msgid "Clearing..."
+msgstr "Очистка..."
+
+#: src/settings/cs-gsf.c:211
+msgid "Failed to clear package data: {error}"
+msgstr "Не удалось очистить данные пакета: {error}"
+
+#: src/settings/cs-gsf.c:204
+msgid "Success"
+msgstr "Успешно"
+
+#: src/settings/cs-gsf.c:205
+msgid ""
+"Package data cleared successfully! Please wait for a while before using "
+"Google services."
+msgstr ""
+"Данные о пакете успешно удалены! Пожалуйста, подождите некоторое время, "
+"прежде чем использовать сервисы Google."
+
+#: src/settings/cs-ext-ui.c:108
+msgid "Uninstallation Failed"
+msgstr "Удаление неудалось"
+
+#: src/settings/cs-details.c:748
+msgid "Save"
+msgstr "Сохранить"
+
+#: src/settings/cs-ext-detail.c:165
+msgid "This extension is unavailable in the current catalog."
+msgstr "Это расширение недоступно в текущем каталоге."
+
+#: src/settings/cs-ext-detail.c:163
+msgid "Refresh catalog"
+msgstr "Обновить каталог"
+
+#: src/settings/cs-ext-detail.c:985
+msgid "Installation Failed"
+msgstr "Установка неудалась"
+
+#: src/settings/cs-ext-ui.c:1000
+msgid "Extension list is up to date"
+msgstr "Список расширений актуален"
+
+#: src/settings/cs-ext-ui.c:1002
+msgid "Update failed. Showing the saved list."
+msgstr "Не удалось обновить список. Показана сохранённая версия."
+
+#: src/settings/cs-ext-ui.c:1004
+msgid "Could not update the extension list"
+msgstr "Не удалось обновить список расширений"
+
+#: src/settings/cs-details.c:744
+msgid "Source"
+msgstr "Источник"
+
+#: src/settings/cs-details.c:745
+msgid "Target"
+msgstr "Цель"
+
+#: src/settings/cs-details.c:785
+msgid "Target Directory"
+msgstr "Целевая директория"
+
+#: src/settings/cs-details.c:704
+msgid "Select Folder"
+msgstr "Выбрать папку"
+
+#: src/settings/cs-window.c:287
+msgid "Start"
+msgstr "Старт"
+
+#: src/settings/cs-window.c:288
+msgid "Stop"
+msgstr "Стоп"
+
+#: src/settings/cs-window.c:289
+msgid "Restart(Update configs)"
+msgstr "Перезапуск(Обновить настройки)"
+
+#: src/settings/cs-window.c:290
+msgid "Install Cocoon"
+msgstr "Установить Cocoon"
+
+#: src/settings/cs-system.c:1030
+msgid "Cocoon Properties"
+msgstr "Свойства Cocoon"
+
+#: src/settings/cs-system.c:1032
+msgid ""
+"Effective only while Cocoon session is running. Some settings require "
+"restarting the Cocoon session to apply"
+msgstr ""
+"Действует только во время работы сеанса Cocoon. Для применения некоторых "
+"настроек требуется перезапустить сеанс Cocoon"
+
+#: src/settings/cs-system.c:1036
+msgid "USB devices in Android"
+msgstr "USB-устройства в Android"
+
+#: src/settings/cs-system.c:1036
+msgid "Allow android direct access to hotplugged devices"
+msgstr ""
+"Разрешить Android прямой доступ к устройствам с подключением на горячую"
+
+#: src/settings/cs-system.c:1040
+msgid "Mouse as touch screen"
+msgstr "Мышь как сенсорный экран"
+
+#: src/settings/cs-system.c:1041
+msgid ""
+"Interpret mouse inputs as touch inputs. Enter the package names separated by"
+" \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+"Интерпретируйте ввод данных с помощью мыши как сенсорный ввод. Введите "
+"названия пакетов, разделённые символами \",\". Используйте подстановочный "
+"знак \"*\" для всех приложений"
+
+#: src/settings/cs-system.c:1042
+msgid "Package names"
+msgstr "Имена пакетов"
+
+#: src/settings/cs-system.c:1044
+msgid "Pretend to be on Wi-Fi"
+msgstr "Имитировать подключение по Wi-Fi"
+
+#: src/settings/cs-system.c:1045
+msgid ""
+"Make the Apps appear as if connected to WiFi. Enter the package names "
+"separated by \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+"Сделайте так, чтобы приложения отображались так, как если бы они были "
+"подключены к Wi-Fi. Введите названия пакетов, разделенные символами \",\". "
+"Используйте подстановочный знак \"*\", чтобы они соответствовали всем "
+"приложениям"
+
+#: src/settings/cs-system.c:1049
+msgid "empty or 0-9999"
+msgstr "пусто или 0-9999"
+
+#: src/settings/cs-system.c:1048
+msgid "Android screen width"
+msgstr "Ширина экрана Android"
+
+#: src/settings/cs-system.c:1048
+msgid "In pixels, 1920 when empty. Cocoon scales the screen to the window"
+msgstr "В пикселях, если пусто — 1920. Cocoon масштабирует экран под окно"
+
+#: src/settings/cs-system.c:1051
+msgid "Android screen height"
+msgstr "Высота экрана Android"
+
+#: src/settings/cs-system.c:1051
+msgid "In pixels, 1080 when empty. Cocoon scales the screen to the window"
+msgstr "В пикселях, если пусто — 1080. Cocoon масштабирует экран под окно"
+
+#: src/settings/cs-system.c:1056
+msgid "Privileged Cocoon Options"
+msgstr "Привилегированные параметры Cocoon"
+
+#: src/settings/cs-system.c:1063
+msgid "Device to imitate"
+msgstr "Имитируемое устройство"
+
+#: src/settings/cs-system.c:1064
+msgid "spoof device"
+msgstr "подменяемое устройство"
+
+#: src/settings/cs-system.c:1079
+msgid "Cocoon Configuration"
+msgstr "Конфигурация Cocoon"
+
+#: src/settings/cs-system.c:1081
+msgid ""
+"Configuration options for Cocoon itself. Changes require restarting Cocoon "
+"to take effect"
+msgstr ""
+"Параметры конфигурации для Cocoon. Для вступления в силу изменений требуется"
+" перезапустить Cocoon"
+
+#: src/settings/cs-system.c:1085
+msgid "Connect ADB automatically"
+msgstr "Подключать ADB автоматически"
+
+#: src/settings/cs-system.c:1085
+msgid "When Android starts, this computer's adb connects to it"
+msgstr "При запуске Android adb этого компьютера подключается к нему"
+
+#: src/settings/cs-system.c:963
+msgid "Reset"
+msgstr "Сброс"

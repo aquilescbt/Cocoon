@@ -1,0 +1,72 @@
+From 681e65c97c511859a2abdae4066955a4075d35c7 Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 11:43:20 +0000
+Subject: [PATCH 4/8] CasildaCompositor: add casilda_compositor_send_key()
+
+Lets the embedding application send a key to the focused client, for
+example from a Home button in its header bar. Used by Cocoon, not meant
+for upstream as is.
+---
+ src/casilda-compositor.c | 30 ++++++++++++++++++++++++++++++
+ src/casilda-compositor.h |  4 ++++
+ 2 files changed, 34 insertions(+)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 699673d..6be671f 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -3659,6 +3659,36 @@ casilda_compositor_new (const gchar *socket)
+  *
+  * Returns: a socket FD connected to the compositor
+  */
++/**
++ * casilda_compositor_send_key:
++ * @compositor: a #CasildaCompositor
++ * @keycode: a Linux evdev key code (KEY_* from linux/input-event-codes.h)
++ * @pressed: whether the key goes down or up
++ *
++ * Sends a key event to the client that has the keyboard focus, as if it came
++ * from the keyboard. Lets the embedding application offer buttons for keys,
++ * for example a Home button for an Android client. The modifier state is left
++ * as it is.
++ */
++void
++casilda_compositor_send_key (CasildaCompositor *compositor,
++                             guint32            keycode,
++                             gboolean           pressed)
++{
++  g_return_if_fail (CASILDA_IS_COMPOSITOR (compositor));
++
++  CasildaCompositorPrivate *priv = GET_PRIVATE (compositor);
++
++  if (!priv->seat || !priv->seat->keyboard_state.focused_surface)
++    return;
++
++  wlr_seat_keyboard_notify_key (priv->seat,
++                                (uint32_t) (g_get_monotonic_time () / 1000),
++                                keycode,
++                                pressed ? WL_KEYBOARD_KEY_STATE_PRESSED :
++                                          WL_KEYBOARD_KEY_STATE_RELEASED);
++}
++
+ int
+ casilda_compositor_get_client_socket_fd (CasildaCompositor *compositor)
+ {
+diff --git a/src/casilda-compositor.h b/src/casilda-compositor.h
+index 2a76037..2378d36 100644
+--- a/src/casilda-compositor.h
++++ b/src/casilda-compositor.h
+@@ -34,6 +34,10 @@ CasildaCompositor *casilda_compositor_new (const gchar *socket);
+ 
+ int                casilda_compositor_get_client_socket_fd (CasildaCompositor *compositor);
+ 
++void               casilda_compositor_send_key (CasildaCompositor *compositor,
++                                                guint32            keycode,
++                                                gboolean           pressed);
++
+ gboolean           casilda_compositor_spawn_async (CasildaCompositor *compositor,
+                                                    const gchar *working_directory,
+                                                    gchar **argv,
+-- 
+2.43.0
+

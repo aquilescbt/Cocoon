@@ -1,0 +1,3512 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 13:31+0000\n"
+"PO-Revision-Date: 2025-01-16 21:36+0100\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.5\n"
+
+#: waydroid_helper/ui/window.py:61 waydroid_helper/ui/window.py:62
+msgid "Cocoon Settings"
+msgstr ""
+
+#: waydroid_helper/ui/window.py:68
+msgid "Home"
+msgstr "Übersicht"
+
+#: waydroid_helper/ui/window.py:75
+#: waydroid_helper/ui/instance_detail_page.py:173
+msgid "Key Mapper"
+msgstr ""
+
+#: waydroid_helper/ui/window.py:83
+msgid "Show legacy key mapping window in instance details"
+msgstr ""
+"Klassisches Fenster für die Tastenbelegung in den Instanzdetails anzeigen"
+
+#: waydroid_helper/ui/window.py:90
+msgid "Preferences"
+msgstr "Einstellungen"
+
+#: waydroid_helper/ui/general_page.py:38
+msgid "Connected"
+msgstr "Verbunden"
+
+#: waydroid_helper/ui/general_page.py:39
+msgid "Waydroid session is running"
+msgstr "Cocoon-Sitzung läuft"
+
+#: waydroid_helper/ui/general_page.py:47
+msgid "Stopped"
+msgstr "Gestoppt"
+
+#: waydroid_helper/ui/general_page.py:48
+msgid "Waydroid session is stopped"
+msgstr "Cocoon-Sitzung ist gestoppt"
+
+#: waydroid_helper/ui/general_page.py:57
+msgid "Uninitialized"
+msgstr "Uninitialisiert"
+
+#: waydroid_helper/ui/general_page.py:58
+#: waydroid_helper/extensions/manager.py:650
+#: waydroid_helper/extensions/manager.py:678
+#: waydroid_helper/controller/app/embedded_session.py:45
+msgid "Waydroid is not initialized"
+msgstr "Cocoon ist nicht initialisiert"
+
+#: waydroid_helper/ui/general_page.py:65 data/ui/GeneralPage.ui:13
+msgid "Loading"
+msgstr "Lade"
+
+#: waydroid_helper/ui/host_integration.py:23
+msgid "Shared folders need the host mount and monitor services, and bindfs."
+msgstr ""
+"Für freigegebene Ordner werden die Einhänge- und Überwachungsdienste sowie "
+"bindfs auf dem Host benötigt."
+
+#: waydroid_helper/ui/host_integration.py:24
+msgid "This action needs the Cocoon Settings CLI on the host."
+msgstr ""
+
+#: waydroid_helper/ui/host_integration.py:27
+msgid "Host components required"
+msgstr "Host-Komponenten erforderlich"
+
+#: waydroid_helper/ui/host_integration.py:29
+msgid ""
+"Install waydroid-helper-host.tar.gz from this Flatpak, then try again. You "
+"can copy the commands to run in a host terminal. If your distribution "
+"manages Cocoon, use its package manager."
+msgstr ""
+
+#: waydroid_helper/ui/host_integration.py:35
+#: waydroid_helper/ui/host_integration.py:59
+#: waydroid_helper/ui/instance_detail_page.py:237
+#: waydroid_helper/ui/gsf_retriever.py:231
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:180
+#: waydroid_helper/controller/app/emulator_window.py:1087
+msgid "Close"
+msgstr ""
+
+#: waydroid_helper/ui/host_integration.py:36
+msgid "Copy Install Commands"
+msgstr "Installationsbefehle kopieren"
+
+#: waydroid_helper/ui/host_integration.py:57
+msgid "Could not check host components"
+msgstr "Host-Komponenten konnten nicht geprüft werden"
+
+#: waydroid_helper/ui/instance_detail_page.py:37
+#: waydroid_helper/ui/instance_detail_page.py:90
+msgid "Instance Details"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:92 data/ui/GeneralPage.ui:40
+msgid "Details"
+msgstr "Details"
+
+#: waydroid_helper/ui/instance_detail_page.py:95
+msgid "System"
+msgstr "System"
+
+#: waydroid_helper/ui/instance_detail_page.py:95
+msgid "Loading Settings..."
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:96
+msgid "Extensions"
+msgstr "Erweiterungen"
+
+#: waydroid_helper/ui/instance_detail_page.py:96
+#: waydroid_helper/extensions/ui/detail_page.py:356
+#: waydroid_helper/extensions/ui/extensions_page.py:68
+msgid "Loading Extensions..."
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:97
+msgid "Scripts"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:97
+msgid "Loading Scripts..."
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:113
+msgid "Click to refresh extension list"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:154
+msgid "Restart the systemd user service immediately"
+msgstr "Der systemd user service muss umgehend neu gestartet werden"
+
+#: waydroid_helper/ui/instance_detail_page.py:176
+msgid "Key Mapping Window (Legacy)"
+msgstr "Fenster für die Tastenbelegung (klassisch)"
+
+#: waydroid_helper/ui/instance_detail_page.py:178
+msgid "Manage key mapping overlay window for game control"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:192
+msgid "Key Mapping Settings"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:194
+#: waydroid_helper/ui/instance_detail_page.py:222
+#: waydroid_helper/ui/instance_detail_page.py:242
+#: waydroid_helper/ui/instance_detail_page.py:248
+msgid "Open"
+msgstr "Öffnen"
+
+#: waydroid_helper/ui/instance_detail_page.py:219
+msgid "Key Mapping Window"
+msgstr "Fenster für die Tastenbelegung"
+
+#: waydroid_helper/ui/instance_detail_page.py:220
+msgid "Use Android and its key mappings together in a Casilda window."
+msgstr ""
+"Android und die Tastenbelegung gemeinsam in einem Casilda-Fenster verwenden."
+
+#: waydroid_helper/ui/instance_detail_page.py:273
+msgid "Close Key Mapping Window"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:274
+msgid "Choose how to close the key mapping window"
+msgstr ""
+
+#. 左侧取消按钮
+#: waydroid_helper/ui/instance_detail_page.py:278
+#: waydroid_helper/ui/instance_detail_page.py:327
+#: waydroid_helper/ui/gsf_retriever.py:91
+#: waydroid_helper/ui/gsf_retriever.py:121
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:70
+#: waydroid_helper/ui/scripts_page.py:385
+#: waydroid_helper/extensions/ui/confirmation.py:33
+#: waydroid_helper/extensions/ui/settings_dialog.py:122
+#: waydroid_helper/compat_widget/file_dialog.py:72
+#: waydroid_helper/ui/shared_folder_dialog.py:116
+#: waydroid_helper/controller/app/emulator_editor.py:157
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:340
+#: waydroid_helper/controller/app/emulator_window.py:349
+#: waydroid_helper/controller/app/emulator_window.py:1086
+#: data/ui/InfoBar.ui:39
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: waydroid_helper/ui/instance_detail_page.py:279
+msgid "Close Key Mapping Only"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:280
+msgid "Close and Stop Session"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:306
+#, python-format
+msgid "Emulator process exited with status %s."
+msgstr "Der Emulator wurde mit Status %s beendet."
+
+#: waydroid_helper/ui/instance_detail_page.py:310
+msgid "Could not open the emulator"
+msgstr "Der Emulator konnte nicht geöffnet werden"
+
+#: waydroid_helper/ui/instance_detail_page.py:312
+#: waydroid_helper/ui/instance_detail_page.py:404
+#: waydroid_helper/ui/instance_detail_page.py:437
+#: waydroid_helper/ui/props_page.py:236
+#: waydroid_helper/ui/shared_folder.py:157
+#: waydroid_helper/ui/scripts_page.py:386
+#: waydroid_helper/ui/scripts_page.py:471
+#: waydroid_helper/ui/scripts_page.py:486
+#: waydroid_helper/extensions/ui/confirmation.py:59
+#: waydroid_helper/controller/ui/editor_controls.py:53 data/ui/InfoBar.ui:46
+msgid "OK"
+msgstr "OK"
+
+#: waydroid_helper/ui/instance_detail_page.py:320
+#: waydroid_helper/controller/app/emulator_window.py:343
+msgid "Session Will Be Stopped"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:322
+msgid ""
+"Cage is enabled and Waydroid session is running. Opening the key mapping window will stop the current session.\n"
+"\n"
+"Do you want to continue?"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:328
+#: waydroid_helper/controller/app/emulator_window.py:350
+msgid "Continue"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:354
+#: waydroid_helper/extensions/manager.py:476
+#: waydroid_helper/controller/app/embedded_session.py:62
+#: waydroid_helper/controller/app/embedded_session.py:128
+msgid "Could not stop Waydroid"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:356
+#: waydroid_helper/extensions/manager.py:478
+msgid "Timed out waiting for the Waydroid session"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:369
+#, python-brace-format
+msgid ""
+"Cage exited unexpectly.\n"
+"\n"
+"{0}"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:373
+#: waydroid_helper/extensions/manager.py:483
+msgid "Android did not finish booting"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:400
+#: waydroid_helper/ui/instance_detail_page.py:431
+#: waydroid_helper/ui/shared_folder.py:175
+#: waydroid_helper/ui/gsf_retriever.py:209
+#: waydroid_helper/ui/gsf_retriever.py:332
+#: waydroid_helper/ui/scripts_page.py:477
+msgid "Error"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:401
+#, python-brace-format
+msgid ""
+"Failed to open key mapping window:\n"
+"\n"
+"{0}"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:420
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:18
+msgid "Key Mapping Preferences"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:432
+#, python-brace-format
+msgid ""
+"Failed to open key mapping preferences dialog:\n"
+"\n"
+"{0}"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:449
+msgid "Google Play Services"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:452
+msgid "GSF ID Retriever"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:454
+msgid "Retrieve Google Services Framework ID for Google Play registration"
+msgstr ""
+
+#: waydroid_helper/ui/instance_detail_page.py:457
+msgid "Retrieve GSF ID"
+msgstr ""
+
+#. Cocoon: the first entry imitates no other device
+#: waydroid_helper/ui/props_page.py:69 waydroid_helper/ui/gpu_combo_row.py:35
+msgid "Default"
+msgstr "Standard"
+
+#: waydroid_helper/ui/props_page.py:92
+msgid "Restart the session to apply the changes"
+msgstr "Die Sitzung neu starten um die Änderungen zu übernehmen"
+
+#: waydroid_helper/ui/props_page.py:97 waydroid_helper/ui/props_page.py:102
+#: waydroid_helper/ui/props_page.py:108
+msgid "Save and restart the container"
+msgstr "Speichern und die Instanz neu starten"
+
+#: waydroid_helper/ui/props_page.py:140 waydroid_helper/ui/props_page.py:235
+msgid "Graphics details"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:171
+msgid "GPU unavailable"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:172
+msgid "Select a native GPU to uninstall the graphics extension."
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:174
+msgid "Selecting a GPU with an extension opens the installation dialog."
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:176 data/ui/PropsPage.ui:309
+msgid "Choose which GPU should be used by Waydroid"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:211
+#, python-brace-format
+msgid "Waydroid will switch to {0}. Open Android apps will close."
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:222
+#, python-brace-format
+msgid "Vendor build: {0}"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:222
+msgid "Unknown"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:226
+msgid "Render node"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:234
+msgid "Open Waydroid to see the active Android graphics settings."
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:327
+msgid "Privileged properties in ERROR state, attempting recovery..."
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:331
+msgid "Waydroid properties in ERROR state, attempting recovery..."
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:509
+msgid "Invalid images path"
+msgstr ""
+
+#: waydroid_helper/ui/props_page.py:518
+msgid "Android TV setup assistant"
+msgstr "Einrichtungsassistent von Android TV"
+
+#: waydroid_helper/ui/props_page.py:519
+msgid "Turn it off to skip the remote pairing and the first setup"
+msgstr ""
+"Ausschalten, um die Fernbedienungskopplung und die Ersteinrichtung zu "
+"überspringen"
+
+#: waydroid_helper/ui/props_page.py:527
+msgid "Android volume"
+msgstr "Android-Lautstärke"
+
+#: waydroid_helper/ui/props_page.py:528
+msgid ""
+"Android TV starts below the top and makes the sound quieter. At the top, "
+"only the system volume counts"
+msgstr ""
+"Android TV startet unter dem Maximum und macht den Ton leiser. Im Maximum "
+"zählt nur die Systemlautstärke"
+
+#: waydroid_helper/ui/props_page.py:532
+msgid "Maximum"
+msgstr "Maximum"
+
+#: waydroid_helper/ui/props_page.py:606
+msgid "The Android volume is at the top"
+msgstr "Die Android-Lautstärke ist auf Maximum"
+
+#: waydroid_helper/ui/props_page.py:606
+msgid "Could not change the Android volume"
+msgstr "Die Android-Lautstärke konnte nicht geändert werden"
+
+#: waydroid_helper/ui/shared_folder.py:122
+msgid "Shared Folders"
+msgstr "Freigegebene Ordner"
+
+#: waydroid_helper/ui/shared_folder.py:167
+msgid "Mount service update required"
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:169
+msgid ""
+"The running waydroid-mount.service is outdated. Restart it with 'sudo "
+"systemctl restart waydroid-mount.service' and try again."
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:238
+msgid "Failed to add shared folder"
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:270
+msgid "Legacy shared folders found"
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:273
+#, python-brace-format
+msgid ""
+"Authorize once to migrate {count} existing shared folder(s) to the system "
+"mount service."
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:276
+msgid "Migrate"
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:331
+msgid "Failed to migrate legacy shared folders"
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:439
+#, python-brace-format
+msgid "Failed to remove shared folder {target}"
+msgstr ""
+
+#: waydroid_helper/ui/shared_folder.py:470
+msgid ""
+"Use the button below to add your first shared folder. For file sharing to "
+"work, you need to have <a href='https://bindfs.org/'>bindfs</a> installed."
+msgstr ""
+"Verwenden Sie den unteren Knopf um Ihren ersten freizugeben Ordner "
+"hinzuzufügen. Damit das Teilen funktioniert muss <a "
+"href='https://bindfs.org/'>bindfs</a> installiert sein."
+
+#: waydroid_helper/ui/gsf_retriever.py:78
+msgid ""
+"Obtain your Google Services Framework (GSF) Android ID for device "
+"registration."
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:96
+msgid "Retrieve"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:136
+msgid "GSF ID Retrieved"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:162
+msgid ""
+"After registration, please clear data for Google Play Services and Google "
+"Play Store, then wait for a while."
+msgstr ""
+
+#. 添加清理数据按钮
+#: waydroid_helper/ui/gsf_retriever.py:171
+#: waydroid_helper/ui/gsf_retriever.py:339
+msgid "Clear Package Data"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:182
+msgid "Copy"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:187
+msgid "Open registration page"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:192
+msgid "Done"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:226
+#: waydroid_helper/extensions/ui/browse_view.py:102
+#: waydroid_helper/extensions/ui/extensions_page.py:243
+#: waydroid_helper/controller/app/emulator_display.py:353
+#: waydroid_helper/controller/app/emulator_location_dialog.py:194
+#: waydroid_helper/controller/app/emulator_window.py:145
+#: waydroid_helper/controller/app/emulator_window.py:305
+msgid "Retry"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:253
+#: waydroid_helper/extensions/manager.py:476
+msgid "Could not start Waydroid"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:259
+msgid "Timeout waiting for Waydroid to start"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:266
+msgid "Timeout waiting for Waydroid to boot"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:309
+msgid "Copied"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:310
+msgid "GSF ID copied to clipboard!"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:328
+msgid "Clearing..."
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:333
+#, python-brace-format
+msgid "Failed to clear package data: {error}"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:335
+msgid "Success"
+msgstr ""
+
+#: waydroid_helper/ui/gsf_retriever.py:336
+msgid ""
+"Package data cleared successfully! Please wait for a while before using "
+"Google services."
+msgstr ""
+
+#. 右侧确认按钮
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:76
+msgid "Confirm"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:88
+msgid "Default Input Handler"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:89
+msgid "Configure default keyboard and mouse input behavior"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:103
+msgid "Cage Settings"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:106
+msgid ""
+"Configure cage functionality. You can download prebuilt cage from: <a "
+"href='https://github.com/waydroid-"
+"helper/cage/releases'>https://github.com/waydroid-helper/cage/releases</a>"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:112
+msgid "Enable Cage"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:113
+msgid "Enable cage for key mapping"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:124
+msgid "Cage Executable"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:125
+msgid "Path to cage executable"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:139
+msgid "Choose executable file"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:152
+msgid "Window Size"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:153
+msgid "Cage window size"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:181
+msgid "Logical Resolution"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:182
+msgid "Cage logical resolution"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:212
+msgid "Scale"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:213
+msgid "Cage display scale percentage"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:235
+msgid "Refresh Rate"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:236
+msgid "Cage display refresh rate (Hz)"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:255
+msgid "Socket Name"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:256
+msgid "Custom socket name (default: waydroid-0)"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:268
+msgid "Hide Title Bar"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:269
+msgid "Hide cage window title bar (X11 backend only)"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:280
+msgid "Confine Pointer"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:281
+msgid "Confine mouse pointer within cage window"
+msgstr ""
+
+#: waydroid_helper/ui/key_mapping_preference_dialog.py:481
+msgid "Choose Cage Executable"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:18
+msgid "Natural Scroll"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:19
+msgid "Use natural mouse wheel scrolling"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:22
+msgid "Mouse Hover"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:23
+msgid "Enabling hover may affect key mapping"
+msgstr ""
+
+#. Keep stable configuration values paired with their translated labels.
+#. Binding to the model lets the caller choose between a staged edit in
+#. the legacy dialog and immediate changes in the embedded window.
+#: waydroid_helper/ui/mapper_input_rows.py:31
+msgid "Mixed"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:31
+msgid "Text"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:31
+msgid "Raw"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:34
+msgid "Keyboard Inject Mode"
+msgstr ""
+
+#: waydroid_helper/ui/mapper_input_rows.py:35
+msgid "Keyboard injection mode"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_preview.py:37
+#: waydroid_helper/controller/widgets/components/analog_stick.py:35
+#: waydroid_helper/controller/widgets/components/analog_stick.py:54
+msgid "Left stick"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_preview.py:37
+#: waydroid_helper/controller/widgets/components/analog_stick.py:54
+#: waydroid_helper/controller/widgets/components/analog_stick.py:302
+msgid "Right stick"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_preview.py:41
+#, python-format
+msgid "%s button"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:24
+#: waydroid_helper/controller/app/gamepad_settings.py:28
+msgid "Controller name"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:34
+msgid "Advanced settings"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:36
+msgid "Use Nintendo button layout"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:37
+msgid "Swap A with B and X with Y for mapping and key capture."
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:44
+#: waydroid_helper/controller/app/gamepad_settings.py:57
+msgid "Test device input"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:45
+msgid "Start test"
+msgstr ""
+
+#: waydroid_helper/controller/app/gamepad_settings.py:66
+#: waydroid_helper/controller/app/emulator_toolbar.py:260
+msgid "Back"
+msgstr ""
+
+#: waydroid_helper/cage_command.py:51
+msgid ""
+"Cage is enabled, but the Cage executable path is empty. Open Key Mapping "
+"Settings and choose the Cage executable."
+msgstr ""
+
+#: waydroid_helper/cage_command.py:65
+#, python-brace-format
+msgid "Cage executable does not exist: {0}"
+msgstr ""
+
+#: waydroid_helper/cage_command.py:69
+#, python-brace-format
+msgid "Cage executable is not executable: {0}"
+msgstr ""
+
+#: waydroid_helper/cage_command.py:76
+#, python-brace-format
+msgid "Cage executable was not found in PATH: {0}"
+msgstr ""
+
+#: waydroid_helper/sdk.py:427 waydroid_helper/extensions/manager.py:639
+msgid "Administrator authorization was cancelled."
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:124
+msgid "View Script Info"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:131
+msgid "Run Script"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:167
+msgid "Available Scripts"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:179
+msgid "No Scripts Found"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:182
+msgid "No scripts found in the scripts directory"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:183
+#, python-brace-format
+msgid "Create script folders in: {script_dir}"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:192
+msgid "Refresh Scripts"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:303
+msgid "Script execution completed. You can close this window."
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:379
+msgid "Confirm Close"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:380
+#, python-brace-format
+msgid ""
+"Script '{script_name}' is still running.\n"
+"Force closing will terminate the running script.\n"
+"\n"
+"Are you sure you want to close?"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:437
+#: waydroid_helper/ui/scripts_page.py:450
+msgid "Script Error"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:438
+msgid "Script executable not found: {}"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:451
+msgid "Failed to run script: {}"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:467
+msgid "Script Information"
+msgstr ""
+
+#: waydroid_helper/ui/scripts_page.py:478
+msgid "Failed to show script info: {}"
+msgstr ""
+
+#: waydroid_helper/extensions/resolver.py:33
+#, python-brace-format
+msgid "Hardware architecture mismatch. Supported: {0}, Current: {1}"
+msgstr ""
+
+#: waydroid_helper/extensions/resolver.py:46
+#, python-brace-format
+msgid "Android version mismatch. Supported: {0}, Current: {1}"
+msgstr ""
+
+#: waydroid_helper/extensions/settings.py:25
+msgid "This release declares an invalid minimum Helper version."
+msgstr ""
+
+#: waydroid_helper/extensions/settings.py:28
+#, python-brace-format
+msgid ""
+"Requires Waydroid Helper {0} or later (Cocoon Settings is based on it). The "
+"current version is unknown."
+msgstr ""
+
+#: waydroid_helper/extensions/settings.py:30
+#, python-brace-format
+msgid ""
+"Requires Waydroid Helper {0} or later (Cocoon Settings is based on it). You "
+"have {1}. Update Cocoon to continue."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:356
+msgid "Could not refresh the extension catalog."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:444
+msgid "Operation cancelled"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:447
+#: waydroid_helper/extensions/ui/detail_page.py:338
+#, python-brace-format
+msgid "Operation failed: {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:455
+msgid "Uninstalled"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:455
+msgid "Completed"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:518
+#, python-brace-format
+msgid "Package is missing the following systemd user units. {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:529
+#, python-brace-format
+msgid "Another installed extension owns the following systemd user units. {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:580
+#, python-brace-format
+msgid "{0} failed with exit code {1}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:594
+msgid "Unexpected transaction phase"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:627
+#, python-brace-format
+msgid "Executing {0} ({1}/{2})..."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:641
+#, python-brace-format
+msgid "Privileged transaction failed with exit code {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:673
+msgid "Invalid extension setting."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:684
+msgid "The installed extension changed. Reopen its settings."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:686
+#: waydroid_helper/extensions/ui/settings_dialog.py:136
+msgid "Could not save extension settings"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:708
+msgid "The installation plan changed. Select the release again."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:714
+#, python-brace-format
+msgid "Conflicting extensions installed: {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:732
+#, python-brace-format
+msgid "Downloading {0} {1}..."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:741
+#, python-brace-format
+msgid "Downloading {0} ({1:.1f} / {2:.1f} MB)"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:747
+#, python-brace-format
+msgid "Downloading {0} ({1:.1f} MB)"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:762
+msgid "Building package in fakeroot..."
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:783
+#, python-brace-format
+msgid "Package build failed with exit code {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/manager.py:856
+#, python-brace-format
+msgid "Uninstalling {0}..."
+msgstr ""
+
+#: waydroid_helper/extensions/systemd_user.py:65
+#, python-brace-format
+msgid ""
+"The user unit {0} is already installed outside this extension. Remove it "
+"with its original installer first."
+msgstr ""
+
+#: waydroid_helper/extensions/systemd_user.py:70
+#, python-brace-format
+msgid "The systemd user unit {0} already points to {1}."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:44
+msgid "Unknown Extension"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:59
+msgid "Unavailable in catalog"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:61
+msgid "Conflict"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:63
+#: waydroid_helper/extensions/ui/detail_page.py:514
+#: waydroid_helper/extensions/ui/detail_page.py:600
+msgid "Incompatible"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:79
+#: waydroid_helper/extensions/ui/detail_page.py:607
+#: waydroid_helper/extensions/ui/detail_page.py:783
+msgid "Update"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:91
+#: waydroid_helper/extensions/ui/confirmation.py:88
+#: waydroid_helper/extensions/ui/detail_page.py:619
+msgid "Uninstall"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extension_row.py:93
+msgid "More actions"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/installed_view.py:46
+msgid "No Extensions Installed"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/installed_view.py:49
+msgid ""
+"Browse available extensions to install ARM translation, Google Apps, MicroG,"
+" root managers, launchers, and more."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/installed_view.py:53
+msgid "Browse Extensions"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:46
+msgid "Search extensions"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:56
+msgid "Category"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:61
+msgid "Compatible only"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:70
+#: waydroid_helper/extensions/ui/browse_view.py:190
+msgid "Filters"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:88
+msgid "No Matching Extensions"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:89
+msgid "Try adjusting your search keywords or filters."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:90
+msgid "Clear Filters"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:99
+msgid "Failed to Load Catalog"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:100
+#: waydroid_helper/extensions/ui/browse_view.py:145
+msgid "Could not fetch the extension catalog."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:160
+#: waydroid_helper/extensions/ui/detail_page.py:667
+#: waydroid_helper/extensions/ui/detail_page.py:669
+msgid "All"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:190
+#, python-brace-format
+msgid "Filters ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/browse_view.py:233
+#, python-brace-format
+msgid "Search Results ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:27
+msgid ""
+"After this operation, no installed extension will need these system calls. "
+"Keep allowing them in Waydroid or restore their previous seccomp "
+"restrictions?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:35
+msgid "Keep Allowed"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:36
+msgid "Restore Restrictions"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:73
+#, python-brace-format
+msgid "Do you want to uninstall {0} ({1})?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:81
+msgid "Uninstallation stops and unregisters the systemd user units below."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:86
+#, python-brace-format
+msgid "Uninstall {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/confirmation.py:100
+msgid "Uninstallation Failed"
+msgstr "Deinstallieren fehlgeschlagen"
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:26
+msgid "Could not open extension settings"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:29
+#: waydroid_helper/extensions/ui/settings_dialog.py:39
+msgid "Extension Settings"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:52
+#: waydroid_helper/ui/shared_folder_dialog.py:119
+#: waydroid_helper/controller/app/emulator_editor.py:160
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:33
+msgid "Save"
+msgstr "Speichern"
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:83
+msgid "Not set"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:83
+#, python-brace-format
+msgid "Custom ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:90
+msgid "Restore Defaults"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:118
+msgid "Restart Waydroid?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:119
+#: waydroid_helper/controller/app/emulator_window.py:997
+#: waydroid_helper/controller/app/emulator_window.py:1081
+msgid "Open Android apps will close."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/settings_dialog.py:123
+msgid "Save and Restart"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:132
+msgid "Execution Logs"
+msgstr ""
+
+#. Dynamic sections rebuilt on selection / installed changes.
+#: waydroid_helper/extensions/ui/detail_page.py:155
+msgid "Variant"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:290
+msgid "Preparing..."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:325
+msgid "Uninstallation completed"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:327
+msgid "Installation completed"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:358
+msgid "This extension is unavailable in the current catalog."
+msgstr "Diese Erweiterung ist im aktuellen Katalog nicht verfügbar."
+
+#: waydroid_helper/extensions/ui/detail_page.py:360
+msgid "Refresh catalog"
+msgstr "Katalog aktualisieren"
+
+#: waydroid_helper/extensions/ui/detail_page.py:378
+msgid "Homepage"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:399
+#: waydroid_helper/extensions/ui/detail_page.py:512
+#: waydroid_helper/extensions/ui/detail_page.py:592
+#: waydroid_helper/extensions/ui/extensions_page.py:88
+#: waydroid_helper/extensions/ui/extensions_page.py:162
+msgid "Installed"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:442
+msgid "Post-Operation Notice"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:456
+#, python-brace-format
+msgid "{0} ({1}) — conflicts on: {2}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:461
+msgid ""
+"Installing this extension will uninstall the conflicting extension(s) first."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:466
+msgid "Conflicts with Installed Extension"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:479
+msgid "Incompatible Helper version"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:480
+#, python-brace-format
+msgid "Compatibility Warning ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:516
+msgid "Recommended"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:561
+#, python-brace-format
+msgid "Available Versions ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:580
+#, python-brace-format
+msgid "Android {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:580
+msgid "Any Android"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:581
+msgid "Any Arch"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:590
+msgid "Latest"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:607
+#: waydroid_helper/extensions/ui/detail_page.py:777
+msgid "Install"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:608
+#: waydroid_helper/extensions/ui/detail_page.py:792
+msgid "Downgrade"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:608
+#: waydroid_helper/extensions/ui/detail_page.py:801
+msgid "Switch"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:609
+#: waydroid_helper/extensions/ui/detail_page.py:809
+msgid "Reinstall"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:649
+msgid "Details & Hooks"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:657
+msgid "Description"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:665
+msgid "Compatibility"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:672
+#, python-brace-format
+msgid "Android: {0}  ·  Architecture: {1}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:680
+msgid "Package Relations"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:683
+#, python-brace-format
+msgid "Provides: {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:685
+#, python-brace-format
+msgid "Conflicts: {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:694
+#, python-brace-format
+msgid "Waydroid Properties ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:699
+msgid "System properties applied automatically during installation"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:716
+#, python-brace-format
+msgid "Lifecycle Hooks ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:721
+msgid "Declarative pre/post operations executed with scoped privileges"
+msgstr ""
+
+# " waydroid_helper/available_version_page.py:282
+#: waydroid_helper/extensions/ui/detail_page.py:764
+msgid "Installation Failed"
+msgstr "Installation fehlgeschlagen"
+
+#: waydroid_helper/extensions/ui/detail_page.py:776
+#, python-brace-format
+msgid "Install {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:779
+#, python-brace-format
+msgid "Install {0} version {1}?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:782
+#, python-brace-format
+msgid "Update {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:786
+#, python-brace-format
+msgid "Update {0} from {1} to {2}?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:791
+#, python-brace-format
+msgid "Downgrade {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:795
+#, python-brace-format
+msgid "Downgrade {0} from {1} to {2}?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:800
+msgid "Switch Variant"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:803
+#, python-brace-format
+msgid "Switch {0} to {1} ({2})?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:808
+#, python-brace-format
+msgid "Reinstall {0}"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:811
+#, python-brace-format
+msgid "Reinstall {0} version {1}?"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:816
+msgid "Compatibility warning:"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:825
+msgid "The following conflicting extension(s) will be uninstalled first:"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:834
+msgid ""
+"This extension relaxes Waydroid's seccomp filter to allow additional system "
+"calls:"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/detail_page.py:844
+msgid ""
+"This extension registers the systemd user units below. They can start "
+"automatically and run code on the host as your user."
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extensions_page.py:92
+msgid "Browse"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extensions_page.py:159
+#, python-brace-format
+msgid "Installed ({0})"
+msgstr ""
+
+#: waydroid_helper/extensions/ui/extensions_page.py:234
+msgid "Extension list is up to date"
+msgstr "Erweiterungsliste ist aktuell"
+
+#: waydroid_helper/extensions/ui/extensions_page.py:236
+msgid "Update failed. Showing the saved list."
+msgstr "Aktualisierung fehlgeschlagen. Gespeicherte Liste wird angezeigt."
+
+#: waydroid_helper/extensions/ui/extensions_page.py:238
+msgid "Could not update the extension list"
+msgstr "Erweiterungsliste konnte nicht aktualisiert werden"
+
+#: waydroid_helper/compat_widget/file_dialog.py:73
+msgid "Select"
+msgstr "Auswählen"
+
+#: waydroid_helper/ui/shared_folder_dialog.py:67
+msgid "Source"
+msgstr "Ausgangspfad"
+
+#: waydroid_helper/ui/shared_folder_dialog.py:83
+msgid "Target"
+msgstr "Zielpfad"
+
+#: waydroid_helper/ui/shared_folder_dialog.py:88
+msgid "Target Directory"
+msgstr "Zielordner"
+
+#: waydroid_helper/ui/shared_folder_dialog.py:151
+msgid "Select Folder"
+msgstr "Ordner wählen"
+
+#: waydroid_helper/controller/app/widget_settings_popover.py:77
+#: waydroid_helper/controller/xtmapper/ui/editor.py:30
+#: waydroid_helper/controller/xtmapper/ui/settings.py:196
+msgid "Settings"
+msgstr "Einstellungen"
+
+#: waydroid_helper/controller/app/widget_settings_popover.py:85
+msgid "This widget has no settings."
+msgstr ""
+
+#: waydroid_helper/controller/app/window.py:148
+msgid "Tap “Allow” in Android’s USB debugging prompt."
+msgstr "Tippe in der Android-Abfrage zum USB-Debugging auf „Zulassen“."
+
+#: waydroid_helper/controller/app/window.py:482
+#, python-format
+msgid "Control hints shown · %s to hide"
+msgstr "Tastenhinweise eingeblendet · Mit %s ausblenden"
+
+#: waydroid_helper/controller/app/window.py:483
+#, python-format
+msgid "Control hints hidden · %s to show"
+msgstr "Tastenhinweise ausgeblendet · Mit %s einblenden"
+
+#: waydroid_helper/controller/app/window.py:583
+#, python-format
+msgid "Mapping mode · %s to edit"
+msgstr "Zuordnungsmodus · Mit %s bearbeiten"
+
+#: waydroid_helper/controller/app/window.py:584
+#, python-format
+msgid "Edit mode · %s to finish"
+msgstr "Bearbeitungsmodus · Mit %s beenden"
+
+#: waydroid_helper/controller/app/embedded_session.py:27
+#, python-format
+msgid "Could not load the Casilda compositor: %s"
+msgstr "Der Casilda-Compositor konnte nicht geladen werden: %s"
+
+#: waydroid_helper/controller/app/embedded_session.py:50
+msgid "Could not determine the Waydroid session status."
+msgstr ""
+
+#: waydroid_helper/controller/app/embedded_session.py:60
+msgid "The active Waydroid session changed. Please try again."
+msgstr ""
+
+#: waydroid_helper/controller/app/embedded_session.py:69
+#: waydroid_helper/controller/app/embedded_session.py:92
+#: waydroid_helper/controller/app/embedded_session.py:107
+msgid "Another Waydroid session is running."
+msgstr ""
+
+#: waydroid_helper/controller/app/embedded_session.py:101
+#, python-format
+msgid "Waydroid exited during startup (status %s)."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:132
+msgid "Tablet"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:136
+msgid "Phone"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:140
+msgid "Ultrawide"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:154
+#: waydroid_helper/controller/app/emulator_display.py:214
+msgid "Android display information is unavailable."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:185
+msgid "Could not clear the old Waydroid display size."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:221
+msgid "Android did not accept the selected display mode."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:254
+msgid "Custom"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:256
+msgid "Resolution"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:266
+msgid "Width"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:267
+msgid "Height"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:276
+#: waydroid_helper/controller/app/emulator_toolbar.py:391
+msgid "Window management"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:279
+msgid "Fix window size"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:283
+msgid "Remember window size"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:352
+msgid "Could not save display settings."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:355
+msgid "Restart Android to apply the new resolution and DPI."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_display.py:356
+msgid "Restart Now"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_editor.py:154
+#: waydroid_helper/controller/app/emulator_editor.py:196
+msgid "Tutorial"
+msgstr "Anleitung"
+
+#: waydroid_helper/controller/app/emulator_editor.py:156
+msgid "Clear"
+msgstr "Leeren"
+
+#: waydroid_helper/controller/app/emulator_editor.py:200
+msgid "Add control"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_editor.py:200
+msgid "Right-click the Android image to place a control."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_editor.py:202
+#: waydroid_helper/controller/app/mapping_panel.py:67
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:216
+#: waydroid_helper/controller/shortcuts.py:24
+msgid "Edit controls"
+msgstr "Tastenbelegung bearbeiten"
+
+#: waydroid_helper/controller/app/emulator_editor.py:204
+#: waydroid_helper/controller/xtmapper/ui/editor.py:103
+msgid ""
+"Click a key label and press the input to bind. Drag the control to move it. "
+"Open its settings to adjust it."
+msgstr ""
+"Klicken Sie auf die Beschriftung und drücken Sie die gewünschte Taste. "
+"Ziehen Sie das Steuerelement, um es zu verschieben. Über das Zahnrad öffnen "
+"Sie die Einstellungen."
+
+#: waydroid_helper/controller/app/emulator_editor.py:208
+msgid "Save profile"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_editor.py:209
+msgid "Save applies this profile. Cancel restores your previous controls."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_preferences.py:75
+msgid "Press a shortcut…"
+msgstr "Tastenkürzel drücken…"
+
+#: waydroid_helper/controller/app/emulator_preferences.py:76
+msgid "Press Esc to cancel."
+msgstr "Mit Esc abbrechen."
+
+#: waydroid_helper/controller/app/emulator_preferences.py:81
+msgid "Set shortcut"
+msgstr "Tastenkürzel festlegen"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:23
+msgid ""
+"Runs on the desktop and maps keyboard, mouse and gamepad input to touch "
+"gestures."
+msgstr ""
+"Wandelt auf dem Desktop Eingaben von Tastatur, Maus und Gamepad in "
+"Touchgesten um."
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:25
+msgid ""
+"Runs on the desktop and maps keyboard and mouse input to touch gestures."
+msgstr "Wandelt auf dem Desktop Tastatur- und Mauseingaben in Touchgesten um."
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:26
+msgid "Runs in Android and maps keyboard and mouse input to touch gestures."
+msgstr "Wandelt in Android Tastatur- und Mauseingaben in Touchgesten um."
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:29
+msgid "Key mapper"
+msgstr "Tastenbelegung"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:36
+#: waydroid_helper/controller/app/emulator_toolbar.py:290
+msgid "Open XtMapper"
+msgstr "XtMapper öffnen"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:48
+msgid "Window shortcuts"
+msgstr "Fensterkürzel"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:50
+msgid "Reset to defaults"
+msgstr "Zurücksetzen"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:67
+#, python-format
+msgid "To edit controls here, open a game and press %s."
+msgstr ""
+"Öffnen Sie ein Spiel und drücken Sie %s, um die Tasten im Emulator zu "
+"bearbeiten."
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:78
+msgid "Pass through unmapped keys and mouse events"
+msgstr "Nicht belegte Tasten und Mausereignisse durchreichen"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:80
+msgid ""
+"Send unbound input through Wayland. Profiles with bindings use scrcpy for "
+"left clicks so dragging and mapped touches work together. Recording also "
+"uses scrcpy."
+msgstr ""
+"Nicht belegte Eingaben über Wayland weiterleiten. In Profilen mit "
+"Tastenbelegungen verwendet die linke Maustaste scrcpy, damit Ziehen und "
+"zugewiesene Berührungen gleichzeitig funktionieren. Auch Aufzeichnungen "
+"verwenden scrcpy."
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:115
+msgid "Window renderer"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:116
+msgid "The window renderer takes effect the next time you open the emulator."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:117
+msgid "Automatic"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:130
+#: waydroid_helper/controller/app/emulator_toolbar.py:354
+msgid "Device settings"
+msgstr "Geräteeinstellungen"
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:146
+#: waydroid_helper/controller/app/emulator_device_settings.py:175
+msgid "Performance"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:148
+msgid "Display"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_device_settings.py:149
+msgid "Input"
+msgstr "Eingabe"
+
+#: waydroid_helper/controller/app/emulator_tools.py:71
+#: waydroid_helper/controller/app/emulator_toolbar.py:330
+#: waydroid_helper/controller/shortcuts.py:26
+msgid "Screenshot"
+msgstr "Bildschirmfoto"
+
+#: waydroid_helper/controller/app/emulator_tools.py:76
+msgid "Android returned an invalid screenshot."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:86
+msgid "Screenshot saved"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:89
+#: waydroid_helper/controller/app/emulator_toolbar.py:337
+msgid "Install APK"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:97
+msgid "APK installation failed."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:99
+msgid "APK installed"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:105
+msgid "Screen recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:126
+msgid "Could not start screen recording."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:129
+msgid "Recording started"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:134
+msgid "Recording failed."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:146
+msgid "Android returned an empty recording."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:149
+msgid "Recording saved"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:213
+#: waydroid_helper/controller/app/desktop_ime_setup.py:20
+#: waydroid_helper/controller/xtmapper/service.py:31
+msgid "Could not identify the current Android user."
+msgstr "Der aktuelle Android-Benutzer konnte nicht ermittelt werden."
+
+#: waydroid_helper/controller/app/emulator_tools.py:216
+msgid "This folder is outside the current Android user's shared storage."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:236
+#: waydroid_helper/controller/app/emulator_toolbar.py:351
+msgid "Shared folders"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:242
+msgid "Choose a shared folder"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:278
+msgid "No shared folder configured."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tools.py:313
+#: waydroid_helper/controller/app/emulator_toolbar.py:369
+msgid "Device diagnostics"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_location.py:27
+msgid "Invalid GPS coordinates."
+msgstr "Ungültige GPS-Koordinaten."
+
+#: waydroid_helper/controller/app/emulator_location.py:106
+msgid "Start Android to set a virtual location."
+msgstr "Zum Setzen eines Standorts zuerst Android starten."
+
+#: waydroid_helper/controller/app/emulator_location.py:110
+msgid "This device already uses a different GNSS driver."
+msgstr "Dieses Gerät verwendet bereits einen anderen GNSS-Treiber."
+
+#: waydroid_helper/controller/app/emulator_location.py:112
+#: waydroid_helper/controller/app/emulator_location.py:128
+msgid "The GNSS driver did not start on this device."
+msgstr "Der GNSS-Treiber konnte auf diesem Gerät nicht gestartet werden."
+
+#: waydroid_helper/controller/app/emulator_location.py:117
+msgid "Could not check the GNSS driver."
+msgstr "Der GNSS-Treiber konnte nicht geprüft werden."
+
+#: waydroid_helper/controller/app/emulator_location.py:124
+msgid "Android did not save the virtual location."
+msgstr "Android konnte den virtuellen Standort nicht speichern."
+
+#: waydroid_helper/controller/app/emulator_location.py:130
+msgid "Turn on Location in Android settings first."
+msgstr "Zuerst den Standort in den Android-Einstellungen aktivieren."
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:43
+#: waydroid_helper/controller/app/emulator_toolbar.py:325
+msgid "Virtual location"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:59
+msgid "Search places or enter latitude, longitude"
+msgstr "Ort suchen oder Breitengrad, Längengrad eingeben"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:68
+msgid "Location history"
+msgstr "Standortverlauf"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:113
+msgid "Altitude (m)"
+msgstr "Höhe (m)"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:114
+msgid "Speed (m/s)"
+msgstr "Geschwindigkeit (m/s)"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:115
+msgid "Bearing (°)"
+msgstr "Peilung (°)"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:118
+msgid "GPS details"
+msgstr "GPS-Details"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:119
+msgid "Clear virtual location"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:122
+msgid "Set location"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:163
+msgid "Place search is unavailable. You can still enter coordinates."
+msgstr ""
+"Ortssuche nicht verfügbar. Koordinaten können weiterhin eingegeben werden."
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:166
+msgid "No places found"
+msgstr "Keine Orte gefunden"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:170
+msgid "No recent locations"
+msgstr "Keine letzten Standorte"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:192
+msgid "Some map tiles could not be loaded."
+msgstr "Einige Kartenkacheln konnten nicht geladen werden."
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:228
+msgid "Select a point on the map"
+msgstr "Einen Punkt auf der Karte wählen"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:230
+#, python-format
+msgid "Current location · %s"
+msgstr "Aktueller Standort · %s"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:255
+msgid "Virtual location cleared"
+msgstr "Virtueller Standort gelöscht"
+
+#: waydroid_helper/controller/app/emulator_location_dialog.py:260
+msgid "Virtual location set"
+msgstr "Virtueller Standort gesetzt"
+
+#: waydroid_helper/controller/app/mapping_profiles.py:91
+#, python-format
+msgid "%(keys)s is bound to a control in “%(profile)s”"
+msgstr "%(keys)s ist in „%(profile)s“ bereits einem Steuerelement zugewiesen"
+
+#: waydroid_helper/controller/app/mapping_profiles.py:102
+msgid "Enter a profile name"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles.py:110
+#: waydroid_helper/controller/app/mapping_profiles.py:156
+msgid "This profile belongs to the other input device"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles.py:184
+msgid "This layout has no controls for this input device"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles.py:222
+#: waydroid_helper/controller/app/mapping_profiles.py:266
+#: waydroid_helper/controller/app/mapping_profiles.py:284
+msgid "Could not load every control in this profile"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles.py:288
+#: waydroid_helper/controller/app/mapping_profiles.py:290
+#, python-format
+msgid "Custom profile (%d)"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:29
+msgid "Keyboard and mouse"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:29
+msgid "Gamepad"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:51
+#: waydroid_helper/controller/app/mapping_panel.py:66
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:82
+msgid "New profile"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:68
+#: waydroid_helper/controller/app/emulator_toolbar.py:303
+msgid "Manage profiles"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:84
+msgid "Opacity"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:120
+msgid "No gamepad profiles"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:122
+msgid "No keyboard and mouse profiles"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:145
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:221
+msgid "Rename"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_panel.py:176
+#: waydroid_helper/controller/xtmapper/ui/editor.py:34
+#, python-format
+msgid "Editing profile · %s"
+msgstr "Profil bearbeiten · %s"
+
+#: waydroid_helper/controller/app/mapping_panel.py:193
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:301
+msgid "Rename profile"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:25
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:28
+msgid "Profile name"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:57
+msgid "Mapping profiles"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:61
+#: waydroid_helper/controller/app/emulator_toolbar.py:262
+#: waydroid_helper/controller/app/emulator_tabs.py:64
+msgid "Android Home"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:67
+msgid "Connected gamepads"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:70
+msgid "Hint opacity"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:71
+msgid "Saved profiles"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:73
+msgid "Refresh"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:85
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:283
+msgid "Save current controls as…"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:91
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:374
+msgid "Import layout…"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:131
+msgid "Configure"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:138
+msgid "Gamepad bindings require libmanette 0.2"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:140
+msgid "No gamepad connected"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:175
+msgid "Could not update mapping profile"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:193
+msgid "No saved profiles"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:203
+msgid "In use"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:213
+msgid "Apply"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:220
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:312
+msgid "Profile notes"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:222
+msgid "Duplicate"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:223
+msgid "Unpin"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:223
+msgid "Pin"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:224
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:385
+msgid "Export layout…"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:226
+msgid "Open file location"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:232
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:341
+msgid "Delete"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:239
+msgid "Clear shortcut"
+msgstr "Tastenkürzel entfernen"
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:254
+msgid "Switch to this profile"
+msgstr "Zu diesem Profil wechseln"
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:312
+msgid "Notes"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:323
+msgid "Duplicate profile"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:323
+#, python-format
+msgid "%s (copy)"
+msgstr ""
+
+#: waydroid_helper/controller/app/mapping_profiles_dialog.py:338
+msgid "Delete mapping profile?"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:65
+msgid "Record or import input first"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:75
+msgid "Input recording stopped"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:83
+msgid "Recording Android input"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:104
+#: waydroid_helper/controller/app/input_recording.py:163
+msgid "No recorded input"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:122
+#: waydroid_helper/controller/app/emulator_toolbar.py:320
+msgid "Export recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:132
+msgid "Unknown recording format"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:138
+msgid "Invalid recording timestamp"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:152
+msgid "Recording loaded"
+msgstr ""
+
+#: waydroid_helper/controller/app/input_recording.py:154
+#: waydroid_helper/controller/app/emulator_toolbar.py:319
+msgid "Import recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:104
+msgid "More"
+msgstr "Mehr"
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:106
+#: waydroid_helper/controller/app/emulator_toolbar.py:268
+#: waydroid_helper/controller/shortcuts.py:27
+msgid "Fullscreen"
+msgstr "Vollbild"
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:112
+msgid "Android Back"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:117
+#: waydroid_helper/controller/app/emulator_toolbar.py:338
+#: waydroid_helper/controller/shortcuts.py:30
+msgid "Volume"
+msgstr "Lautstärke"
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:135
+msgid "Volume up"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:138
+msgid "Volume down"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:141
+msgid "Mute"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:145
+#: waydroid_helper/controller/app/emulator_toolbar.py:294
+msgid "Key mapping"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:147
+#: waydroid_helper/controller/app/emulator_toolbar.py:286
+#: waydroid_helper/controller/app/emulator_toolbar.py:468
+msgid "Edit XtMapper controls"
+msgstr "XtMapper-Belegung bearbeiten"
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:261
+msgid "Recent apps"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:273
+msgid "System window menu (Always on Top)"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:276
+#: waydroid_helper/controller/shortcuts.py:31
+msgid "Mini mode"
+msgstr "Minimodus"
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:280
+msgid "Rotate screen"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:283
+msgid "Restore window size"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:299
+#: waydroid_helper/controller/app/emulator_toolbar.py:408
+msgid "Set up desktop input method…"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:310
+msgid "Start or stop input recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:316
+msgid "Play or stop recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:321
+#: waydroid_helper/controller/widgets/components/recorded_action.py:57
+msgid "Input recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:334
+msgid "Start or stop screen recording"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:341
+msgid "Open computer shared folder"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:342
+msgid "Open Android shared folder"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:343
+msgid "Change shared folders"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:352
+msgid "More tools"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:363
+msgid "User guide"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:375
+msgid "Report an issue"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:378
+msgid "Help center"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:380
+#: waydroid_helper/controller/app/emulator_window.py:996
+msgid "Restart device"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:387
+msgid "Android navigation"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:407
+msgid "Turn off desktop input method"
+msgstr "Desktop-Eingabemethode ausschalten"
+
+#: waydroid_helper/controller/app/emulator_toolbar.py:461
+msgid "Open the title bar’s system menu to change window stacking."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_titlebar.py:126
+msgid "Remove from title bar"
+msgstr "Aus der Titelleiste entfernen"
+
+#: waydroid_helper/controller/app/emulator_titlebar.py:126
+msgid "Add to title bar"
+msgstr "Zur Titelleiste hinzufügen"
+
+#: waydroid_helper/controller/app/emulator_tabs.py:91
+msgid "Open applications"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tabs.py:185
+#, python-format
+msgid "Close %s"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tasks.py:35
+msgid "Application tabs disconnected. Reconnecting…"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_tasks.py:64
+msgid "Could not change the Android task."
+msgstr ""
+
+#: waydroid_helper/controller/app/host_ime.py:110
+#: waydroid_helper/controller/app/host_ime.py:115
+msgid "Android could not open the desktop input method."
+msgstr ""
+
+#: waydroid_helper/controller/app/host_ime.py:113
+msgid "Another emulator window is using the host input method."
+msgstr ""
+
+#: waydroid_helper/controller/app/host_ime.py:134
+msgid "The desktop input method disconnected."
+msgstr ""
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:62
+msgid "Setting up the desktop input method…"
+msgstr ""
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:72
+#: waydroid_helper/controller/app/emulator_window.py:690
+#: waydroid_helper/controller/app/emulator_window.py:980
+#: waydroid_helper/controller/xtmapper/controller.py:181
+msgid "Android input is not connected."
+msgstr "Die Verbindung zur Android-Eingabe fehlt."
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:86
+#: waydroid_helper/controller/app/desktop_ime_setup.py:101
+msgid "Could not save the input method setting."
+msgstr ""
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:89
+msgid "Desktop input method turned off."
+msgstr ""
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:106
+msgid "Desktop input method enabled."
+msgstr ""
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:109
+#: waydroid_helper/controller/xtmapper/controller.py:167
+#: waydroid_helper/controller/xtmapper/controller.py:218
+#: waydroid_helper/controller/xtmapper/controller.py:350
+msgid "Android did not respond."
+msgstr "Android hat nicht geantwortet."
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:110
+#, python-format
+msgid "Could not enable the desktop input method: %s"
+msgstr ""
+
+#: waydroid_helper/controller/app/desktop_ime_setup.py:125
+msgid "The active Android user changed. Set up the input method again."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:92
+#: waydroid_helper/controller/app/emulator_window.py:742
+msgid "Waydroid Emulator"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:345
+msgid ""
+"Opening the emulator will restart the current Waydroid session. Open Android"
+" apps will close."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:401
+msgid "Waydroid session ended."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:404
+msgid "Timed out waiting for Waydroid."
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:542
+msgid "Reconnect Android input"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:751
+msgid "Exit fullscreen"
+msgstr "Vollbild verlassen"
+
+#: waydroid_helper/controller/app/emulator_window.py:1000
+msgid "Later"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:1001
+msgid "Restart"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:1080
+msgid "Close Waydroid?"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_window.py:1084
+msgid "Do not ask again"
+msgstr ""
+
+#: waydroid_helper/controller/app/emulator_xtmapper.py:43
+msgid "The XtMapper extension is missing. Using Waydroid Helper."
+msgstr "Die Erweiterung XtMapper fehlt. Waydroid Helper wird verwendet."
+
+#: waydroid_helper/controller/app/emulator_xtmapper.py:60
+msgid "Could not save the key mapper setting."
+msgstr "Die Auswahl der Tastenbelegung konnte nicht gespeichert werden."
+
+#: waydroid_helper/controller/xtmapper/codec.py:39
+#: waydroid_helper/controller/xtmapper/codec.py:92
+#: waydroid_helper/controller/xtmapper/codec.py:216
+#: waydroid_helper/controller/xtmapper/codec.py:218
+#: waydroid_helper/controller/xtmapper/codec.py:224
+msgid "Invalid XtMapper coordinate."
+msgstr "Ungültige XtMapper-Koordinate."
+
+#: waydroid_helper/controller/xtmapper/codec.py:64
+#: waydroid_helper/controller/xtmapper/controller.py:247
+#: waydroid_helper/controller/xtmapper/controller.py:301
+msgid "Android screen size is unavailable."
+msgstr "Die Android-Bildschirmgröße ist nicht verfügbar."
+
+#: waydroid_helper/controller/xtmapper/codec.py:132
+#: waydroid_helper/controller/xtmapper/codec.py:181
+msgid "Unsupported XtMapper control."
+msgstr "Nicht unterstütztes XtMapper-Steuerelement."
+
+#: waydroid_helper/controller/xtmapper/codec.py:178
+#: waydroid_helper/controller/xtmapper/codec.py:299
+msgid "Remove duplicate XtMapper controls before saving."
+msgstr "Entfernen Sie vor dem Speichern doppelte XtMapper-Steuerelemente."
+
+#: waydroid_helper/controller/xtmapper/codec.py:196
+msgid "Invalid XtMapper shortcut."
+msgstr "Ungültiges XtMapper-Tastenkürzel."
+
+#: waydroid_helper/controller/xtmapper/codec.py:203
+#: waydroid_helper/controller/xtmapper/profile.py:102
+msgid "This control is already at XtMapper’s limit."
+msgstr "Die maximale Anzahl dieser Steuerelemente wurde erreicht."
+
+#: waydroid_helper/controller/xtmapper/codec.py:214
+#: waydroid_helper/controller/xtmapper/ui/editor.py:131
+msgid "XtMapper does not recognize this physical key."
+msgstr "XtMapper erkennt diese Taste nicht."
+
+#: waydroid_helper/controller/xtmapper/codec.py:222
+#: waydroid_helper/controller/xtmapper/codec.py:226
+#: waydroid_helper/controller/xtmapper/profile.py:66
+msgid "Invalid XtMapper settings."
+msgstr "Ungültige XtMapper-Einstellungen."
+
+#: waydroid_helper/controller/xtmapper/codec.py:230
+#: waydroid_helper/controller/xtmapper/controls.py:172
+msgid "Draw a path for the recording."
+msgstr "Zeichnen Sie einen Pfad für die Aufnahme."
+
+#: waydroid_helper/controller/xtmapper/codec.py:239
+msgid "This XtMapper profile needs physical Wayland keys."
+msgstr "Dieses XtMapper-Profil benötigt physische Wayland-Tasten."
+
+#: waydroid_helper/controller/xtmapper/codec.py:252
+msgid "Could not read the XtMapper layout. No keys were changed."
+msgstr ""
+"Das XtMapper-Layout konnte nicht gelesen werden. Die Belegung bleibt "
+"unverändert."
+
+#: waydroid_helper/controller/xtmapper/controller.py:243
+msgid "Open the Android app you want to map first."
+msgstr "Öffnen Sie zuerst die gewünschte Android-App."
+
+#: waydroid_helper/controller/xtmapper/controller.py:257
+#: waydroid_helper/controller/xtmapper/controller.py:259
+msgid "The foreground app changed. Open the editor again."
+msgstr ""
+"Die App im Vordergrund wurde gewechselt. Öffnen Sie den Editor erneut."
+
+#: waydroid_helper/controller/xtmapper/controller.py:265
+#, python-format
+msgid "Editing a copy of “%s”. Saving will bind the copy to this app."
+msgstr ""
+"Sie bearbeiten eine Kopie von „%s“. Beim Speichern wird die Kopie dieser App"
+" zugewiesen."
+
+#: waydroid_helper/controller/xtmapper/controller.py:327
+msgid "Saving and activating the XtMapper profile…"
+msgstr "XtMapper-Profil wird gespeichert und aktiviert …"
+
+#: waydroid_helper/controller/xtmapper/controller.py:342
+msgid "XtMapper did not restart. Choose “Open XtMapper” to try again."
+msgstr ""
+"XtMapper konnte nicht neu gestartet werden. Wählen Sie „XtMapper öffnen“, um"
+" es erneut zu versuchen."
+
+#: waydroid_helper/controller/xtmapper/controller.py:355
+msgid "Profile saved. Reopen XtMapper to start mapping."
+msgstr ""
+"Profil gespeichert. Öffnen Sie XtMapper erneut, um die Belegung zu "
+"aktivieren."
+
+#: waydroid_helper/controller/xtmapper/controller.py:357
+#, python-format
+msgid "XtMapper controls saved for %s."
+msgstr "XtMapper-Belegung für %s gespeichert."
+
+#: waydroid_helper/controller/xtmapper/controller.py:359
+#, python-format
+msgid "Saved. Activate “%s” in XtMapper."
+msgstr "Gespeichert. Aktivieren Sie „%s“ in XtMapper."
+
+#: waydroid_helper/controller/xtmapper/controls.py:27
+msgid "Invalid XtMapper control."
+msgstr "Ungültiges XtMapper-Steuerelement."
+
+#: waydroid_helper/controller/xtmapper/controls.py:41
+#, python-format
+msgid "Bind a key to “%s” before saving."
+msgstr "Weisen Sie „%s“ vor dem Speichern eine Taste zu."
+
+#: waydroid_helper/controller/xtmapper/controls.py:43
+#, python-format
+msgid "Assign distinct keys to each position in “%s”."
+msgstr "Weisen Sie jeder Position in „%s“ eine eigene Taste zu."
+
+#: waydroid_helper/controller/xtmapper/controls.py:61
+msgid "Tap"
+msgstr "Tippen"
+
+#: waydroid_helper/controller/xtmapper/controls.py:77
+msgid "D-pad"
+msgstr "Steuerkreuz"
+
+#: waydroid_helper/controller/xtmapper/controls.py:85
+msgid "Mouse walk"
+msgstr "Mauslauf"
+
+#: waydroid_helper/controller/xtmapper/controls.py:91
+msgid "Right click"
+msgstr "Rechtsklick"
+
+#: waydroid_helper/controller/xtmapper/controls.py:108
+msgid "Two-way swipe"
+msgstr "Doppelwisch"
+
+#: waydroid_helper/controller/xtmapper/controls.py:113
+msgid "Shift key"
+msgstr "Punktwechsel"
+
+#: waydroid_helper/controller/xtmapper/controls.py:126
+msgid "Camera"
+msgstr "Kamera"
+
+#: waydroid_helper/controller/xtmapper/controls.py:136
+msgid "Mouse aim"
+msgstr "Mausziel"
+
+#: waydroid_helper/controller/xtmapper/controls.py:164
+msgid "Record macro"
+msgstr "Makro aufnehmen"
+
+#: waydroid_helper/controller/xtmapper/repository.py:49
+msgid "Update the XtMapper extension and restart Waydroid to edit controls."
+msgstr ""
+"Aktualisieren Sie die XtMapper-Erweiterung und starten Sie Cocoon neu, um "
+"die Tasten zu bearbeiten."
+
+#: waydroid_helper/controller/xtmapper/repository.py:55
+msgid ""
+"The XtMapper profile changed. Cancel and reopen the editor before saving."
+msgstr ""
+"Das XtMapper-Profil wurde geändert. Brechen Sie die Bearbeitung ab und "
+"öffnen Sie den Editor erneut."
+
+#: waydroid_helper/controller/xtmapper/repository.py:121
+msgid "This profile is too large. Shorten the recorded gestures."
+msgstr "Das Profil ist zu groß. Kürzen Sie die aufgezeichneten Gesten."
+
+#: waydroid_helper/controller/xtmapper/repository.py:149
+msgid "Could not contact the XtMapper profile service. Restart Waydroid."
+msgstr ""
+"Der XtMapper-Profildienst ist nicht erreichbar. Starten Sie Cocoon neu."
+
+#: waydroid_helper/controller/xtmapper/repository.py:154
+msgid "XtMapper could not read or validate this profile."
+msgstr "XtMapper konnte das Profil nicht lesen oder prüfen."
+
+#: waydroid_helper/controller/xtmapper/service.py:37
+msgid "Restart Waydroid to load the XtMapper extension."
+msgstr "Starten Sie Cocoon neu, um die Erweiterung XtMapper zu laden."
+
+#: waydroid_helper/controller/xtmapper/service.py:39
+msgid "Another installation of XtMapper is overriding the extension."
+msgstr ""
+"Eine andere Installation von XtMapper hat Vorrang vor der Erweiterung."
+
+#: waydroid_helper/controller/xtmapper/service.py:87
+msgid ""
+"XtMapper did not start. Restart Waydroid after installing the extension."
+msgstr ""
+"XtMapper konnte nicht gestartet werden. Starten Sie Cocoon nach der "
+"Installation der Erweiterung neu."
+
+#: waydroid_helper/controller/xtmapper/service.py:136
+msgid "XtMapper is still running. Helper mappings remain off."
+msgstr ""
+"XtMapper läuft noch. Die Tastenbelegung von Helper bleibt deaktiviert."
+
+#: waydroid_helper/controller/xtmapper/ui/editor.py:87
+msgid "Drag to record a gesture. Release to finish."
+msgstr "Zum Aufzeichnen ziehen und zum Beenden loslassen."
+
+#: waydroid_helper/controller/xtmapper/ui/editor.py:89
+#: waydroid_helper/controller/widgets/base/placed_path.py:14
+msgid "Drag on the Android screen to record a swipe"
+msgstr "Auf dem Android-Bildschirm ziehen, um eine Wischgeste aufzuzeichnen"
+
+#: waydroid_helper/controller/xtmapper/ui/editor.py:119
+msgid "Press a physical key to bind it. Esc cancels."
+msgstr "Drücken Sie die zuzuweisende Taste. Esc bricht ab."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:143
+msgid "Up to three D-pads per profile."
+msgstr "Bis zu drei Steuerkreuze pro Profil."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:147
+msgid "Left click"
+msgstr "Linksklick"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:149
+msgid "Place Mouse aim first, then move its left-click target."
+msgstr ""
+"Platzieren Sie zuerst das Mausziel und verschieben Sie dann das "
+"Linksklickziel."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:156
+msgid "Bind"
+msgstr "Belegen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:158
+msgid "Disable shortcut"
+msgstr "Tastenkürzel deaktivieren"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:202
+#: waydroid_helper/controller/widgets/components/gestures.py:64
+msgid "Up"
+msgstr "Oben"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:202
+#: waydroid_helper/controller/widgets/components/gestures.py:65
+msgid "Down"
+msgstr "Unten"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:202
+#: waydroid_helper/controller/widgets/components/gestures.py:66
+msgid "Left"
+msgstr "Links"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:202
+#: waydroid_helper/controller/widgets/components/gestures.py:67
+msgid "Right"
+msgstr "Rechts"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:205
+msgid "First point"
+msgstr "Erster Punkt"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:206
+msgid "Second point"
+msgstr "Zweiter Punkt"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:209
+msgid "Transition (ms)"
+msgstr "Übergang (ms)"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:213
+msgid ""
+"Use −1 for the XtMapper default. Hold one key and press the other to slide "
+"without lifting."
+msgstr ""
+"−1 verwendet die Vorgabe von XtMapper. Halten Sie eine Taste und drücken Sie"
+" die andere, um ohne Abheben zu wechseln."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:219
+msgid ""
+"Each key swipes from the centre to its endpoint. Drag the centre to move "
+"both."
+msgstr ""
+"Jede Taste wischt von der Mitte zu ihrem Endpunkt. Ziehen Sie die Mitte, um "
+"beide zu verschieben."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:224
+msgid "Trigger"
+msgstr "Auslöser"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:229
+msgid "Radius (%)"
+msgstr "Radius (%)"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:232
+msgid "Middle button"
+msgstr "Mittlere Taste"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:234
+msgid "Right button"
+msgstr "Rechte Taste"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:237
+msgid "Horizontal sensitivity"
+msgstr "Horizontale Empfindlichkeit"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:245
+msgid "Vertical sensitivity"
+msgstr "Vertikale Empfindlichkeit"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:253
+msgid "Toggle camera"
+msgstr "Kamera umschalten"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:255
+msgid "Limit aim area"
+msgstr "Zielbereich begrenzen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:257
+msgid "Nonlinear horizontal sensitivity"
+msgstr "Nichtlineare horizontale Empfindlichkeit"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:263
+msgid ""
+"Drag the handles to resize the aim area. Drag the mouse icon to move the "
+"firing point."
+msgstr ""
+"Ziehen Sie an den Griffen, um den Zielbereich anzupassen. Verschieben Sie "
+"das Maussymbol, um den Feuerpunkt festzulegen."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:267
+#, python-format
+msgid "Recorded gesture · %d ms"
+msgstr "Aufgezeichnete Geste · %d ms"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:269
+msgid "Mouse walk takes priority over other right-button actions."
+msgstr ""
+"Die Mausbewegungssteuerung hat Vorrang vor anderen Aktionen der rechten "
+"Maustaste."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:277
+msgid "XtMapper settings"
+msgstr "XtMapper-Einstellungen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:278
+msgid "These settings apply to all XtMapper profiles."
+msgstr "Diese Einstellungen gelten für alle XtMapper-Profile."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:280
+msgid "Show controls in Android"
+msgstr "Tasten in Android anzeigen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:285
+msgid "Opacity (%)"
+msgstr "Deckkraft (%)"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:294
+msgid "Toggle mouse aim"
+msgstr "Zielen umschalten"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:299
+msgid "Right-click to aim"
+msgstr "Mit Rechtsklick zielen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:304
+msgid "Ctrl + wheel to zoom"
+msgstr "Strg + Mausrad zum Zoomen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:309
+msgid "Ctrl + drag to zoom"
+msgstr "Strg + Ziehen zum Zoomen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:314
+msgid "Swipe delay (ms)"
+msgstr "Wischverzögerung (ms)"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:321
+msgid "Shift duration (ms)"
+msgstr "Wechseldauer (ms)"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:329
+msgid "Profile shortcuts use the modifier keys configured in XtMapper."
+msgstr ""
+"Die Profilkürzel verwenden die in XtMapper festgelegten Modifikatortasten."
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:331
+msgid "Pause or resume"
+msgstr "Pausieren oder fortsetzen"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:332
+msgid "Android editor"
+msgstr "Android-Editor"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:333
+msgid "Switch profile"
+msgstr "Profil wechseln"
+
+#: waydroid_helper/controller/xtmapper/ui/settings.py:334
+msgid "Alternate aim key"
+msgstr "Alternative Zieltaste"
+
+#: waydroid_helper/controller/bindings.py:57
+#: waydroid_helper/controller/bindings.py:60
+#: waydroid_helper/controller/bindings.py:62
+#: waydroid_helper/controller/bindings.py:65
+#: waydroid_helper/controller/bindings.py:90
+#: waydroid_helper/controller/bindings.py:120
+#: waydroid_helper/controller/bindings.py:126
+#: waydroid_helper/controller/bindings.py:128
+#: waydroid_helper/controller/bindings.py:133
+#: waydroid_helper/controller/bindings.py:137
+#: waydroid_helper/controller/bindings.py:139
+#: waydroid_helper/controller/bindings.py:143
+msgid "Invalid mapping layout"
+msgstr "Ungültige Tastenbelegung"
+
+#: waydroid_helper/controller/bindings.py:69
+msgid "This control does not support that binding"
+msgstr "Dieses Steuerelement unterstützt diese Belegung nicht"
+
+#: waydroid_helper/controller/bindings.py:77
+msgid "Unknown control in layout"
+msgstr "Unbekanntes Steuerelement in der Belegung"
+
+#: waydroid_helper/controller/bindings.py:178
+#, python-format
+msgid "%s is bound more than once"
+msgstr "%s ist mehrfach belegt"
+
+#: waydroid_helper/controller/bindings.py:186
+#, python-format
+msgid "%s cannot be both a standalone key and a prefix"
+msgstr ""
+"%s kann nicht zugleich eine eigene Aktion auslösen und eine "
+"Tastenkombination einleiten"
+
+#: waydroid_helper/controller/shortcuts.py:25
+msgid "Show control hints"
+msgstr "Tastenhinweise anzeigen"
+
+#: waydroid_helper/controller/shortcuts.py:28
+msgid "Previous profile"
+msgstr "Vorheriges Profil"
+
+#: waydroid_helper/controller/shortcuts.py:29
+msgid "Next profile"
+msgstr "Nächstes Profil"
+
+#: waydroid_helper/controller/shortcuts.py:45
+#, python-format
+msgid "Switch to %s"
+msgstr "Zu %s wechseln"
+
+#: waydroid_helper/controller/shortcuts.py:98
+#, python-format
+msgid "%(keys)s is already used by “%(action)s”"
+msgstr "%(keys)s wird bereits für „%(action)s“ verwendet"
+
+#: waydroid_helper/controller/ui/menus.py:108
+msgid "No widgets found"
+msgstr ""
+
+#: waydroid_helper/controller/ui/menus.py:118
+msgid "Requires a controller with analog triggers"
+msgstr ""
+
+#: waydroid_helper/controller/ui/menus.py:130
+msgid "Clear all"
+msgstr ""
+
+#: waydroid_helper/controller/ui/menus.py:131
+msgid "Save layout"
+msgstr ""
+
+#: waydroid_helper/controller/ui/menus.py:132
+msgid "Load layout"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/base_widget.py:154
+msgid "Show control hint"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/base_widget.py:157
+msgid "Hint label"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/base_widget.py:234
+#, python-format
+msgid "Hold %s, then press %s. Only Helper receives the first key."
+msgstr ""
+"%s gedrückt halten und dann %s drücken. Nur Helper empfängt die erste Taste."
+
+#: waydroid_helper/controller/widgets/base/base_widget.py:238
+msgid "Legacy combination. Record it again to set the key order."
+msgstr ""
+"Ältere Tastenkombination. Erneut eingeben, um die Reihenfolge festzulegen."
+
+#: waydroid_helper/controller/widgets/components/aim.py:141
+msgid "Hold to look around"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:37
+msgid ""
+"Place the left stick over the game's movement wheel and resize it to fit"
+msgstr ""
+"Den linken Stick auf den Bewegungsstick im Spiel legen und die Größe "
+"anpassen"
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:40
+msgid ""
+"Place on a movement wheel or camera area and choose the physical stick."
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:51
+msgid "Stick"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:60
+msgid "Action"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:63
+msgid "Movement wheel"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:63
+#: waydroid_helper/controller/widgets/components/directional_pad.py:97
+msgid "Camera pan"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:67
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:25
+msgid "Dead zone (%)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:70
+#: waydroid_helper/controller/widgets/components/directional_pad.py:113
+msgid "Camera speed (%)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:73
+msgid "Resume panning at the edge"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/analog_stick.py:304
+msgid "Place the right stick where you swipe to turn the camera"
+msgstr "Den rechten Stick dort platzieren, wo Wischen die Kamera dreht"
+
+#: waydroid_helper/controller/widgets/components/gestures.py:18
+msgid "Swipe path"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:20
+msgid ""
+"Drag on the Android screen to record a path. Press the bound key to replay "
+"it."
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:31
+msgid "Hold at start (ms)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:34
+msgid "Use a straight line"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:56
+msgid "Scroll gesture"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:58
+msgid "Bind a key or wheel notch to scroll within the selected area"
+msgstr ""
+"Eine Taste oder eine Mausradrichtung zum Scrollen im gewählten Bereich "
+"zuweisen"
+
+#: waydroid_helper/controller/widgets/components/gestures.py:71
+msgid "Swipe direction"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:88
+msgid "Pinch zoom"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gestures.py:90
+msgid ""
+"Scroll the wheel in either direction to pinch in or out around this point"
+msgstr ""
+"Das Mausrad in die eine oder andere Richtung drehen, um an dieser Stelle mit"
+" zwei Fingern zu zoomen"
+
+#: waydroid_helper/controller/widgets/components/gestures.py:95
+msgid "Pinch inward"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:19
+msgid "Trigger slider"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:20
+msgid ""
+"Squeeze or release a trigger to drag in either direction along the drawn "
+"path."
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:21
+msgid "Draw the slider path, then squeeze the trigger to bind it"
+msgstr ""
+"Den Pfad für den Regler zeichnen, dann den gewünschten Trigger betätigen"
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:70
+msgid "Dual-stage trigger"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:71
+msgid ""
+"Hold the first point on a soft pull and add the second point on a full pull."
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:72
+msgid ""
+"Drag from the soft-pull target to the full-pull target, then squeeze the "
+"trigger"
+msgstr ""
+"Vom Ziel für leichtes Drücken zum Ziel für vollständiges Drücken ziehen, "
+"dann den Trigger betätigen"
+
+#: waydroid_helper/controller/widgets/components/trigger_gestures.py:76
+msgid "Trigger thresholds"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/placed_path.py:16
+msgid "Press the key or button that should replay this swipe"
+msgstr "Die Taste drücken, mit der die Wischgeste wiederholt werden soll"
+
+#: waydroid_helper/controller/widgets/base/placed_path.py:22
+msgid "Draw the swipe path"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/trigger_path.py:13
+msgid "Squeeze the trigger you want to bind to this path"
+msgstr "Den Trigger betätigen, der diesen Pfad steuern soll"
+
+#: waydroid_helper/controller/widgets/base/trigger_thresholds.py:20
+msgid "Soft pull (%)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/trigger_thresholds.py:20
+msgid "Full pull (%)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/recorded_action.py:31
+#, python-format
+msgid "Use latest recording (%d events attached)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/recorded_action.py:48
+msgid "Recorded action"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/recorded_action.py:50
+msgid "Bind a recording made or imported from the Input recording menu"
+msgstr ""
+"Eine Aufnahme aus dem Menü für Eingabeaufzeichnungen erstellen oder "
+"importieren und hier zuweisen"
+
+#: waydroid_helper/controller/widgets/base/paired_gesture.py:23
+msgid "Gesture distance"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/base/timed_gesture.py:27
+msgid "Gesture duration (ms)"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/repeated_click.py:99
+msgid "Vary rate with trigger travel"
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/repeated_click.py:100
+msgid ""
+"A soft pull starts at two taps per second. A full pull uses the configured "
+"rate."
+msgstr ""
+
+#: waydroid_helper/controller/widgets/components/gamepad_skill_casting.py:18
+msgid ""
+"Hold the bound button, aim with the right stick, and release the button to "
+"cast"
+msgstr ""
+"Die zugewiesene Taste halten, mit dem rechten Stick zielen und zum Auslösen "
+"loslassen"
+
+#: data/ui/GeneralPage.ui:70
+msgid "Start"
+msgstr "Starten"
+
+#: data/ui/GeneralPage.ui:77
+msgid "Stop"
+msgstr "Stoppen"
+
+#: data/ui/GeneralPage.ui:84
+msgid "Show full ui"
+msgstr "Komplette Oberfläche anzeigen"
+
+#: data/ui/GeneralPage.ui:91
+msgid "Restart(Update configs)"
+msgstr "Neustart (Konfiguration aktualisieren)"
+
+#: data/ui/GeneralPage.ui:108
+msgid "Install Cocoon"
+msgstr "Cocoon installieren"
+
+#: data/ui/PropsPage.ui:9
+msgid "Cocoon Properties"
+msgstr "Cocoon-Eigenschaften"
+
+#: data/ui/PropsPage.ui:10
+msgid ""
+"Effective only while Waydroid session is running. Some settings require "
+"restarting the Waydroid session to apply"
+msgstr ""
+"Nur aktiv während die Cocoon-Sitzung läuft. Einige Einstellungen benötigen "
+"einen Neustart der Cocoon-Instanz um aktiv zu werden"
+
+#: data/ui/PropsPage.ui:17
+msgid "Enable window integration with the desktop"
+msgstr "Aktiviere Fensterintegration mit der Benutzeroberfläche"
+
+#: data/ui/PropsPage.ui:34
+msgid ""
+"Workaround for showing the cursor inmulti_windows mode on some compositors"
+msgstr ""
+"Workaround um den Mauszeiger (inmulti_windows Modus) bei manchen Compositors"
+" anzuzeigen"
+
+#: data/ui/PropsPage.ui:51
+msgid ""
+"Swaps the color space from RGBA to BGRA (only works with our patched mutter "
+"so far)"
+msgstr ""
+"Wechselt den Farbraum von RGBA zu BGRA (funktioniert nur mit gepatchten "
+"mutter)"
+
+#: data/ui/PropsPage.ui:68
+msgid ""
+"Let the Waydroid container sleep (after the display timeout) when no apps "
+"are active"
+msgstr ""
+"Lässt den Cocoon-Container schlafen (nach der Bildschirmabschaltung) wenn "
+"keine Anwendungen aktiv sind"
+
+#: data/ui/PropsPage.ui:82
+msgid "USB devices in Android"
+msgstr "USB-Geräte in Android"
+
+#: data/ui/PropsPage.ui:85
+msgid "Allow android direct access to hotplugged devices"
+msgstr "Erlaube Android direkten Zugriff auf Geräte"
+
+#: data/ui/PropsPage.ui:99
+msgid "Mouse as touch screen"
+msgstr "Maus als Touchscreen"
+
+#: data/ui/PropsPage.ui:101
+msgid ""
+"Interpret mouse inputs as touch inputs. Enter the package names separated by"
+" \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+"Interpretiere Mauseingaben als Toucheingaben. Paketnamen separat mit \",\" "
+"eingeben. Verwende Platzhalter \"*\" um alle Applikationen auszuwählen."
+
+#: data/ui/PropsPage.ui:107 data/ui/PropsPage.ui:127
+msgid "Package names"
+msgstr "Paketnamen"
+
+#: data/ui/PropsPage.ui:117
+msgid "Pretend to be on Wi-Fi"
+msgstr "WLAN-Verbindung vortäuschen"
+
+#: data/ui/PropsPage.ui:119
+msgid ""
+"Make the Apps appear as if connected to WiFi. Enter the package names "
+"separated by \",\". Use the wildcard \"*\" to match all Apps"
+msgstr ""
+"Lässt Anwendungen als im Drahtlosnetzwerk erscheinen.  Paketnamen separat "
+"mit \",\" eingeben. Verwende Platzhalter \"*\" um alle Applikationen "
+"auszuwählen."
+
+#: data/ui/PropsPage.ui:137
+msgid "Adjust height padding"
+msgstr "Abstand Höhe einstellen"
+
+#: data/ui/PropsPage.ui:146 data/ui/PropsPage.ui:165 data/ui/PropsPage.ui:184
+#: data/ui/PropsPage.ui:203
+msgid "empty or 0-9999"
+msgstr ""
+
+#: data/ui/PropsPage.ui:156
+msgid "Adjust width padding"
+msgstr "Abstand Breite einstellen"
+
+#: data/ui/PropsPage.ui:173
+msgid "Android screen width"
+msgstr "Breite des Android-Bildschirms"
+
+#: data/ui/PropsPage.ui:175
+msgid "In pixels, 1920 when empty. Cocoon scales the screen to the window"
+msgstr ""
+"In Pixeln, leer bedeutet 1920. Cocoon passt den Bildschirm an das Fenster an"
+
+#: data/ui/PropsPage.ui:192
+msgid "Android screen height"
+msgstr "Höhe des Android-Bildschirms"
+
+#: data/ui/PropsPage.ui:194
+msgid "In pixels, 1080 when empty. Cocoon scales the screen to the window"
+msgstr ""
+"In Pixeln, leer bedeutet 1080. Cocoon passt den Bildschirm an das Fenster an"
+
+#: data/ui/PropsPage.ui:213
+msgid "Privileged Cocoon Options"
+msgstr "Privilegierte Cocoon-Optionen"
+
+#: data/ui/PropsPage.ui:219
+msgid "hide navbar"
+msgstr "Navigationsleiste ausblenden"
+
+#: data/ui/PropsPage.ui:233
+msgid "Device to imitate"
+msgstr "Nachzuahmendes Gerät"
+
+#: data/ui/PropsPage.ui:236
+msgid "spoof device"
+msgstr ""
+
+#: data/ui/PropsPage.ui:243
+msgid "Cocoon Configuration"
+msgstr "Cocoon-Konfiguration"
+
+#: data/ui/PropsPage.ui:244
+msgid ""
+"Configuration options for Waydroid itself. Changes require restarting "
+"Waydroid to take effect"
+msgstr ""
+
+#: data/ui/PropsPage.ui:250
+msgid "Enable overlay mounting"
+msgstr ""
+
+#: data/ui/PropsPage.ui:264
+msgid "Connect ADB automatically"
+msgstr "ADB automatisch verbinden"
+
+#: data/ui/PropsPage.ui:266
+msgid "When Android starts, this computer's adb connects to it"
+msgstr "Beim Start von Android verbindet sich adb dieses Computers damit"
+
+#: data/ui/PropsPage.ui:282
+msgid "Path to Waydroid images"
+msgstr ""
+
+#: data/ui/PropsPage.ui:296
+msgid "Detect"
+msgstr ""
+
+#: data/ui/PropsPage.ui:298
+msgid "Auto-detect images_path"
+msgstr ""
+
+#: data/ui/PropsPage.ui:307
+msgid "Android rendering GPU"
+msgstr ""
+
+#: data/ui/PropsPage.ui:320 data/ui/PropsPage.ui:327 data/ui/PropsPage.ui:334
+msgid "Reset"
+msgstr "Reset"
+
+#: data/ui/help-overlay.ui:11
+msgctxt "shortcut window"
+msgid "General"
+msgstr "Allgemein"
+
+#: data/ui/help-overlay.ui:14
+msgctxt "shortcut window"
+msgid "Show Shortcuts"
+msgstr "Tastenkürzel zeigen"
+
+#: data/ui/help-overlay.ui:20
+msgctxt "shortcut window"
+msgid "Quit"
+msgstr "Beenden"
+
+#~ msgid "Initialize"
+#~ msgstr "Initalisieren"
+
+#~ msgid "Android"
+#~ msgstr "Android"
+
+#~ msgid "Device"
+#~ msgstr "Gerät"
+
+#~ msgid "Advanced"
+#~ msgstr "Erweitert"
+
+#~ msgid "Used for user to override desired resolution"
+#~ msgstr "Verwenden um verlangte Auflösungen zu überschreiben"
+
+#~ msgid "_Preferences"
+#~ msgstr "_Einstellungen"
+
+#~ msgid "_About waydroid-helper"
+#~ msgstr "_Über waydroid-helper"
+
+#~ msgid "Available Versions"
+#~ msgstr "Verfügbare Versionen"
+
+# " waydroid_helper/available_version_page.py:204
+#~ msgid "Installation Complete"
+#~ msgstr "Installation fertiggestellt"
+
+# " waydroid_helper/available_version_page.py:205
+#, python-brace-format
+#~ msgid "{0} has been successfully installed."
+#~ msgstr "{0} wurde erfolgreich installiert."
+
+# " waydroid_helper/available_version_page.py:217
+#~ msgid "Uninstallation Complete"
+#~ msgstr "Deinstallieren fertiggestellt"
+
+# " waydroid_helper/available_version_page.py:218
+#, python-brace-format
+#~ msgid "{0} has been successfully uninstalled."
+#~ msgstr "{0} wurde erfolgreich deinstalliert."
+
+#~ msgid "Extension Installation"
+#~ msgstr "Installieren von Erweiterungen"
+
+#~ msgid "Do you want to install"
+#~ msgstr "Soll installiert werden:"
+
+#~ msgid "Extension Conflict"
+#~ msgstr "Konflikt bei Erweiterungen"
+
+#~ msgid "Do you want to uninstall the conflicting extensions"
+#~ msgstr "Sollen die in Konflikt stehenden Erweiterungen deinstalliert werden:"
+
+#~ msgid "Uninstall Confirmation"
+#~ msgstr "Bestätigung zum Deinstallieren"
+
+#~ msgid "Do you want to uninstall"
+#~ msgstr "Soll deinstalliert werden:"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Activate Aim to fire with the left or right mouse button. Choose the button "
+#~ "in Fire settings."
+#~ msgstr ""
+#~ "Aktiviere den Zielmodus, um mit der linken oder rechten Maustaste zu feuern."
+#~ " Wähle die Taste in den Feuereinstellungen."
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Enable Drag Shot"
+#~ msgstr "Ziehen beim Feuern aktivieren"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Let Fire own pointer lock while firing, so mouse movement drags the fire "
+#~ "touch point."
+#~ msgstr ""
+#~ "Fire übernimmt beim Feuern die Zeigersperre, sodass Mausbewegungen den "
+#~ "Feuer-Berührungspunkt ziehen."
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Horizontal Sensitivity"
+#~ msgstr "Horizontale Empfindlichkeit"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Adjusts horizontal drag-shot movement"
+#~ msgstr "Passt die horizontale Bewegung beim Ziehen und Feuern an"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Vertical Sensitivity"
+#~ msgstr "Vertikale Empfindlichkeit"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Adjusts vertical drag-shot movement"
+#~ msgstr "Passt die vertikale Bewegung beim Ziehen und Feuern an"
+
+#~ msgid "Show"
+#~ msgstr "Zeigen"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Place this over the game's cancel target and bind a key or button to cancel "
+#~ "a cast"
+#~ msgstr ""
+#~ "Auf das Abbruchziel im Spiel legen und eine Taste zum Abbrechen der "
+#~ "Fähigkeit zuweisen"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Place this in the camera area and bind a key to activate mouse aiming"
+#~ msgstr ""
+#~ "Im Bereich für die Kamerasteuerung platzieren und eine Taste zum Zielen mit "
+#~ "der Maus zuweisen"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Place the pad over the movement wheel, then click a direction to change its "
+#~ "key"
+#~ msgstr ""
+#~ "Das Steuerkreuz auf den Bewegungsstick legen und auf eine Richtung klicken, "
+#~ "um ihre Taste zu ändern"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Place this over the fire button, activate Aim, then click to fire"
+#~ msgstr ""
+#~ "Auf die Feuertaste im Spiel legen, die Zielfunktion aktivieren und zum "
+#~ "Schießen klicken"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Open the control settings to enter macro commands, then bind a key or button"
+#~ " to run them"
+#~ msgstr ""
+#~ "In den Einstellungen des Steuerelements Makrobefehle eingeben und eine Taste"
+#~ " zum Ausführen zuweisen"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Bind a key or button in the center, then use the arrows to adjust the repeat"
+#~ " count or rate"
+#~ msgstr ""
+#~ "In der Mitte eine Taste zuweisen und mit den Pfeilen Anzahl oder Tempo der "
+#~ "Wiederholungen einstellen"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Place this over the movement wheel, then right-click to walk toward the "
+#~ "pointer"
+#~ msgstr ""
+#~ "Auf den Bewegungsstick legen und mit einem Rechtsklick in Richtung "
+#~ "Mauszeiger laufen"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Click the center and press the key or button that should tap here"
+#~ msgstr "Auf die Mitte klicken und die Taste drücken, die hier tippen soll"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Place this over the skill button, bind a key and aim with the mouse"
+#~ msgstr ""
+#~ "Auf die Fähigkeitstaste im Spiel legen, eine Taste zuweisen und mit der Maus"
+#~ " zielen"
+
+#~ msgid "This action needs the Waydroid Helper CLI on the host."
+#~ msgstr ""
+#~ "Diese Aktion benötigt das Kommandozeilenwerkzeug von Waydroid Helper auf dem"
+#~ " Host."
+
+#~ msgid ""
+#~ "Install waydroid-helper-host.tar.gz from this Flatpak, then try again. You "
+#~ "can copy the commands to run in a host terminal. If your distribution "
+#~ "manages Waydroid Helper, use its package manager."
+#~ msgstr ""
+#~ "Installieren Sie waydroid-helper-host.tar.gz aus diesem Flatpak und "
+#~ "versuchen Sie es erneut. Sie können die Befehle kopieren und in einem "
+#~ "Terminal auf dem Host ausführen. Wenn Ihre Distribution Waydroid Helper "
+#~ "verwaltet, verwenden Sie deren Paketverwaltung."
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Reset delay (ms)"
+#~ msgstr "Rücksetzverzögerung (ms)"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Wait time between lifting and re-pressing the virtual finger at the "
+#~ "boundary. Try 24 ms if camera movement stalls on reset."
+#~ msgstr ""
+#~ "Wartezeit zwischen dem Abheben und erneuten Aufsetzen des virtuellen Fingers"
+#~ " am Rand. Bei Kamera-Aussetzern beim Zurücksetzen 24 ms ausprobieren."
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Release finger when idle"
+#~ msgstr "Finger bei Inaktivität abheben"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Automatically lift the virtual camera finger after the mouse stays still, "
+#~ "returning it to the start point for the next move."
+#~ msgstr ""
+#~ "Hebt den virtuellen Kamerafinger automatisch ab, wenn die Maus stillsteht, "
+#~ "und setzt ihn bei der nächsten Bewegung am Startpunkt neu auf."
+
+#~ msgctxt "Controller Widgets"
+#~ msgid "Idle release delay (ms)"
+#~ msgstr "Verzögerung bis zum Abheben (ms)"
+
+#~ msgctxt "Controller Widgets"
+#~ msgid ""
+#~ "Time to wait without mouse movement before lifting the virtual camera "
+#~ "finger."
+#~ msgstr ""
+#~ "Wartezeit ohne Mausbewegung, bevor der virtuelle Kamerafinger abgehoben "
+#~ "wird."
+
+#~ msgctxt "Mouse wheel keycap"
+#~ msgid "Wheel"
+#~ msgstr "Rad"
+
+#~ msgctxt "Mouse button keycap"
+#~ msgid "LMB"
+#~ msgstr "LMT"
+
+#~ msgctxt "Mouse button keycap"
+#~ msgid "RMB"
+#~ msgstr "RMT"
+
+#~ msgctxt "Mouse button keycap"
+#~ msgid "MMB"
+#~ msgstr "MMT"
+
+#~ msgctxt "Mouse button keycap"
+#~ msgid "Back"
+#~ msgstr "Zurück"
+
+#~ msgctxt "Mouse button keycap"
+#~ msgid "Fwd"
+#~ msgstr "Vor"

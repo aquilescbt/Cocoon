@@ -1,0 +1,473 @@
+# pyright: reportCallIssue=false
+# pyright: reportUnknownVariableType=false
+# pyright: reportAny=false
+# pyright: reportUnknownMemberType=false
+# pyright: reportUnknownArgumentType=false
+
+from gettext import gettext as _
+import multiprocessing
+import asyncio
+
+from waydroid_helper.build_features import EMBEDDED_WINDOW
+from waydroid_helper.util.state_waiter import wait_for_state
+
+from gi.repository import Adw, Gio, GLib, Gtk
+
+from waydroid_helper.controller.app.window import create_keymapper
+from .infobar import InfoBar
+from .shared_folder import SharedFoldersWidget
+from waydroid_helper.util import Task, connect_weakly, logger
+from waydroid_helper.util.host import APP_ID
+from waydroid_helper.util.subprocess_manager import SubprocessManager, launch_helper
+from waydroid_helper.waydroid import Waydroid, WaydroidState
+from waydroid_helper.compat_widget import MessageDialog, NavigationPage, Spinner, StackToolbar
+from .props_page import PropsPage
+from waydroid_helper.extensions.ui import ExtensionsPage
+from .scripts_page import ScriptsPage
+from waydroid_helper.cage_command import build_cage_command
+from waydroid_helper.config.models import RootConfig
+
+
+class InstanceDetailPage(NavigationPage):
+    __gtype_name__: str = "InstanceDetailPage"
+
+    def __init__(
+        self, waydroid: Waydroid, navigation_view, config: RootConfig, **kwargs
+    ):
+        super().__init__(title=_("Instance Details"), **kwargs)
+
+        self.waydroid = waydroid
+        self._navigation_view = navigation_view
+        self.config = config
+
+        # Use lazy loading for page instances
+        self._props_page = None
+        self._extensions_page = None
+        self._scripts_page = None
+        self._pages_created = False
+
+        # Create main content first - this is lightweight
+        self._create_simple_content()
+
+        # 页面显示后开始预加载其他页面
+        self.connect("notify::root", self._on_page_added_to_window)
+
+        self.keymapper_proc = None
+        self._update_key_mapping_buttons()
+
+    def _ensure_pages_created(self):
+        """延迟创建页面实例，只在需要时创建"""
+        if self._pages_created:
+            return
+        self._extensions_page = ExtensionsPage(self.waydroid, navigation_view=self._navigation_view)
+        manager = self._extensions_page.extension_manager
+        connect_weakly(manager, "notify::refreshing", self._sync_refresh_button)
+        self._sync_refresh_button(manager)
+        self._props_page = PropsPage(self.waydroid, extensions=self._extensions_page)
+        self._scripts_page = ScriptsPage()
+        self._pages_created = True
+        # Keep stack entries stable so a tab selected during lazy loading
+        # remains visible when its placeholder is replaced.
+        self._tabs["settings"].set_child(self._props_page)
+        self._tabs["extensions"].set_child(self._extensions_page)
+        self._tabs["scripts"].set_child(self._scripts_page)
+
+    def open_extension(self, extension_id):
+        self._ensure_pages_created()
+        self.view_stack.set_visible_child_name("extensions")
+        self._extensions_page.open_detail_page(extension_id)
+
+    def _on_page_added_to_window(self, widget, param):
+        if self.get_root() and not self._pages_created:
+            GLib.timeout_add(200, self._start_preload)
+
+    def _start_preload(self):
+        if not self._pages_created:
+            self._ensure_pages_created()
+        return False
+
+    def _create_simple_content(self):
+        toolbar = StackToolbar(_("Instance Details"))
+        self.view_stack = toolbar.stack
+        toolbar.add_page(self._create_details_tab(), "details", _("Details"), "info-symbolic")
+        self._tabs = {}
+        for name, title, icon, loading in (
+            ("settings", _("System"), "system-symbolic", _("Loading Settings...")),
+            ("extensions", _("Extensions"), "addon-symbolic", _("Loading Extensions...")),
+            ("scripts", _("Scripts"), "utilities-terminal-symbolic", _("Loading Scripts...")),
+        ):
+            placeholder = Gtk.Box(
+                orientation=Gtk.Orientation.VERTICAL, spacing=12,
+                valign=Gtk.Align.CENTER, halign=Gtk.Align.CENTER,
+            )
+            placeholder.append(Spinner())
+            placeholder.append(Gtk.Label(label=loading))
+            tab = Adw.Bin(child=placeholder)
+            self._tabs[name] = tab
+            toolbar.add_page(tab, name, title, icon)
+
+        self.refresh_btn_stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+        self.refresh_btn_stack.add_named(Gtk.Image(icon_name="view-refresh-symbolic"), "icon")
+        self.refresh_btn_stack.add_named(Spinner(), "spin")
+        self.refresh_button = Gtk.Button(child=self.refresh_btn_stack, visible=False)
+        self.refresh_button.set_tooltip_text(_("Click to refresh extension list"))
+        self.refresh_button.add_css_class("image-button")
+        self.refresh_button.connect("clicked", self._on_refresh_button_clicked)
+        toolbar.header.pack_start(self.refresh_button)
+        self.view_stack.connect("notify::visible-child", self._on_page_changed)
+        self.set_child(toolbar)
+
+    def _on_page_changed(self, stack, pspec):
+        name = stack.get_visible_child_name()
+        if name in self._tabs:
+            self._ensure_pages_created()
+        self.refresh_button.set_visible(name == "extensions")
+
+    def _on_refresh_button_clicked(self, button):
+        self.refresh_extensions()
+
+    def refresh_extensions(self):
+        if self._extensions_page is not None:
+            Task.create_task(self._extensions_page.refresh())
+
+    def _sync_refresh_button(self, manager, *_args):
+        self.refresh_button.set_sensitive(not manager.refreshing)
+        self.refresh_btn_stack.set_visible_child_name("spin" if manager.refreshing else "icon")
+
+    def _create_details_tab(self):
+        box = Gtk.Box.new(orientation=Gtk.Orientation.VERTICAL, spacing=0)
+
+        # Create preferences page
+        prefs_page = Adw.PreferencesPage.new()
+
+        shared_folders_widget = SharedFoldersWidget()
+        prefs_page.add(shared_folders_widget)
+
+        self._action_button_size_group = Gtk.SizeGroup(mode=Gtk.SizeGroupMode.BOTH)
+        key_mapping_group = self._create_key_mapping_group()
+        prefs_page.add(key_mapping_group)
+
+        google_play_group = self._create_google_play_group()
+        prefs_page.add(google_play_group)
+
+        self.infobar: InfoBar = InfoBar(
+            label=_("Restart the systemd user service immediately"),
+            ok_callback=lambda *_: shared_folders_widget.restart_service(),
+        )
+        shared_folders_widget.connect(
+            "updated", lambda _: self.infobar.set_reveal_child(True)
+        )
+
+        box.append(prefs_page)
+        box.append(self.infobar)
+        return box
+
+    def _create_action_button(self, label: str) -> Gtk.Button:
+        button = Gtk.Button(label=label, valign=Gtk.Align.CENTER)
+        button.set_size_request(160, 40)
+        self._action_button_size_group.add_widget(button)
+        return button
+
+    def _create_key_mapping_group(self):
+        group = Adw.PreferencesGroup.new()
+        group.set_title(_("Key Mapper"))
+
+        key_mapping_row = Adw.ActionRow.new()
+        key_mapping_row.set_title(_("Key Mapping Window (Legacy)"))
+        key_mapping_row.set_subtitle(
+            _("Manage key mapping overlay window for game control")
+        )
+
+        button_box = Gtk.Box.new(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+
+        self.key_mapping_settings_button = Gtk.Button.new()
+        self.key_mapping_settings_button.add_css_class("flat")
+        self.key_mapping_settings_button.set_size_request(40, 40)
+        self.key_mapping_settings_button.connect(
+            "clicked", self.on_key_mapping_settings_clicked
+        )
+
+        settings_icon = Gtk.Image.new_from_icon_name("applications-system-symbolic")
+        self.key_mapping_settings_button.set_child(settings_icon)
+        self.key_mapping_settings_button.set_tooltip_text(_("Key Mapping Settings"))
+
+        self.key_mapping_toggle_button = self._create_action_button(_("Open"))
+        self.key_mapping_toggle_button.set_sensitive(False)
+        self.key_mapping_toggle_button.add_css_class("suggested-action")
+        self.key_mapping_toggle_button.connect(
+            "clicked", self.on_key_mapping_toggle_clicked
+        )
+
+        button_box.append(self.key_mapping_settings_button)
+        button_box.append(self.key_mapping_toggle_button)
+
+        key_mapping_row.add_suffix(button_box)
+        group.add(key_mapping_row)
+
+        # Without Casilda the legacy row is the only entry. Hide its group
+        # as well so the details page never shows an empty section heading.
+        Gio.Settings.new(APP_ID).bind(
+            "show-legacy-key-mapping-window",
+            key_mapping_row if EMBEDDED_WINDOW else group,
+            "visible",
+            Gio.SettingsBindFlags.GET,
+        )
+        if not EMBEDDED_WINDOW:
+            return group
+
+        embedded_row = Adw.ActionRow(
+            title=_("Key Mapping Window"),
+            subtitle=_("Use Android and its key mappings together in a Casilda window."),
+        )
+        open_embedded = self._create_action_button(_("Open"))
+        open_embedded.add_css_class("suggested-action")
+        open_embedded.connect(
+            "clicked", lambda button: Task.create_task(self._open_embedded_window(button))
+        )
+        embedded_row.add_suffix(open_embedded)
+        embedded_row.set_activatable_widget(open_embedded)
+        group.add(embedded_row)
+
+        return group
+
+    def _update_key_mapping_buttons(self):
+        """Update key mapping button status"""
+        try:
+            if self.keymapper_proc and self.keymapper_proc.is_alive():
+                self.key_mapping_toggle_button.set_label(_("Close"))
+                self.key_mapping_toggle_button.remove_css_class("suggested-action")
+                self.key_mapping_toggle_button.add_css_class("destructive-action")
+                self.key_mapping_toggle_button.set_sensitive(True)
+            else:
+                self.key_mapping_toggle_button.set_label(_("Open"))
+                self.key_mapping_toggle_button.remove_css_class("destructive-action")
+                self.key_mapping_toggle_button.add_css_class("suggested-action")
+                self.key_mapping_toggle_button.set_sensitive(True)
+        except Exception as e:
+            logger.error(f"Update key mapping button status failed: {e}")
+            self.key_mapping_toggle_button.set_label(_("Open"))
+            self.key_mapping_toggle_button.remove_css_class("destructive-action")
+            self.key_mapping_toggle_button.add_css_class("suggested-action")
+            self.key_mapping_toggle_button.set_sensitive(True)
+
+    def on_key_mapping_toggle_clicked(self, button: Gtk.Button):
+        """Toggle key mapping window"""
+        try:
+            if self.keymapper_proc and self.keymapper_proc.is_alive():
+                logger.debug("Close key mapping window")
+                # 显示关闭确认对话框
+                Task.create_task(self._show_close_key_mapping_dialog(button))
+            else:
+                logger.debug("Open key mapping window")
+
+                Task.create_task(self._open_key_mapping_window(button))
+
+        except Exception as e:
+            logger.error(f"Toggle key mapping window failed: {e}")
+            self.keymapper_proc = None
+            self._update_key_mapping_buttons()
+
+    async def _show_close_key_mapping_dialog(self, button: Gtk.Button) -> None:
+        """显示关闭按键映射器确认对话框"""
+        dialog = MessageDialog(
+            heading=_("Close Key Mapping Window"),
+            body=_("Choose how to close the key mapping window"),
+            parent=self.get_root(),
+        )
+
+        dialog.add_response(Gtk.ResponseType.CANCEL, _("Cancel"))
+        dialog.add_response(Gtk.ResponseType.OK, _("Close Key Mapping Only"))
+        dialog.add_response(Gtk.ResponseType.YES, _("Close and Stop Session"))
+        dialog.set_response_appearance(Gtk.ResponseType.YES, "destructive-action")
+        dialog.set_default_response(Gtk.ResponseType.OK)
+
+        response = await dialog.wait_response()
+        if response not in (Gtk.ResponseType.OK, Gtk.ResponseType.YES):
+            return
+        self.keymapper_proc.terminate()
+        logger.debug("Key mapping window close request sent")
+        if response == Gtk.ResponseType.YES:
+            try:
+                await self.waydroid.stop_session()
+                logger.debug("Waydroid session stopped")
+            except Exception as e:
+                logger.error(f"Failed to stop Waydroid session: {e}")
+
+    async def _open_embedded_window(self, button: Gtk.Button):
+        button.set_sensitive(False)
+        try:
+            # The emulator owns a separate Gtk.Application. Launch the same
+            # installation so a second activation presents its existing window
+            # and closing the management UI leaves its session running.
+            process = await launch_helper("--emulator")
+            logger.info("Launched embedded window (pid %s)", process.pid)
+            button.set_sensitive(True)
+            if await process.wait():
+                raise RuntimeError(_("Emulator process exited with status %s.") % process.returncode)
+        except Exception as error:
+            logger.exception("Could not open the embedded window: %s", error)
+            dialog = MessageDialog(
+                heading=_("Could not open the emulator"), body=str(error), parent=self.get_root()
+            )
+            dialog.add_response(Gtk.ResponseType.OK, _("OK"))
+            dialog.present()
+        finally:
+            button.set_sensitive(True)
+
+    async def _show_cage_session_warning(self) -> bool:
+        """显示 cage 会话警告对话框"""
+        dialog = MessageDialog(
+            heading=_("Session Will Be Stopped"),
+            body=_(
+                "Cage is enabled and Waydroid session is running. Opening the key mapping window will stop the current session.\n\nDo you want to continue?"
+            ),
+            parent=self.get_root(),
+        )
+
+        dialog.add_response(Gtk.ResponseType.CANCEL, _("Cancel"))
+        dialog.add_response(Gtk.ResponseType.OK, _("Continue"))
+        dialog.set_response_appearance(Gtk.ResponseType.OK, "destructive-action")
+        dialog.set_default_response(Gtk.ResponseType.CANCEL)
+
+        return await dialog.wait_response() == Gtk.ResponseType.OK
+
+    async def _open_key_mapping_window(self, button: Gtk.Button):
+        """打开按键映射窗口"""
+        button.set_sensitive(False)
+        try:
+            cage_command = None
+            # 检查 cage 是否启用且 waydroid 已启动完成
+            if self.config.cage.get_property("enabled"):
+                cage_command = build_cage_command(self.config.cage)
+                logger.debug(
+                    f"Starting Cage for key mapping: {cage_command.command_line}"
+                )
+
+                if (
+                    self.waydroid.persist_props.get_property("boot_completed")
+                    or self.waydroid.state == WaydroidState.RUNNING
+                ):
+                    # 显示确认对话框
+                    if not await self._show_cage_session_warning():
+                        return
+                    if not await self.waydroid.stop_session():
+                        raise RuntimeError(_("Could not stop Waydroid"))
+                    if not await wait_for_state(self.waydroid, WaydroidState.STOPPED):
+                        raise RuntimeError(_("Timed out waiting for the Waydroid session"))
+                    await asyncio.sleep(1)
+
+                sm = SubprocessManager()
+                handle = await sm.start(
+                    cage_command.argv,
+                    flag=True,
+                    shell=False,
+                )
+                try:
+                    await handle.verify_started(timeout=1.0)
+                except Exception as e:
+                    raise RuntimeError(
+                        _("Cage exited unexpectly.\n\n{0}").format(str(e))
+                    ) from e
+
+                if not await self.waydroid.wait_for_boot(timeout=60):
+                    raise RuntimeError(_("Android did not finish booting"))
+
+            root = self.get_root()
+            if not isinstance(root, Gtk.Window):
+                return
+
+            display_name = cage_command.display_name if cage_command else self.get_display().get_name()
+            self.keymapper_proc = multiprocessing.get_context("spawn").Process(
+                target=create_keymapper, args=(display_name,), name=f"KeyMapper-{display_name}"
+            )
+            self.keymapper_proc.start()
+
+            async def watch_process(process):
+                await asyncio.to_thread(process.join)
+                self._on_key_mapping_window_closed()
+
+            Task.create_task(watch_process(self.keymapper_proc))
+            self._update_key_mapping_buttons()
+            logger.debug("Key mapping window opened")
+
+            root.minimize()
+            logger.debug("Main window minimized")
+        except Exception as e:
+            logger.error(f"Failed to open key mapping window: {e}")
+            self.keymapper_proc = None
+            self._update_key_mapping_buttons()
+            error_dialog = MessageDialog(
+                heading=_("Error"),
+                body=_("Failed to open key mapping window:\n\n{0}").format(str(e)),
+                parent=self.get_root(),
+            )
+            error_dialog.add_response(Gtk.ResponseType.OK, _("OK"))
+            error_dialog.set_default_response(Gtk.ResponseType.OK)
+            error_dialog.present()
+        finally:
+            button.set_sensitive(True)
+
+    def on_key_mapping_settings_clicked(self, button: Gtk.Button):
+        """Open key mapping preferences dialog"""
+        try:
+            from .key_mapping_preference_dialog import (
+                KeyMappingPreferenceDialog,
+            )
+
+            parent_window = self.get_root()
+
+            dialog = KeyMappingPreferenceDialog(
+                title=_("Key Mapping Preferences"),
+                parent=parent_window,
+                config=self.config,
+            )
+
+            dialog.present()
+
+        except Exception as e:
+            logger.error(f"Failed to open key mapping preferences dialog: {e}")
+
+            error_dialog = MessageDialog(
+                heading=_("Error"),
+                body=_("Failed to open key mapping preferences dialog:\n\n{0}").format(
+                    str(e)
+                ),
+                parent=self.get_root(),
+            )
+            error_dialog.add_response(Gtk.ResponseType.OK, _("OK"))
+            error_dialog.set_default_response(Gtk.ResponseType.OK)
+            error_dialog.present()
+
+    def _on_key_mapping_window_closed(self):
+        """Callback when key mapping window is closed"""
+        logger.debug("Key mapping window closed")
+        self.keymapper_proc = None
+        self._update_key_mapping_buttons()
+
+    def _create_google_play_group(self):
+        group = Adw.PreferencesGroup.new()
+        group.set_title(_("Google Play Services"))
+
+        gsf_id_row = Adw.ActionRow.new()
+        gsf_id_row.set_title(_("GSF ID Retriever"))
+        gsf_id_row.set_subtitle(
+            _("Retrieve Google Services Framework ID for Google Play registration")
+        )
+
+        self.gsf_id_button = self._create_action_button(_("Retrieve GSF ID"))
+        self.gsf_id_button.add_css_class("suggested-action")
+        self.gsf_id_button.connect("clicked", self._on_gsf_id_button_clicked)
+
+        gsf_id_row.add_suffix(self.gsf_id_button)
+        group.add(gsf_id_row)
+
+        return group
+
+    def _on_gsf_id_button_clicked(self, button):
+        """Handle GSF ID Retriever button click"""
+        from .gsf_retriever import GSFIDRetrieverDialog
+
+        parent_window = self.get_root()
+        if parent_window:
+            retriever = GSFIDRetrieverDialog(parent_window, self.waydroid)
+            retriever.present()

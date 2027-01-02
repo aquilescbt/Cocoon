@@ -1,0 +1,281 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/cocoon.c:348
+msgid "Cocoon Has Stopped"
+msgstr "Cocoon si è fermato"
+
+#: src/cocoon.c:349
+msgid "The Cocoon session ended. The log is in ~/.cache/cocoon."
+msgstr ""
+"La sessione di Cocoon è terminata. Il registro si trova in ~/.cache/cocoon."
+
+#: src/cocoon.c:377
+msgid "Preparing Cocoon…"
+msgstr "Preparazione di Cocoon…"
+
+#: src/cocoon.c:385
+msgid "Cocoon Did Not Start"
+msgstr "Cocoon non è partito"
+
+#: src/cocoon.c:386
+msgid ""
+"The Cocoon session did not start within two minutes. The log is in "
+"~/.cache/cocoon/session.log."
+msgstr ""
+"La sessione di Cocoon non è partita entro due minuti. Il registro si trova "
+"in ~/.cache/cocoon/session.log."
+
+#: src/cocoon.c:411 src/cocoon.c:687 src/cocoon.c:1540
+msgid "Starting Cocoon…"
+msgstr "Avvio di Cocoon…"
+
+#: src/cocoon.c:411
+msgid "This can take a while the first time."
+msgstr "La prima volta può richiedere un po' di tempo."
+
+#: src/cocoon.c:418
+msgid "Could Not Start Cocoon"
+msgstr "Impossibile avviare Cocoon"
+
+#: src/cocoon.c:488
+msgid "Welcome to Cocoon"
+msgstr "Benvenuto in Cocoon"
+
+#: src/cocoon.c:490
+msgid "You can try again. The log is in ~/.cache/cocoon/install.log."
+msgstr "Puoi riprovare. Il registro si trova in ~/.cache/cocoon/install.log."
+
+#: src/cocoon.c:492
+msgid ""
+"Android TV from Waydroid was found. Cocoon moves it over, with your apps, so"
+" nothing is downloaded again."
+msgstr ""
+"È stato trovato Android TV di Waydroid. Cocoon lo trasferisce, con le tue "
+"app, senza scaricare di nuovo nulla."
+
+#: src/cocoon.c:494
+msgid ""
+"To get started, install Cocoon. The Android TV system is downloaded once, so"
+" this can take a few minutes."
+msgstr ""
+"Per iniziare, installa Cocoon. Il sistema Android TV viene scaricato una "
+"sola volta, quindi può richiedere alcuni minuti."
+
+#: src/cocoon.c:567
+msgid "The Installation Was Cancelled"
+msgstr "L'installazione è stata annullata"
+
+#: src/cocoon.c:569
+msgid "The Installation Did Not Finish"
+msgstr "L'installazione non è terminata"
+
+#: src/cocoon.c:585 src/cocoon.c:681
+msgid "Cocoon Is Not Installed Correctly"
+msgstr "Cocoon non è installato correttamente"
+
+#: src/cocoon.c:622
+msgid "Could Not Start the Installation"
+msgstr "Impossibile avviare l'installazione"
+
+#: src/cocoon.c:628
+msgid "Installing Cocoon…"
+msgstr "Installazione di Cocoon…"
+
+#: src/cocoon.c:629
+msgid "Type your password when the system asks for it."
+msgstr "Digita la tua password quando il sistema la chiede."
+
+#: src/cocoon.c:654
+msgid "Could Not Talk to the Cocoon Service"
+msgstr "Impossibile comunicare con il servizio di Cocoon"
+
+#: src/cocoon.c:655
+msgid "The “cocoonctl status” command failed. The log is in ~/.cache/cocoon."
+msgstr ""
+"Il comando «cocoonctl status» non è riuscito. Il registro si trova in "
+"~/.cache/cocoon."
+
+#: src/cocoon.c:663
+msgid "Closing the Session That Was Already Open…"
+msgstr "Chiusura della sessione già aperta…"
+
+#: src/cocoon.c:682
+msgid "The cocoonctl command is missing. Reinstall the cocoon package."
+msgstr "Manca il comando cocoonctl. Reinstalla il pacchetto cocoon."
+
+#: src/cocoon.c:802
+msgid "Restarting Cocoon…"
+msgstr "Riavvio di Cocoon…"
+
+#: src/cocoon.c:803
+msgid "Only the first time: the screen becomes 1920×1080."
+msgstr "Solo la prima volta: lo schermo passa a 1920×1080."
+
+#: src/cocoon.c:871
+msgid "Android is playing"
+msgstr "Android sta riproducendo"
+
+#: src/cocoon.c:916
+msgid "Opening Cocoon…"
+msgstr "Apertura di Cocoon…"
+
+#: src/cocoon.c:1031
+msgid "Shutting Down Cocoon…"
+msgstr "Spegnimento di Cocoon…"
+
+#: src/cocoon.c:1191
+msgid "Navigation"
+msgstr "Navigazione"
+
+#: src/cocoon.c:1192
+msgid "Go to the home screen"
+msgstr "Vai alla schermata iniziale"
+
+#: src/cocoon.c:1192
+msgid "Change it with persist.waydroid.home_key"
+msgstr "Si cambia in persist.waydroid.home_key"
+
+#: src/cocoon.c:1193
+msgid "Go back to the previous screen"
+msgstr "Torna alla schermata precedente"
+
+#: src/cocoon.c:1194
+msgid "Move between options"
+msgstr "Spostati tra le opzioni"
+
+#: src/cocoon.c:1195
+msgid "Choose the option"
+msgstr "Scegli l'opzione"
+
+#: src/cocoon.c:1197
+msgid "Window"
+msgstr "Finestra"
+
+#: src/cocoon.c:1198
+msgid "Fullscreen"
+msgstr "Schermo intero"
+
+#: src/cocoon.c:1199
+msgid "Open the settings"
+msgstr "Apri le impostazioni"
+
+#: src/cocoon.c:1201
+msgid "General"
+msgstr "Generale"
+
+#: src/cocoon.c:1202
+msgid "Quit"
+msgstr "Esci"
+
+#: src/cocoon.c:1203
+msgid "Shortcuts"
+msgstr "Scorciatoie"
+
+#. TRANSLATORS: your name, shown in About → Credits
+#: src/cocoon.c:1299
+msgid "translator-credits"
+msgstr "aquilescbt https://github.com/aquilescbt"
+
+#: src/cocoon.c:1300
+msgid "Design inspired by"
+msgstr "Design ispirato a"
+
+#: src/cocoon.c:1303
+msgid "Based on"
+msgstr "Basato su"
+
+#: src/cocoon.c:1312
+msgid "© Juan Pablo Ugarte, with changes for Cocoon"
+msgstr "© Juan Pablo Ugarte, con modifiche per Cocoon"
+
+#: src/cocoon.c:1314
+msgid "© the wlroots authors"
+msgstr "© gli autori di wlroots"
+
+#: src/cocoon.c:1315
+msgid "Android engine (Waydroid)"
+msgstr "Motore Android (Waydroid)"
+
+#: src/cocoon.c:1316 src/cocoon.c:1319
+msgid "© the Waydroid authors, with changes for Cocoon"
+msgstr "© gli autori di Waydroid, con modifiche per Cocoon"
+
+#: src/cocoon.c:1318
+msgid "Android display driver (Waydroid hwcomposer)"
+msgstr "Driver dello schermo di Android (hwcomposer di Waydroid)"
+
+#: src/cocoon.c:1321
+msgid "Settings (Waydroid Helper)"
+msgstr "Impostazioni (Waydroid Helper)"
+
+#. ☰: Keyboard Shortcuts, About Cocoon (settings in ⋮, fullscreen in the
+#. header bar)
+#: src/cocoon.c:1462
+msgid "_Keyboard Shortcuts"
+msgstr "_Scorciatoie da tastiera"
+
+#: src/cocoon.c:1466
+msgid "_About Cocoon"
+msgstr "_Informazioni su Cocoon"
+
+#: src/cocoon.c:1471
+msgid "Main Menu"
+msgstr "Menu principale"
+
+#: src/cocoon.c:1477
+msgid "Android Home (Alt+H)"
+msgstr "Home di Android (Alt+H)"
+
+#: src/cocoon.c:1479
+msgid "Settings (Ctrl+,)"
+msgstr "Impostazioni (Ctrl+,)"
+
+#: src/cocoon.c:1481
+msgid "Fullscreen (F11)"
+msgstr "Schermo intero (F11)"
+
+#: src/cocoon.c:1494
+msgid "_Start Again"
+msgstr "_Riavvia"
+
+#: src/cocoon.c:1509
+msgid "With Google Play"
+msgstr "Con Google Play"
+
+#: src/cocoon.c:1511
+msgid "To install apps such as MEO Go, Netflix or YouTube"
+msgstr "Per installare app come MEO Go, Netflix o YouTube"
+
+#: src/cocoon.c:1514
+msgid "_Install Cocoon"
+msgstr "_Installa Cocoon"
+
+#: src/cocoon.c:1666
+msgid "Open the Settings"
+msgstr "Apri le impostazioni"
+
+#: data/io.github.aquilescbt.Cocoon.desktop.in:3
+msgid "Cocoon"
+msgstr "Cocoon"
+
+#: data/io.github.aquilescbt.Cocoon.desktop.in:4
+msgid "Android TV"
+msgstr "Android TV"
+
+#: data/io.github.aquilescbt.Cocoon.desktop.in:5
+msgid "Android TV in a window"
+msgstr "Android TV in una finestra"
+
+#. Translators: search terms separated by semicolons; keep the English ones
+#. too
+#: data/io.github.aquilescbt.Cocoon.desktop.in:11
+msgid "Android;TV;Waydroid;Netflix;YouTube;"
+msgstr "Android;TV;Waydroid;Netflix;YouTube;televisione;"

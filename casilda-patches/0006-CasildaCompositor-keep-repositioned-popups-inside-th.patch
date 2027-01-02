@@ -1,0 +1,113 @@
+From 0276bd49b9394b84daf0df84107759a9896df478 Mon Sep 17 00:00:00 2001
+From: aquilescbt <aquilescbt@users.noreply.github.com>
+Date: Sat, 2 Jan 2027 12:21:20 +0000
+Subject: [PATCH 6/8] CasildaCompositor: keep repositioned popups inside the
+ compositor
+
+Popups were only constrained to the compositor area when they were
+created. GTK moves popups it shows again (tooltips, popovers) with
+xdg_popup.reposition, and those could end up partly outside, cut off
+at the edge. Constrain them on reposition too.
+---
+ src/casilda-compositor.c | 54 ++++++++++++++++++++++++++++------------
+ 1 file changed, 38 insertions(+), 16 deletions(-)
+
+diff --git a/src/casilda-compositor.c b/src/casilda-compositor.c
+index 2cecc9b..8124cc1 100644
+--- a/src/casilda-compositor.c
++++ b/src/casilda-compositor.c
+@@ -420,6 +420,7 @@ struct CasildaCompositorPopup
+ 
+   struct wl_listener    commit;
+   struct wl_listener    destroy;
++  struct wl_listener    reposition;
+ };
+ 
+ typedef struct
+@@ -3420,6 +3421,29 @@ get_popup_root_toplevel (CasildaCompositorPopup *popup)
+ /* Leave a margin so that popups are not right next to the compositor border */
+ #define POSITIONER_MARGIN 4
+ 
++/* Keep the popup inside the compositor (the client's positioner decides how:
++ * slide, flip or resize) */
++static void
++casilda_compositor_popup_unconstrain (CasildaCompositorPopup *popup)
++{
++  CasildaCompositorPrivate *priv = popup->priv;
++  CasildaCompositorToplevel *toplevel = get_popup_root_toplevel (popup);
++  struct wlr_box *geo = &toplevel->xdg_toplevel->base->geometry;
++  gint offset_x, offset_y;
++
++  casilda_compositor_get_scroll_offset (priv, &offset_x, &offset_y);
++
++  struct wlr_box box = {
++    .x = offset_x + ((toplevel->x - geo->x) * -1) + POSITIONER_MARGIN,
++    .y = offset_y + ((toplevel->y - geo->y) * -1) + POSITIONER_MARGIN,
++    .width = gtk_widget_get_width (priv->self) - POSITIONER_MARGIN * 2,
++    .height = gtk_widget_get_height (priv->self) - POSITIONER_MARGIN * 2,
++  };
++
++  /* Define popup position box in parent toplevel coordinates */
++  wlr_xdg_popup_unconstrain_from_box (popup->xdg_popup, &box);
++}
++
+ static void
+ xdg_popup_commit (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+ {
+@@ -3429,25 +3453,19 @@ xdg_popup_commit (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+   surface_commit (popup->priv, popup->xdg_popup->base->surface);
+ 
+   if (popup->xdg_popup->base->initial_commit)
+-    {
+-      CasildaCompositorToplevel *toplevel = get_popup_root_toplevel (popup);
+-      struct wlr_box *geo = &toplevel->xdg_toplevel->base->geometry;
+-      gint offset_x, offset_y;
+-
+-      casilda_compositor_get_scroll_offset (priv, &offset_x, &offset_y);
++    casilda_compositor_popup_unconstrain (popup);
+ 
+-      struct wlr_box box = {
+-        .x = offset_x + ((toplevel->x - geo->x) * -1) + POSITIONER_MARGIN,
+-        .y = offset_y + ((toplevel->y - geo->y) * -1) + POSITIONER_MARGIN,
+-        .width = gtk_widget_get_width (priv->self) - POSITIONER_MARGIN * 2,
+-        .height = gtk_widget_get_height (priv->self) - POSITIONER_MARGIN * 2,
+-      };
++  casilda_compositor_queue_draw (priv);
++}
+ 
+-      /* Define popup position box in parent toplevel coordinates */
+-      wlr_xdg_popup_unconstrain_from_box (popup->xdg_popup, &box);
+-    }
++/* A popup that is moved (xdg_popup.reposition, GTK does it for tooltips and
++ * popovers it shows again) has to be kept inside too, not only a new one */
++static void
++xdg_popup_reposition (struct wl_listener *listener, G_GNUC_UNUSED void *data)
++{
++  CasildaCompositorPopup *popup = wl_container_of (listener, popup, reposition);
+ 
+-  casilda_compositor_queue_draw (priv);
++  casilda_compositor_popup_unconstrain (popup);
+ }
+ 
+ static void
+@@ -3463,6 +3481,7 @@ xdg_popup_destroy (struct wl_listener *listener, G_GNUC_UNUSED void *data)
+ 
+   wl_list_remove (&popup->commit.link);
+   wl_list_remove (&popup->destroy.link);
++  wl_list_remove (&popup->reposition.link);
+ 
+   compositor_subsurfaces_fini (&popup->subsurfaces);
+ 
+@@ -3518,6 +3537,9 @@ server_new_xdg_popup (G_GNUC_UNUSED struct wl_listener *listener, void *data)
+   popup->destroy.notify = xdg_popup_destroy;
+   wl_signal_add (&xdg_popup->events.destroy, &popup->destroy);
+ 
++  popup->reposition.notify = xdg_popup_reposition;
++  wl_signal_add (&xdg_popup->events.reposition, &popup->reposition);
++
+   compositor_subsurfaces_init (&popup->subsurfaces, xdg_popup->base->surface);
+ 
+   surface_notify_scale (xdg_popup->base->surface, priv->scale);
+-- 
+2.43.0
+

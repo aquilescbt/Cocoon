@@ -1,0 +1,31 @@
+lineage_branch=lineage-23.0
+hardware_ref=ce61fbc895d183279c304c1d1c516a710d587c7f
+patch_file=patches/lineage-23.0/hardware_waydroid/waydroid-atv-cocoon-ce61fbc.patch
+arch=x86_64
+hardware/waydroid=ce61fbc895d183279c304c1d1c516a710d587c7f
+
+Libraries the .so needs (they must be in the vendor.img or system.img):
+ 0x0000000000000001 (NEEDED)             Shared library: [liblog.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libcutils.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhardware.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libhidlbase.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libsync.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libui.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdrm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libEGL.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libGLESv2.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.clipboard@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.display@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.display@1.1.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.display@1.2.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.task@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.window@1.0.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.window@1.1.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [vendor.waydroid.window@1.2.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc++.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libm.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libdl.so]
+
+1582158f9f3dc4828f1cd393c7d24be308a7d4b0f608f2748d602b4a70457157  out/target/product/waydroid_tv_x86_64/vendor/lib64/hw/hwcomposer.waydroid.so

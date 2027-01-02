@@ -1,0 +1,33 @@
+# Translations written for the C version of Cocoon Settings.
+# They fill what the old Waydroid Helper catalogue lacks, or replace it.
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon-settings\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Script"
+msgstr "Script"
+
+msgid "Author"
+msgstr "Autor"
+
+msgid "Entry File"
+msgstr "Ficheiro de entrada"
+
+msgid "Script Directory"
+msgstr "Pasta do script"
+
+msgid "Command"
+msgstr "Comando"
+
+msgid "Start Android to see the graphics settings it is using."
+msgstr "Liga o Android para veres as definições gráficas que está a usar."
+
+msgid "device"
+msgstr "Dispositivo"
+
+msgid "spoof device"
+msgstr "Simular outro dispositivo"

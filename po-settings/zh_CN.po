@@ -1,0 +1,1033 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: cocoon-settings\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-02 13:31+0000\n"
+"PO-Revision-Date: 2024-02-25 15:37+0800\n"
+"Last-Translator: Takanashi Rikka<ayasa0520@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/settings/cs-scripts.c:315
+msgid "Author"
+msgstr "作者"
+
+#: src/settings/cs-details.c:379
+msgid ""
+"Authorize once to migrate {count} existing shared folder(s) to the system "
+"mount service."
+msgstr "授权一次，将 {count} 个现有共享文件夹迁移到系统挂载服务。"
+
+#: src/settings/cs-window.c:722
+msgid "Cocoon Settings"
+msgstr "Cocoon 设置"
+
+#: src/settings/cs-scripts.c:319
+msgid "Command"
+msgstr "命令"
+
+#: src/settings/cs-scripts.c:200
+msgid "Confirm Close"
+msgstr "确认关闭"
+
+#: src/settings/cs-ext-manager.c:3038
+msgid "Could not refresh the extension catalog."
+msgstr "无法刷新扩展目录。"
+
+#: src/settings/cs-scripts.c:316
+msgid "Entry File"
+msgstr "入口文件"
+
+#: src/settings/cs-details.c:538
+msgid "Failed to add shared folder"
+msgstr "添加共享文件夹失败"
+
+#: src/settings/cs-details.c:628
+msgid "Failed to migrate legacy shared folders"
+msgstr "迁移旧共享文件夹失败"
+
+#: src/settings/cs-details.c:573
+msgid "Failed to remove shared folder {target}"
+msgstr "移除共享文件夹 {target} 失败"
+
+#: src/settings/cs-details.c:381
+msgid "Legacy shared folders found"
+msgstr "发现旧的共享文件夹"
+
+#: src/settings/cs-details.c:377
+msgid "Migrate"
+msgstr "迁移"
+
+#: src/settings/cs-details.c:140
+msgid "Mount service update required"
+msgstr "需要更新挂载服务"
+
+#: src/settings/cs-ext-catalog.c:211
+msgid ""
+"Requires Waydroid Helper {0} or later (Cocoon Settings is based on it). You "
+"have {1}. Update Cocoon to continue."
+msgstr "需要 Waydroid Helper {0} 或更高版本（Cocoon 设置基于它）。当前版本为 {1}。请更新 Cocoon 以继续。"
+
+#: src/settings/cs-scripts.c:313
+msgid "Script"
+msgstr "脚本"
+
+#: src/settings/cs-scripts.c:198
+msgid ""
+"Script '{script_name}' is still running.\n"
+"Force closing will terminate the running script.\n"
+"\n"
+"Are you sure you want to close?"
+msgstr ""
+"脚本“{script_name}”仍在运行。\n"
+"强制关闭将终止正在运行的脚本。\n"
+"\n"
+"确定要关闭吗？"
+
+#: src/settings/cs-scripts.c:317
+msgid "Script Directory"
+msgstr "脚本目录"
+
+#: src/settings/cs-system.c:832
+msgid "Start Android to see the graphics settings it is using."
+msgstr "启动 Android 以查看其正在使用的图形设置。"
+
+#: src/settings/cs-ext-manager.c:2912
+msgid "The installation plan changed. Select the release again."
+msgstr "安装计划已更改。请重新选择版本。"
+
+#: src/settings/cs-details.c:141
+msgid ""
+"The running waydroid-mount.service is outdated. Restart it with 'sudo "
+"systemctl restart waydroid-mount.service' and try again."
+msgstr ""
+"正在运行的 waydroid-mount.service 已过时。请使用“sudo systemctl restart waydroid-"
+"mount.service”重启后重试。"
+
+#: src/settings/cs-system.c:1065
+msgid "device"
+msgstr "设备"
+
+#: src/settings/cs-ext-manager.c:1220
+msgid "{0} failed with exit code {1}"
+msgstr "{0} 失败，退出代码 {1}"
+
+#: src/settings/cs-window.c:732
+msgid "Home"
+msgstr "主页"
+
+#: src/settings/cs-window.c:78
+msgid "Connected"
+msgstr "已连接"
+
+#: src/settings/cs-window.c:79
+msgid "Cocoon session is running"
+msgstr "Cocoon session 正在运行"
+
+#: src/settings/cs-window.c:87
+msgid "Stopped"
+msgstr "已停止"
+
+#: src/settings/cs-window.c:88
+msgid "Cocoon session is stopped"
+msgstr "Cocoon session 已停止"
+
+#: src/settings/cs-window.c:96
+msgid "Uninitialized"
+msgstr "未初始化"
+
+#: src/settings/cs-ext-manager.c:3294
+msgid "Cocoon is not initialized"
+msgstr "Cocoon 尚未初始化"
+
+#: src/settings/cs-window.c:105
+msgid "Loading"
+msgstr "加载中"
+
+#: src/settings/cs-gsf.c:337
+msgid "Close"
+msgstr "关闭"
+
+#: src/settings/cs-window.c:416
+msgid "Instance Details"
+msgstr "实例详情"
+
+#: src/settings/cs-window.c:281
+msgid "Details"
+msgstr "详情"
+
+#: src/settings/cs-window.c:418
+msgid "System"
+msgstr "系统"
+
+#: src/settings/cs-window.c:418
+msgid "Loading Settings..."
+msgstr "设置加载中……"
+
+#: src/settings/cs-window.c:419
+msgid "Extensions"
+msgstr "扩展"
+
+#: src/settings/cs-ext-detail.c:159
+msgid "Loading Extensions..."
+msgstr "扩展加载中……"
+
+#: src/settings/cs-window.c:420
+msgid "Scripts"
+msgstr "脚本"
+
+#: src/settings/cs-window.c:420
+msgid "Loading Scripts..."
+msgstr "加载脚本中……"
+
+#: src/settings/cs-window.c:451
+msgid "Click to refresh extension list"
+msgstr "点击刷新扩展列表"
+
+#: src/settings/cs-details.c:983
+msgid "Restart the systemd user service immediately"
+msgstr "立即重启 systemd 用户级服务"
+
+#: src/settings/cs-details.c:747
+msgid "Cancel"
+msgstr "取消"
+
+#: src/settings/cs-scripts.c:202
+msgid "OK"
+msgstr "确认"
+
+#: src/settings/cs-ext-manager.c:1110
+msgid "Could not stop Cocoon"
+msgstr "无法停止 Cocoon 会话"
+
+#: src/settings/cs-ext-manager.c:1099
+msgid "Timed out waiting for the Cocoon session"
+msgstr "等待 Cocoon 会话超时"
+
+#: src/settings/cs-ext-manager.c:1152
+msgid "Android did not finish booting"
+msgstr "Android 未能完成启动"
+
+#: src/settings/cs-details.c:147
+msgid "Error"
+msgstr "错误"
+
+#: src/settings/cs-details.c:993
+msgid "Google Play Services"
+msgstr "Google Play 服务"
+
+#: src/settings/cs-details.c:994
+msgid "GSF ID Retriever"
+msgstr "GSF ID 获取器"
+
+#: src/settings/cs-details.c:996
+msgid "Retrieve Google Services Framework ID for Google Play registration"
+msgstr "获取 Google 服务框架 ID 以用于 Google Play 注册"
+
+#: src/settings/cs-details.c:988
+msgid "Retrieve GSF ID"
+msgstr "获取 GSF ID"
+
+#: src/settings/cs-system.c:339
+msgid "Default"
+msgstr "默认"
+
+#: src/settings/cs-system.c:1109
+msgid "Restart the session to apply the changes"
+msgstr "重启 session 使修改生效"
+
+#: src/settings/cs-system.c:1111
+msgid "Save and restart the container"
+msgstr "保存并重启 container"
+
+#: src/settings/cs-system.c:833
+msgid "Graphics details"
+msgstr "图形详情"
+
+#: src/settings/cs-system.c:693
+msgid "GPU unavailable"
+msgstr "显卡不可用"
+
+#: src/settings/cs-system.c:694
+msgid "Select a native GPU to uninstall the graphics extension."
+msgstr "选择原生显卡可卸载当前图形扩展。"
+
+#: src/settings/cs-system.c:697
+msgid "Selecting a GPU with an extension opens the installation dialog."
+msgstr "选择带有扩展的显卡时会打开安装对话框。"
+
+#: src/settings/cs-system.c:699
+msgid "Choose which GPU should be used by Cocoon"
+msgstr "选择 Cocoon 应使用的 GPU"
+
+#: src/settings/cs-system.c:748
+msgid "Cocoon will switch to {0}. Open Android apps will close."
+msgstr "Cocoon 将切换至“{0}”，运行中的 Android 应用会关闭。"
+
+#: src/settings/cs-system.c:816
+msgid "Vendor build: {0}"
+msgstr "Vendor 构建版本：{0}"
+
+#: src/settings/cs-system.c:817
+msgid "Unknown"
+msgstr "未知"
+
+#: src/settings/cs-system.c:823
+msgid "Render node"
+msgstr "渲染节点"
+
+#: src/settings/cs-system.c:214
+msgid "Privileged properties in ERROR state, attempting recovery..."
+msgstr "特权属性处于错误状态，正在尝试恢复……"
+
+#: src/settings/cs-system.c:217
+msgid "Cocoon properties in ERROR state, attempting recovery..."
+msgstr "Cocoon 属性处于错误状态，正在尝试恢复……"
+
+#: src/settings/cs-system.c:1070
+msgid "Android TV setup assistant"
+msgstr "Android TV 设置向导"
+
+#: src/settings/cs-system.c:1072
+msgid "Turn it off to skip the remote pairing and the first setup"
+msgstr "关闭后可跳过遥控器配对和初始设置"
+
+#: src/settings/cs-details.c:938
+msgid "Shared Folders"
+msgstr "共享文件夹"
+
+#: src/settings/cs-details.c:157
+msgid ""
+"Use the button below to add your first shared folder. For file sharing to "
+"work, you need to have <a href='https://bindfs.org/'>bindfs</a> installed."
+msgstr ""
+"点击下方按钮添加首个共享文件夹。需要安装 <a href='https://bindfs.org/'>bindfs</a> 才能共享文件夹。"
+
+#: src/settings/cs-gsf.c:294
+msgid ""
+"Obtain your Google Services Framework (GSF) Android ID for device "
+"registration."
+msgstr "获取用于设备注册的 Google 服务框架（GSF）Android ID。"
+
+#: src/settings/cs-gsf.c:302
+msgid "Retrieve"
+msgstr "获取"
+
+#: src/settings/cs-gsf.c:342
+msgid "GSF ID Retrieved"
+msgstr "已获取 GSF ID"
+
+#: src/settings/cs-gsf.c:356
+msgid ""
+"After registration, please clear data for Google Play Services and Google "
+"Play Store, then wait for a while."
+msgstr "注册完成后，请清除 Google Play 服务与 Google Play 商店的数据，然后等待一段时间。"
+
+#: src/settings/cs-gsf.c:201
+msgid "Clear Package Data"
+msgstr "清除应用数据"
+
+#: src/settings/cs-gsf.c:368
+msgid "Copy"
+msgstr "复制"
+
+#: src/settings/cs-gsf.c:369
+msgid "Open registration page"
+msgstr "打开注册页面"
+
+#: src/settings/cs-gsf.c:370
+msgid "Done"
+msgstr "完成"
+
+#: src/settings/cs-ext-ui.c:1009
+msgid "Retry"
+msgstr "重试"
+
+#: src/settings/cs-gsf.c:135
+msgid "Timeout waiting for Cocoon to start"
+msgstr "等待 Cocoon 启动超时"
+
+#: src/settings/cs-gsf.c:116
+msgid "Timeout waiting for Cocoon to boot"
+msgstr "等待 Cocoon 开机超时"
+
+#: src/settings/cs-gsf.c:179
+msgid "Copied"
+msgstr "已复制"
+
+#: src/settings/cs-gsf.c:179
+msgid "GSF ID copied to clipboard!"
+msgstr "GSF ID 已复制到剪贴板！"
+
+#: src/settings/cs-gsf.c:231
+msgid "Clearing..."
+msgstr "正在清理……"
+
+#: src/settings/cs-gsf.c:211
+msgid "Failed to clear package data: {error}"
+msgstr "清除应用数据失败：{error}"
+
+#: src/settings/cs-gsf.c:204
+msgid "Success"
+msgstr "成功"
+
+#: src/settings/cs-gsf.c:205
+msgid ""
+"Package data cleared successfully! Please wait for a while before using "
+"Google services."
+msgstr "应用数据已成功清除！请稍候再使用 Google 服务。"
+
+#: src/settings/cs-ext-manager.c:2050
+msgid "Administrator authorization was cancelled."
+msgstr "管理员授权已取消。"
+
+#: src/settings/cs-scripts.c:375
+msgid "View Script Info"
+msgstr "显示脚本信息"
+
+#: src/settings/cs-scripts.c:376
+msgid "Run Script"
+msgstr "运行脚本"
+
+#: src/settings/cs-scripts.c:369
+msgid "Available Scripts"
+msgstr "可用脚本"
+
+#: src/settings/cs-scripts.c:360
+msgid "No Scripts Found"
+msgstr "未发现脚本"
+
+#: src/settings/cs-scripts.c:361
+msgid "No scripts found in the scripts directory"
+msgstr "在脚本目录未发现脚本"
+
+#: src/settings/cs-scripts.c:359
+msgid "Create script folders in: {script_dir}"
+msgstr "在 {script_dir} 创建脚本文件夹"
+
+#: src/settings/cs-scripts.c:357
+msgid "Refresh Scripts"
+msgstr "刷新脚本"
+
+#: src/settings/cs-scripts.c:234
+msgid "Script execution completed. You can close this window."
+msgstr "脚本运行完毕。您可以关闭此窗口。"
+
+#: src/settings/cs-scripts.c:301
+msgid "Script Error"
+msgstr "脚本错误"
+
+#: src/settings/cs-scripts.c:300
+msgid "Script executable not found: {}"
+msgstr "未发现可执行脚本：{}"
+
+#: src/settings/cs-scripts.c:320
+msgid "Script Information"
+msgstr "脚本信息"
+
+#: src/settings/cs-ext-catalog.c:1094
+msgid "Hardware architecture mismatch. Supported: {0}, Current: {1}"
+msgstr "硬件架构不匹配。支持：{0}，当前：{1}"
+
+#: src/settings/cs-ext-catalog.c:1103
+msgid "Android version mismatch. Supported: {0}, Current: {1}"
+msgstr "此版本支持 Android {0}，当前为 Android {1}"
+
+#: src/settings/cs-ext-catalog.c:209
+msgid "This release declares an invalid minimum Helper version."
+msgstr "此发布版声明的最低 Helper 版本无效。"
+
+#: src/settings/cs-ext-detail.c:913
+msgid "Operation failed: {0}"
+msgstr "操作失败：{0}"
+
+#: src/settings/cs-ext-manager.c:1074
+msgid "Uninstalled"
+msgstr "已卸载"
+
+#: src/settings/cs-ext-manager.c:1074
+msgid "Completed"
+msgstr "已完成"
+
+#: src/settings/cs-ext-manager.c:2156
+msgid "Package is missing the following systemd user units. {0}"
+msgstr "扩展包缺少以下 systemd 用户单元：{0}"
+
+#: src/settings/cs-ext-manager.c:2186
+msgid "Another installed extension owns the following systemd user units. {0}"
+msgstr "以下 systemd 用户单元已由其他扩展注册：{0}"
+
+#: src/settings/cs-ext-manager.c:1990
+msgid "Unexpected transaction phase"
+msgstr "扩展操作步骤顺序异常"
+
+#: src/settings/cs-ext-manager.c:2033
+msgid "Executing {0} ({1}/{2})..."
+msgstr "正在执行 {0}（{1}/{2}）……"
+
+#: src/settings/cs-ext-manager.c:2055
+msgid "Privileged transaction failed with exit code {0}"
+msgstr "扩展操作失败，退出码为 {0}"
+
+#: src/settings/cs-ext-manager.c:3284
+msgid "Invalid extension setting."
+msgstr "扩展设置无效。"
+
+#: src/settings/cs-ext-manager.c:3233
+msgid "The installed extension changed. Reopen its settings."
+msgstr "已安装的扩展发生了变化，请重新打开扩展设置。"
+
+#: src/settings/cs-ext-manager.c:3205
+msgid "Could not save extension settings"
+msgstr "无法保存扩展设置"
+
+#: src/settings/cs-ext-manager.c:2948
+msgid "Downloading {0} {1}..."
+msgstr "正在下载 {0} {1}……"
+
+#: src/settings/cs-ext-manager.c:2742
+msgid "Downloading {0} ({1:.1f} / {2:.1f} MB)"
+msgstr "正在下载 {0}（{1:.1f} / {2:.1f} MB）"
+
+#: src/settings/cs-ext-manager.c:2748
+msgid "Downloading {0} ({1:.1f} MB)"
+msgstr "正在下载 {0}（{1:.1f} MB）"
+
+#: src/settings/cs-ext-manager.c:2723
+msgid "Building package in fakeroot..."
+msgstr "正在用 fakeroot 构建扩展包……"
+
+#: src/settings/cs-ext-manager.c:2637
+msgid "Package build failed with exit code {0}"
+msgstr "扩展包构建失败，退出码为 {0}"
+
+#: src/settings/cs-ext-manager.c:3151
+msgid "Uninstalling {0}..."
+msgstr "正在卸载 {0}……"
+
+#: src/settings/cs-ext-manager.c:1509
+msgid ""
+"The user unit {0} is already installed outside this extension. Remove it "
+"with its original installer first."
+msgstr "用户单元 {0} 已由其他安装程序注册。请先用原安装程序卸载。"
+
+#: src/settings/cs-ext-manager.c:1522
+msgid "The systemd user unit {0} already points to {1}."
+msgstr "systemd 用户单元“{0}”已指向“{1}”。"
+
+#: src/settings/cs-ext-ui.c:430
+msgid "Unknown Extension"
+msgstr "未知扩展"
+
+#: src/settings/cs-ext-ui.c:455
+msgid "Unavailable in catalog"
+msgstr "目录中暂无此扩展"
+
+#: src/settings/cs-ext-ui.c:458
+msgid "Conflict"
+msgstr "有冲突"
+
+#: src/settings/cs-ext-detail.c:378
+msgid "Incompatible"
+msgstr "不兼容"
+
+#: src/settings/cs-ext-detail.c:577
+msgid "Update"
+msgstr "更新"
+
+#: src/settings/cs-ext-detail.c:595
+msgid "Uninstall"
+msgstr "卸载"
+
+#: src/settings/cs-ext-ui.c:517
+msgid "More actions"
+msgstr "更多操作"
+
+#: src/settings/cs-ext-ui.c:1193
+msgid "No Extensions Installed"
+msgstr "尚未安装扩展"
+
+#: src/settings/cs-ext-ui.c:1195
+msgid ""
+"Browse available extensions to install ARM translation, Google Apps, MicroG,"
+" root managers, launchers, and more."
+msgstr "前往浏览页查找要安装的扩展。"
+
+#: src/settings/cs-ext-ui.c:1185
+msgid "Browse Extensions"
+msgstr "浏览扩展"
+
+#: src/settings/cs-ext-ui.c:1122
+msgid "Search extensions"
+msgstr "搜索扩展"
+
+#: src/settings/cs-ext-ui.c:1108
+msgid "Category"
+msgstr "分类"
+
+#: src/settings/cs-ext-ui.c:1136
+msgid "Compatible only"
+msgstr "仅显示兼容的扩展"
+
+#: src/settings/cs-ext-ui.c:766
+msgid "Filters"
+msgstr "筛选"
+
+#: src/settings/cs-ext-ui.c:1159
+msgid "No Matching Extensions"
+msgstr "找不到匹配的扩展"
+
+#: src/settings/cs-ext-ui.c:1160
+msgid "Try adjusting your search keywords or filters."
+msgstr "试试其他关键词，或清除筛选条件。"
+
+#: src/settings/cs-ext-ui.c:1111
+msgid "Clear Filters"
+msgstr "清除筛选"
+
+#: src/settings/cs-ext-ui.c:1168
+msgid "Failed to Load Catalog"
+msgstr "无法加载扩展目录"
+
+#: src/settings/cs-ext-ui.c:849
+msgid "Could not fetch the extension catalog."
+msgstr "无法获取扩展目录。"
+
+#: src/settings/cs-ext-detail.c:705
+msgid "All"
+msgstr "全部"
+
+#: src/settings/cs-ext-ui.c:762
+msgid "Filters ({0})"
+msgstr "筛选（{0}）"
+
+#: src/settings/cs-ext-ui.c:815
+msgid "Search Results ({0})"
+msgstr "搜索结果（{0}）"
+
+#: src/settings/cs-ext-ui.c:57
+msgid ""
+"After this operation, no installed extension will need these system calls. "
+"Keep allowing them in Cocoon or restore their previous seccomp restrictions?"
+msgstr "操作完成后，已安装的扩展都不再需要以下系统调用。要在 Cocoon 中继续允许这些调用，还是恢复原有的 seccomp 限制？"
+
+#: src/settings/cs-ext-ui.c:67
+msgid "Keep Allowed"
+msgstr "继续允许"
+
+#: src/settings/cs-ext-ui.c:68
+msgid "Restore Restrictions"
+msgstr "恢复限制"
+
+#: src/settings/cs-ext-ui.c:142
+msgid "Do you want to uninstall {0} ({1})?"
+msgstr "要卸载 {0}（{1}）吗？"
+
+#: src/settings/cs-ext-ui.c:153
+msgid "Uninstallation stops and unregisters the systemd user units below."
+msgstr "卸载时会停止并注销以下 systemd 用户单元。"
+
+#: src/settings/cs-ext-ui.c:165
+msgid "Uninstall {0}"
+msgstr "卸载 {0}"
+
+#: src/settings/cs-ext-ui.c:108
+msgid "Uninstallation Failed"
+msgstr "卸载失败"
+
+#: src/settings/cs-ext-ui.c:335
+msgid "Extension Settings"
+msgstr "扩展设置"
+
+#: src/settings/cs-details.c:748
+msgid "Save"
+msgstr "保存"
+
+#: src/settings/cs-ext-ui.c:373
+msgid "Not set"
+msgstr "未指定"
+
+#: src/settings/cs-ext-ui.c:373
+msgid "Custom ({0})"
+msgstr "自定义（{0}）"
+
+#: src/settings/cs-ext-ui.c:314
+msgid "Restore Defaults"
+msgstr "恢复默认设置"
+
+#: src/settings/cs-ext-ui.c:253
+msgid "Restart Cocoon?"
+msgstr "要重启 Cocoon 吗？"
+
+#: src/settings/cs-ext-ui.c:253
+msgid "Open Android apps will close."
+msgstr "已打开的 Android 应用将关闭。"
+
+#: src/settings/cs-ext-ui.c:259
+msgid "Save and Restart"
+msgstr "保存并重启"
+
+#: src/settings/cs-ext-detail.c:1198
+msgid "Execution Logs"
+msgstr "执行日志"
+
+#: src/settings/cs-ext-detail.c:1164
+msgid "Variant"
+msgstr "变体"
+
+#: src/settings/cs-ext-detail.c:847
+msgid "Preparing..."
+msgstr "正在准备……"
+
+#: src/settings/cs-ext-detail.c:892
+msgid "Uninstallation completed"
+msgstr "卸载完成"
+
+#: src/settings/cs-ext-detail.c:892
+msgid "Installation completed"
+msgstr "安装完成"
+
+#: src/settings/cs-ext-detail.c:165
+msgid "This extension is unavailable in the current catalog."
+msgstr "当前目录中没有此扩展。"
+
+#: src/settings/cs-ext-detail.c:163
+msgid "Refresh catalog"
+msgstr "刷新扩展目录"
+
+#: src/settings/cs-ext-detail.c:185
+msgid "Homepage"
+msgstr "项目主页"
+
+#: src/settings/cs-ext-detail.c:238
+msgid "Installed"
+msgstr "已安装"
+
+#: src/settings/cs-ext-detail.c:269
+msgid "Post-Operation Notice"
+msgstr "操作提示"
+
+#: src/settings/cs-ext-detail.c:284
+msgid "{0} ({1}) — conflicts on: {2}"
+msgstr "{0}（{1}），冲突项：{2}"
+
+#: src/settings/cs-ext-detail.c:288
+msgid ""
+"Installing this extension will uninstall the conflicting extension(s) first."
+msgstr "安装此扩展前会先卸载有冲突的扩展。"
+
+#: src/settings/cs-ext-detail.c:290
+msgid "Conflicts with Installed Extension"
+msgstr "与已安装扩展冲突"
+
+#: src/settings/cs-ext-detail.c:301
+msgid "Incompatible Helper version"
+msgstr "Helper 版本不兼容"
+
+#: src/settings/cs-ext-detail.c:302
+msgid "Compatibility Warning ({0})"
+msgstr "版本 {0} 可能不兼容"
+
+#: src/settings/cs-ext-detail.c:380
+msgid "Recommended"
+msgstr "推荐"
+
+#: src/settings/cs-ext-detail.c:478
+msgid "Available Versions ({0})"
+msgstr "可用版本（{0}）"
+
+#: src/settings/cs-ext-detail.c:526
+msgid "Android {0}"
+msgstr "Android {0}"
+
+#: src/settings/cs-ext-detail.c:529
+msgid "Any Android"
+msgstr "所有 Android 版本"
+
+#: src/settings/cs-ext-detail.c:530
+msgid "Any Arch"
+msgstr "所有架构"
+
+#: src/settings/cs-ext-detail.c:548
+msgid "Latest"
+msgstr "最新"
+
+#: src/settings/cs-ext-detail.c:583
+msgid "Install"
+msgstr "安装"
+
+#: src/settings/cs-ext-detail.c:578
+msgid "Downgrade"
+msgstr "降级"
+
+#: src/settings/cs-ext-detail.c:579
+msgid "Switch"
+msgstr "切换"
+
+#: src/settings/cs-ext-detail.c:580
+msgid "Reinstall"
+msgstr "重新安装"
+
+#: src/settings/cs-ext-detail.c:688
+msgid "Details & Hooks"
+msgstr "详情与钩子"
+
+#: src/settings/cs-ext-detail.c:700
+msgid "Description"
+msgstr "说明"
+
+#: src/settings/cs-ext-detail.c:708
+msgid "Compatibility"
+msgstr "兼容性"
+
+#: src/settings/cs-ext-detail.c:707
+msgid "Android: {0}  ·  Architecture: {1}"
+msgstr "Android {0} · 架构 {1}"
+
+#: src/settings/cs-ext-detail.c:730
+msgid "Package Relations"
+msgstr "软件包关系"
+
+#: src/settings/cs-ext-detail.c:720
+msgid "Provides: {0}"
+msgstr "提供：{0}"
+
+#: src/settings/cs-ext-detail.c:726
+msgid "Conflicts: {0}"
+msgstr "冲突项：{0}"
+
+#: src/settings/cs-ext-detail.c:741
+msgid "Cocoon Properties ({0})"
+msgstr "Cocoon 属性（{0}）"
+
+#: src/settings/cs-ext-detail.c:743
+msgid "System properties applied automatically during installation"
+msgstr "安装时应用的系统属性"
+
+#: src/settings/cs-ext-detail.c:760
+msgid "Lifecycle Hooks ({0})"
+msgstr "操作钩子（{0}）"
+
+#: src/settings/cs-ext-detail.c:762
+msgid "Declarative pre/post operations executed with scoped privileges"
+msgstr "安装、升级或卸载时执行的操作"
+
+#: src/settings/cs-ext-detail.c:985
+msgid "Installation Failed"
+msgstr "安装失败"
+
+#: src/settings/cs-ext-detail.c:1038
+msgid "Install {0}"
+msgstr "安装 {0}"
+
+#: src/settings/cs-ext-detail.c:1040
+msgid "Install {0} version {1}?"
+msgstr "要安装 {0} 的 {1} 版本吗？"
+
+#: src/settings/cs-ext-detail.c:1043
+msgid "Update {0}"
+msgstr "更新 {0}"
+
+#: src/settings/cs-ext-detail.c:1045
+msgid "Update {0} from {1} to {2}?"
+msgstr "要将 {0} 从 {1} 更新到 {2} 吗？"
+
+#: src/settings/cs-ext-detail.c:1049
+msgid "Downgrade {0}"
+msgstr "降级 {0}"
+
+#: src/settings/cs-ext-detail.c:1051
+msgid "Downgrade {0} from {1} to {2}?"
+msgstr "要将 {0} 从 {1} 降级到 {2} 吗？"
+
+#: src/settings/cs-ext-detail.c:1055
+msgid "Switch Variant"
+msgstr "切换变体"
+
+#: src/settings/cs-ext-detail.c:1057
+msgid "Switch {0} to {1} ({2})?"
+msgstr "要将 {0} 切换到 {1}（{2}）吗？"
+
+#: src/settings/cs-ext-detail.c:1063
+msgid "Reinstall {0}"
+msgstr "重新安装 {0}"
+
+#: src/settings/cs-ext-detail.c:1065
+msgid "Reinstall {0} version {1}?"
+msgstr "要重新安装 {0} 的 {1} 版本吗？"
+
+#: src/settings/cs-ext-detail.c:1075
+msgid "Compatibility warning:"
+msgstr "兼容性提示："
+
+#: src/settings/cs-ext-detail.c:1079
+msgid "The following conflicting extension(s) will be uninstalled first:"
+msgstr "将先卸载这些有冲突的扩展："
+
+#: src/settings/cs-ext-detail.c:1092
+msgid ""
+"This extension relaxes Cocoon's seccomp filter to allow additional system "
+"calls:"
+msgstr "此扩展将放宽 Cocoon 的 seccomp 限制，允许以下系统调用："
+
+#: src/settings/cs-ext-detail.c:1101
+msgid ""
+"This extension registers the systemd user units below. They can start "
+"automatically and run code on the host as your user."
+msgstr "此扩展会注册以下 systemd 用户单元。这些单元可以自动启动，并用你的用户身份在宿主机上运行代码。"
+
+#: src/settings/cs-ext-ui.c:1253
+msgid "Browse"
+msgstr "浏览"
+
+#: src/settings/cs-ext-ui.c:892
+msgid "Installed ({0})"
+msgstr "已安装（{0}）"
+
+#: src/settings/cs-ext-ui.c:1000
+msgid "Extension list is up to date"
+msgstr "扩展列表已是最新"
+
+#: src/settings/cs-ext-ui.c:1002
+msgid "Update failed. Showing the saved list."
+msgstr "更新失败，当前显示上次保存的列表"
+
+#: src/settings/cs-ext-ui.c:1004
+msgid "Could not update the extension list"
+msgstr "无法更新扩展列表"
+
+#: src/settings/cs-details.c:744
+msgid "Source"
+msgstr "源"
+
+#: src/settings/cs-details.c:745
+msgid "Target"
+msgstr "目标"
+
+#: src/settings/cs-details.c:785
+msgid "Target Directory"
+msgstr "目标目录"
+
+#: src/settings/cs-details.c:704
+msgid "Select Folder"
+msgstr "选择文件夹"
+
+#: src/settings/cs-window.c:287
+msgid "Start"
+msgstr "启动"
+
+#: src/settings/cs-window.c:288
+msgid "Stop"
+msgstr "停止"
+
+#: src/settings/cs-window.c:289
+msgid "Restart(Update configs)"
+msgstr "重启（更新配置）"
+
+#: src/settings/cs-window.c:290
+msgid "Install Cocoon"
+msgstr "安装 Cocoon"
+
+#: src/settings/cs-system.c:1030
+msgid "Cocoon Properties"
+msgstr "Cocoon 属性"
+
+#: src/settings/cs-system.c:1032
+msgid ""
+"Effective only while Cocoon session is running. Some settings require "
+"restarting the Cocoon session to apply"
+msgstr "仅在 Cocoon session 运行时生效，部分设置需要重启 Cocoon session 才可应用"
+
+#: src/settings/cs-system.c:1036
+msgid "USB devices in Android"
+msgstr "Android 中的 USB 设备"
+
+#: src/settings/cs-system.c:1036
+msgid "Allow android direct access to hotplugged devices"
+msgstr "允许安卓系统直接访问热插拔设备"
+
+#: src/settings/cs-system.c:1040
+msgid "Mouse as touch screen"
+msgstr "将鼠标用作触摸屏"
+
+#: src/settings/cs-system.c:1041
+msgid ""
+"Interpret mouse inputs as touch inputs. Enter the package names separated by"
+" \",\". Use the wildcard \"*\" to match all Apps"
+msgstr "将鼠标输入转为触摸输入。以“,”分隔输入包名，使用通配符“*”匹配所有应用"
+
+#: src/settings/cs-system.c:1042
+msgid "Package names"
+msgstr "包名"
+
+#: src/settings/cs-system.c:1044
+msgid "Pretend to be on Wi-Fi"
+msgstr "伪装为 Wi-Fi 连接"
+
+#: src/settings/cs-system.c:1045
+msgid ""
+"Make the Apps appear as if connected to WiFi. Enter the package names "
+"separated by \",\". Use the wildcard \"*\" to match all Apps"
+msgstr "使应用连接虚拟 WiFi。以“,”分隔输入包名，使用通配符“*”匹配所有应用"
+
+#: src/settings/cs-system.c:1049
+msgid "empty or 0-9999"
+msgstr "空或 0-9999"
+
+#: src/settings/cs-system.c:1048
+msgid "Android screen width"
+msgstr "Android 屏幕宽度"
+
+#: src/settings/cs-system.c:1048
+msgid "In pixels, 1920 when empty. Cocoon scales the screen to the window"
+msgstr "以像素为单位，留空则为 1920。Cocoon 会将屏幕缩放到窗口大小"
+
+#: src/settings/cs-system.c:1051
+msgid "Android screen height"
+msgstr "Android 屏幕高度"
+
+#: src/settings/cs-system.c:1051
+msgid "In pixels, 1080 when empty. Cocoon scales the screen to the window"
+msgstr "以像素为单位，留空则为 1080。Cocoon 会将屏幕缩放到窗口大小"
+
+#: src/settings/cs-system.c:1056
+msgid "Privileged Cocoon Options"
+msgstr "Cocoon 特权选项"
+
+#: src/settings/cs-system.c:1063
+msgid "Device to imitate"
+msgstr "要模拟的设备"
+
+#: src/settings/cs-system.c:1064
+msgid "spoof device"
+msgstr "伪装机型"
+
+#: src/settings/cs-system.c:1079
+msgid "Cocoon Configuration"
+msgstr "Cocoon 配置"
+
+#: src/settings/cs-system.c:1081
+msgid ""
+"Configuration options for Cocoon itself. Changes require restarting Cocoon "
+"to take effect"
+msgstr "Cocoon 自身的配置选项。更改需要重启 Cocoon 才会生效"
+
+#: src/settings/cs-system.c:1085
+msgid "Connect ADB automatically"
+msgstr "自动连接 ADB"
+
+#: src/settings/cs-system.c:1085
+msgid "When Android starts, this computer's adb connects to it"
+msgstr "Android 启动时，本机的 adb 会自动连接到它"
+
+#: src/settings/cs-system.c:1090
+msgid "Android rendering GPU"
+msgstr "Android 渲染显卡"
+
+#: src/settings/cs-system.c:963
+msgid "Reset"
+msgstr "重置"
